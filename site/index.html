@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Templar Lend · Prestiti in USDt con il bitcoin in garanzia, sulla rete Liquid</title>
-<meta name="description" content="Prestiti in USDt tra due persone sulla rete Liquid, con il bitcoin in garanzia e una commissione fissa scritta nell'offerta. L'app è in arrivo e per ora userà solo monete di prova, senza valore.">
+<title>Templar Lend · Prestiti in USDt con collaterale in bitcoin, sulla rete Liquid</title>
+<meta name="description" content="Prestiti in USDt tra due persone sulla rete Liquid, con collaterale in bitcoin dal 150% in su. Bob propone 40.000 USDt al 2,5% per 30 giorni in 4 rate, Alice accetta e Templar unisce le due firme: 1 L-BTC resta nel covenant come collaterale fino all'ultima rata. È un'alpha, per ora solo sulla rete di prova.">
 <link rel="canonical" href="https://templar.red/">
 <link rel="alternate" hreflang="it" href="https://templar.red/">
 <link rel="alternate" hreflang="en" href="https://templar.red/en/">
 <link rel="alternate" hreflang="x-default" href="https://templar.red/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Templar Lend">
-<meta property="og:title" content="Templar Lend · Prestiti in USDt con il bitcoin in garanzia">
-<meta property="og:description" content="Un esempio: Alice mette 1 bitcoin in garanzia e riceve 40.000 USDt da Bob; entro 30 giorni ne restituisce 41.000. Se non paga in tempo, Bob può prendersi tutto il bitcoin. L'app è in arrivo, solo sulla rete di prova.">
+<meta property="og:title" content="Templar Lend · Prestiti in USDt con collaterale in bitcoin">
+<meta property="og:description" content="Un esempio: Bob propone 40.000 USDt al 2,5% per 30 giorni, in 4 rate. Alice accetta e mette 1 L-BTC come collaterale, Templar unisce le due firme e il collaterale entra nel covenant. Se Alice non paga, dopo la scadenza Bob prende il collaterale. Alpha, solo sulla rete di prova.">
 <meta property="og:url" content="https://templar.red/">
 <meta property="og:image" content="https://templar.red/assets/img/og.png">
 <meta property="og:locale" content="it_IT">
@@ -25,11 +25,13 @@
 <link rel="preload" href="assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/JetBrainsMono-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="stylesheet" href="/_astro/globals.B-UBau6L.css"></head>
+<link rel="stylesheet" href="/_astro/globals.D_pyjzQi.css">
+<style>.tc-wrap[data-astro-cid-4ughdgb4]{width:100%;container-type:inline-size}.tc[data-astro-cid-4ughdgb4]{--tc-w:2.6;--tc-f:1.5;width:100%;height:auto;color:var(--crimson,#c1121f);display:block;overflow:hidden}@container (width<=620px){.tc[data-astro-cid-4ughdgb4]{--tc-w:3.1;--tc-f:1.8}}@container (width<=440px){.tc[data-astro-cid-4ughdgb4]{--tc-w:4;--tc-f:2.3}.tc[data-astro-cid-4ughdgb4] .tc-dt[data-astro-cid-4ughdgb4]{display:none}}.tc[data-astro-cid-4ughdgb4] .tc-ln[data-astro-cid-4ughdgb4],.tc[data-astro-cid-4ughdgb4] .tc-gd[data-astro-cid-4ughdgb4]{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:0;animation:.75s cubic-bezier(.5,0,.3,1) both tc-draw}.tc[data-astro-cid-4ughdgb4] .tc-ln[data-astro-cid-4ughdgb4]{stroke:currentColor;stroke-width:var(--tc-w)}.tc[data-astro-cid-4ughdgb4] .tc-fine[data-astro-cid-4ughdgb4],.tc[data-astro-cid-4ughdgb4] .tc-gd[data-astro-cid-4ughdgb4]{stroke-width:var(--tc-f)}.tc[data-astro-cid-4ughdgb4] .tc-badge[data-astro-cid-4ughdgb4]{stroke-width:calc(var(--tc-f) / .158)}.tc[data-astro-cid-4ughdgb4] .tc-g2[data-astro-cid-4ughdgb4],.tc[data-astro-cid-4ughdgb4] .tc-gd[data-astro-cid-4ughdgb4]{animation-delay:.12s}.tc[data-astro-cid-4ughdgb4] .tc-g3[data-astro-cid-4ughdgb4]{animation-delay:.26s}.tc[data-astro-cid-4ughdgb4] .tc-g4[data-astro-cid-4ughdgb4]{animation-delay:.4s}.tc[data-astro-cid-4ughdgb4] .tc-g5[data-astro-cid-4ughdgb4]{animation-delay:.5s}.tc[data-astro-cid-4ughdgb4] .tc-edge[data-astro-cid-4ughdgb4]{fill:none;stroke:currentColor;stroke-width:calc(var(--tc-w) / .38);stroke-linejoin:round;stroke-dasharray:1 2;stroke-dashoffset:0;animation:.6s cubic-bezier(.5,0,.3,1) 2.35s both tc-draw}.tc[data-astro-cid-4ughdgb4] .tc-fill[data-astro-cid-4ughdgb4]{fill:currentColor;stroke:none;animation:2.85s step-end both tc-show,.6s cubic-bezier(.45,0,.25,1) 2.85s both tc-rise}.tc[data-astro-cid-4ughdgb4] .tc-bfill[data-astro-cid-4ughdgb4]{fill:currentColor;stroke:none;animation:3.05s step-end both tc-show,.5s cubic-bezier(.45,0,.25,1) 3.05s both tc-rise}@keyframes tc-draw{0%{stroke-dashoffset:1.02px}to{stroke-dashoffset:0}}@keyframes tc-show{0%{opacity:0}to{opacity:1}}@keyframes tc-rise{0%{clip-path:inset(100% 0 0)}to{clip-path:inset(0)}}.tc[data-astro-cid-4ughdgb4].tc-js:not(.is-in),.tc[data-astro-cid-4ughdgb4].tc-js:not(.is-in) [data-astro-cid-4ughdgb4]{animation-play-state:paused!important}@media (prefers-reduced-motion:reduce){.tc[data-astro-cid-4ughdgb4],.tc[data-astro-cid-4ughdgb4] [data-astro-cid-4ughdgb4]{animation:none!important}}
+</style></head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
 
-<header class="nav" data-open="false">
+<header class="nav nav-land" data-open="false">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Templar Lend, inizio pagina">
       <img class="brand-mark" src="assets/img/templar-cross.svg" alt="" width="26" height="26">
@@ -37,13 +39,16 @@
     </a>
     <span class="nav-here" aria-hidden="true"></span>
     <nav class="nav-links" id="menu" aria-label="Sezioni">
-      <a href="#protocollo" data-n="001">Esempio</a>
-      <a class="only-menu" href="#perche" data-n="002">Confronto</a>
-      <a href="#sicurezza" data-n="003">Sicurezza</a>
-      <a href="#costi" data-n="004">Costi</a>
-      <a href="#wallet" data-n="005">La firma</a>
-      <a class="only-menu" href="#templar-wallet" data-n="006">Wallet</a>
-      <a class="only-menu" href="wallet/">Templar Wallet &#8594;</a>
+      <a class="nav-key" href="#protocollo" data-n="001">Come funziona</a>
+      <a class="nav-lo" href="#il-protocollo" data-n="002">Protocollo</a>
+      <a class="nav-key" href="#perche" data-n="003">Confronto</a>
+      <a class="nav-key" href="#costi" data-n="004">Costi</a>
+      <a class="nav-lo" href="#sicurezza" data-n="005">Sicurezza</a>
+      <a class="only-menu" href="#wallet" data-n="006">Firma</a>
+      <a class="only-menu" href="#inizia" data-n="007">Inizia</a>
+      <a class="nav-key nav-docs" href="docs/">Docs</a>
+      <a class="only-menu nav-out" href="docs/">Docs del protocollo &#8594;</a>
+      <a class="only-menu nav-out" href="wallet/">Templar Wallet &#8594;</a>
       <div class="menu-tools only-menu">
         <div class="seg seg-nav" aria-label="Lingua"><a href="./" aria-current="page" data-lang-set="it" hreflang="it">IT</a><a href="en/" data-lang-set="en" hreflang="en" lang="en">EN</a></div>
         <button type="button" class="nav-theme" data-theme-toggle aria-label="Cambia tema"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"></path></svg></button>
@@ -67,9 +72,7 @@
 <!-- icon sprite: one definition, used by the diagram, the ledger and the device mock -->
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
   <symbol id="i-person" viewBox="0 0 24 24" fill="currentColor"><path d="M20.25 23H17.46V18.38Q17.46 17.65 16.91 17.1Q16.36 16.55 15.63 16.55H8.3Q7.56 16.55 7.01 17.1Q6.46 17.65 6.46 18.38V23H3.75V18.38Q3.75 17.21 4.34 16.14Q4.92 15.08 5.99 14.46Q7.05 13.83 8.3 13.83H15.63Q16.88 13.83 17.94 14.46Q19 15.08 19.59 16.14Q20.18 17.21 20.25 18.38ZM11.96 12Q10.5 12 9.21 11.27Q7.93 10.53 7.2 9.25Q6.46 7.97 6.46 6.5Q6.46 5.03 7.2 3.75Q7.93 2.47 9.21 1.73Q10.5 1 11.96 1Q13.43 1 14.71 1.73Q16 2.47 16.73 3.75Q17.46 5.03 17.46 6.5Q17.46 7.97 16.73 9.25Q16 10.53 14.71 11.27Q13.43 12 11.96 12ZM11.96 3.71Q10.79 3.71 9.98 4.52Q9.18 5.33 9.21 6.5Q9.25 7.67 10.02 8.44Q10.79 9.21 11.96 9.21Q13.14 9.21 13.94 8.44Q14.75 7.67 14.75 6.5Q14.75 5.33 13.94 4.52Q13.14 3.71 11.96 3.71Z"></path></symbol>
-  <symbol id="i-vault" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="3" width="19" height="16" rx="2"></rect><circle cx="12" cy="11" r="4"></circle><path d="M12 8.6v2.4l1.6 1.2M6 19v2.5M18 19v2.5M2.5 11h2M19.5 11h2"></path></symbol>
   <symbol id="i-bank" viewBox="0 0 24 24" fill="currentColor"><path d="M1 20.21H23V23H1ZM23 8.41V10.17H20.29V15.67H22.12V18.38H1.95V15.67H3.79V10.17H1V8.41Q1 7.6 1.44 6.83Q1.88 6.06 2.61 5.69L10.53 1.37Q11.19 1 12 1Q12.81 1 13.47 1.37L21.39 5.69Q22.12 6.06 22.56 6.83Q23 7.6 23 8.41ZM5.18 7.38H18.82L12.22 3.79Q12 3.71 11.85 3.79ZM11.12 10.17V15.67H12.95V10.17ZM6.5 15.67H8.33V10.17H6.5ZM17.5 10.17H15.67V15.67H17.5Z"></path></symbol>
-  <symbol id="i-squid" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3c-4.4 0-7 3.6-7 8v6c0 1.5.8 2.6 2 3.2V22h10v-1.8c1.2-.6 2-1.7 2-3.2v-6c0-4.4-2.6-8-7-8Z"></path><path d="M9 9 6 12M23 9l3 3"></path><circle cx="13" cy="14" r="1.3" fill="currentColor" stroke="none"></circle><circle cx="19" cy="14" r="1.3" fill="currentColor" stroke="none"></circle><path d="M11 22c0 3-1 5-2 6M14 22c0 3 0 5-.5 7M18 22c0 3 0 5 .5 7M21 22c0 3 1 5 2 6"></path></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24" fill="currentColor"><path d="M18.5 8.23V7.42Q18.42 5.72 17.57 4.21Q16.72 2.7 15.25 1.85Q13.77 1 12 1Q10.23 1 8.75 1.85Q7.28 2.7 6.39 4.21Q5.5 5.72 5.5 7.42V8.23H2.77V20.19Q2.77 21.38 3.58 22.19Q4.4 23 5.5 23H18.5Q19.6 23 20.42 22.19Q21.23 21.38 21.23 20.19V8.23ZM8.31 7.42Q8.31 5.95 9.38 4.84Q10.45 3.73 12 3.73Q13.55 3.73 14.62 4.84Q15.69 5.95 15.69 7.42V8.23H8.31ZM5.58 20.19V10.97H18.5V20.19ZM10.15 13.77H13.85V16.5H10.15Z"></path></symbol>
   <symbol id="i-lock-open" viewBox="0 0 24 24" fill="currentColor"><path d="M8.31 8.25V7.44Q8.31 6.19 9.09 5.19Q9.86 4.2 11.08 3.9Q12.29 3.61 13.44 4.09Q14.58 4.57 15.24 5.67L17.6 4.35Q16.57 2.43 14.54 1.54Q12.52 0.66 10.38 1.21Q8.24 1.77 6.88 3.54Q5.51 5.3 5.59 7.44V8.25H2.78V20.2Q2.78 21.38 3.59 22.19Q4.41 23 5.51 23H18.49Q19.59 23 20.41 22.19Q21.22 21.38 21.22 20.2V8.25ZM5.59 20.2V10.98H18.49V20.2ZM10.16 13.78H13.84V16.51H10.16Z"></path></symbol>
   <symbol id="i-blocks" viewBox="0 0 24 24" fill="currentColor"><path d="M18.16 9.8V4.15L13.61 1.44Q12.88 1 12 1Q11.12 1 10.39 1.44L5.84 4.15V9.8L1 12.66V19.85L5.55 22.56Q6.35 23 7.2 23Q8.04 23 8.85 22.56L12 20.65L15.23 22.56Q15.96 23 16.84 23Q17.72 23 18.45 22.56L23 19.85V12.66L18.23 9.8ZM16.84 15.15 14.27 13.69 16.84 12.15 19.33 13.69ZM7.23 15.15 4.67 13.69 7.23 12.15 9.73 13.69ZM8.55 6.79 11.12 8.26V11.27L8.55 9.8ZM12.95 11.27V8.26L15.45 6.79V9.8ZM11.78 3.79Q12 3.64 12.22 3.79L14.57 5.18L12 6.65L9.51 5.18ZM3.79 18.31V15.3L6.28 16.77V19.77ZM8.11 19.77V16.77L10.61 15.3V18.31ZM13.39 18.31V15.3L15.89 16.77V19.77ZM17.72 19.77V16.77L20.21 15.3V18.31Z"></path></symbol>
@@ -83,6 +86,8 @@
   <symbol id="i-send" viewBox="0 0 24 24" fill="currentColor"><path d="M2.61 6.72Q1.88 6.94 1.44 7.53Q1 8.11 1 8.92Q1 9.8 1.73 10.46L4.67 13.39V19.33H10.61L13.54 22.34Q14.2 23 15.15 23Q15.45 23 15.67 22.93Q16.25 22.78 16.69 22.34Q17.13 21.9 17.28 21.39L23 1ZM4.23 9.14 16.33 5.69 7.45 14.64V12.29ZM14.86 19.77 11.71 16.55H9.36L18.23 7.67Z"></path></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24" fill="currentColor"><path d="M11.27 11.71 9.65 10.02 7.67 11.93 9.65 14.05Q10.31 14.71 11.19 14.71Q12.15 14.71 12.73 14.13L17.35 9.51L15.37 7.53ZM11.93 23 11.41 22.78Q10.31 22.27 9.07 21.46Q6.57 19.77 4.96 17.79Q2.83 15.08 2.83 12V6.06Q2.83 5.18 3.35 4.45Q3.86 3.71 4.74 3.42L12 1L19.26 3.42Q20.14 3.71 20.65 4.45Q21.17 5.18 21.17 6.06V12Q21.17 15.52 18.97 18.23Q17.43 20.29 14.86 21.68Q13.54 22.49 12.44 22.85ZM12 3.93 5.62 6.06V12Q5.62 14.79 8.26 17.28Q9.87 18.89 12.07 19.99Q14.27 19.11 15.81 17.65Q18.38 15.23 18.38 12V6.06Z"></path></symbol>
   <symbol id="i-wallet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7.5v11A2.5 2.5 0 0 0 5.5 21H20a1 1 0 0 0 1-1v-4M3 7.5A2.5 2.5 0 0 1 5.5 5H18v2.5M3 7.5h17a1 1 0 0 1 1 1V11"></path><path d="M21 11h-4.5a2.25 2.25 0 0 0 0 4.5H21Z"></path><circle cx="16.8" cy="13.25" r="1" fill="currentColor" stroke="none"></circle></symbol>
+  <symbol id="i-browser" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="2"></rect><path d="M2.5 8.5h19M6.5 12.5h8M6.5 15.5h5"></path><circle cx="5.5" cy="6.25" r=".5" fill="currentColor"></circle><circle cx="7.75" cy="6.25" r=".5" fill="currentColor"></circle></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="4.5" width="15" height="10.5" rx="1.2"></rect><path d="M4.5 15 2.5 19.5h19l-2-4.5M10 17.5h4"></path></symbol>
   <symbol id="g-btc" viewBox="0 0 24 24" fill="currentColor"><path d="M16.83 11.04Q17.61 9.96 17.61 8.64Q17.61 7.02 16.53 5.85Q15.45 4.68 13.89 4.5V3H11.61V4.5H10.11V3H7.89V4.5H7.47Q6.39 4.5 5.64 5.28Q4.89 6.06 4.89 7.14V16.86Q4.89 17.94 5.64 18.72Q6.39 19.5 7.47 19.5H7.89V21H10.11V19.5H11.61V21H13.89V19.5H14.61Q15.81 19.5 16.86 18.9Q17.91 18.3 18.51 17.25Q19.11 16.2 19.11 14.97Q19.11 13.74 18.48 12.69Q17.85 11.64 16.83 11.04ZM7.11 7.14Q7.11 6.96 7.23 6.84Q7.35 6.72 7.47 6.72H13.47Q14.25 6.72 14.82 7.29Q15.39 7.86 15.39 8.64Q15.39 9.42 14.82 9.96Q14.25 10.5 13.47 10.5H7.11ZM14.61 17.22H7.47Q7.35 17.22 7.23 17.13Q7.11 17.04 7.11 16.86V12.72H14.61Q15.51 12.72 16.2 13.41Q16.89 14.1 16.89 15Q16.89 15.9 16.2 16.56Q15.51 17.22 14.61 17.22Z"></path></symbol>
   <symbol id="g-usd" viewBox="0 0 24 24" fill="currentColor"><path d="M18 9V8.46Q18 7.38 17.46 6.48Q16.92 5.58 16.02 5.04Q15.12 4.5 14.04 4.5H13.14V3H10.86V4.5H9.96Q8.52 4.5 7.38 5.46Q6.24 6.42 6.03 7.89Q5.82 9.36 6.6 10.62Q7.38 11.88 8.82 12.3L10.86 12.84V17.22H9.96Q9.24 17.22 8.76 16.74Q8.28 16.26 8.28 15.54V15H6V15.54Q6 16.62 6.54 17.52Q7.08 18.42 7.98 18.96Q8.88 19.5 9.96 19.5H10.86V21H13.14V19.5H14.04Q15.48 19.5 16.62 18.54Q17.76 17.58 17.97 16.11Q18.18 14.64 17.4 13.38Q16.62 12.12 15.18 11.7L13.14 11.16V6.72H14.04Q14.76 6.78 15.24 7.26Q15.72 7.74 15.72 8.46V9ZM14.52 13.86Q15.12 14.04 15.48 14.58Q15.84 15.12 15.75 15.78Q15.66 16.44 15.15 16.86Q14.64 17.28 14.04 17.22H13.14V13.5ZM10.86 10.5 9.48 10.14Q8.88 9.96 8.52 9.42Q8.16 8.88 8.25 8.22Q8.34 7.56 8.85 7.17Q9.36 6.78 9.96 6.78H10.86Z"></path></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4.67V4.23Q15.67 2.91 14.71 1.95Q13.76 1 12.44 1H1V23H3.79V13.83H10.17V14.27Q10.17 15.59 11.12 16.55Q12.07 17.5 13.39 17.5H23V4.67ZM3.79 3.71H12.44Q12.66 3.71 12.81 3.86Q12.95 4.01 12.95 4.23V11.05H3.79ZM20.29 14.71H13.39Q13.17 14.79 13.03 14.64Q12.88 14.49 12.88 14.27V13.83H15.67V7.38H20.29Z"></path></symbol>
@@ -94,6 +99,10 @@
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.28Q8.99 1.28 6.46 2.75Q3.93 4.22 2.47 6.75Q1 9.28 1 12.28Q1 14.63 1.95 16.76Q2.91 18.88 4.63 20.42Q6.35 21.96 8.55 22.7Q8.92 22.77 9.1 22.59Q9.29 22.4 9.29 22.18V20.13Q8.19 20.35 7.38 20.2Q6.72 20.06 6.28 19.69Q5.91 19.47 5.69 19.1L5.55 18.81Q5.25 18 4.74 17.56Q4.52 17.27 4.3 17.2Q3.86 16.9 3.9 16.76Q3.93 16.61 4.15 16.54H4.37Q5.11 16.61 5.69 17.12Q5.91 17.42 6.06 17.71Q6.72 18.81 7.82 18.88Q8.55 18.96 9.29 18.59Q9.43 17.64 10.02 17.12Q7.75 16.9 6.57 15.88Q4.96 14.56 4.96 11.7Q4.96 10.01 6.13 8.76Q5.91 8.32 5.91 7.74Q5.84 6.78 6.21 5.83H6.57Q6.94 5.83 7.53 6.05Q8.33 6.34 9.21 6.93Q10.53 6.56 12 6.56Q13.47 6.56 14.79 6.93Q16.03 6.05 17.06 5.83Q17.57 5.76 17.79 5.83Q18.16 6.78 18.09 7.74Q18.09 8.32 17.87 8.76Q19.04 9.94 19.04 11.7Q19.04 14.56 17.43 15.88Q16.25 16.83 13.98 17.12Q14.71 17.78 14.71 19.18V22.18Q14.71 22.4 14.9 22.59Q15.08 22.77 15.52 22.7Q17.65 21.96 19.37 20.42Q21.09 18.88 22.05 16.76Q23 14.63 23 12.28Q23 9.28 21.53 6.75Q20.07 4.22 17.54 2.75Q15.01 1.28 12 1.28ZM5.18 17.05Q5.11 17.12 4.96 17.09Q4.81 17.05 4.85 16.94Q4.89 16.83 5.03 16.9Q5.18 16.98 5.18 17.05ZM5.62 17.56Q5.55 17.64 5.4 17.49Q5.25 17.34 5.36 17.27Q5.47 17.2 5.58 17.34Q5.69 17.49 5.62 17.56ZM6.06 18.15Q5.91 18.3 5.8 18.11Q5.69 17.93 5.8 17.82Q5.91 17.71 6.02 17.89Q6.13 18.08 6.06 18.15ZM6.65 18.81Q6.5 18.96 6.35 18.77Q6.21 18.59 6.32 18.48Q6.43 18.37 6.57 18.52Q6.72 18.66 6.65 18.81ZM7.45 19.18Q7.38 19.32 7.16 19.25Q6.94 19.18 7.01 19.03Q7.09 18.88 7.31 18.96Q7.53 19.03 7.45 19.18ZM8.33 19.25Q8.33 19.4 8.11 19.4Q7.89 19.4 7.89 19.21Q7.89 19.03 8.11 19.03Q8.33 19.03 8.33 19.25ZM9.21 19.1Q9.21 19.25 8.99 19.29Q8.77 19.32 8.74 19.18Q8.7 19.03 8.92 18.96Q9.14 18.88 9.21 19.1Z"></path></symbol>
   <symbol id="i-prev" viewBox="0 0 24 24" fill="currentColor"><path d="M15.89 23 7.16 14.27Q6.21 13.32 6.21 12Q6.21 10.68 7.16 9.73L15.89 1L17.79 2.98L9.07 11.71Q8.92 11.78 8.92 12Q8.92 12.22 9.07 12.29L17.79 21.02Z"></path></symbol>
   <symbol id="i-next" viewBox="0 0 24 24" fill="currentColor"><path d="M8.19 23 16.84 14.27Q17.79 13.32 17.79 12Q17.79 10.68 16.84 9.73L8.11 1L6.21 2.98L14.93 11.71Q15.08 11.78 15.08 12Q15.08 12.22 14.93 12.29L6.21 21.02Z"></path></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2.5H6.5A1.5 1.5 0 0 0 5 4v16a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20V7.5Z"></path><path d="M14 2.5v5h5M8.5 10.5h7M8.5 13.5h7M8.5 18.2c.8-1.5 1.6-1.5 2.1 0s1.3 1.5 2.1 0 1.3-1.5 2.1 0"></path></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18.5H4.5A1.5 1.5 0 0 1 3 17V4.5A1.5 1.5 0 0 1 4.5 3h15A1.5 1.5 0 0 1 21 4.5V11"></path><path d="M7 7.5h10M7 11h5"></path><circle cx="16.5" cy="15" r="3"></circle><path d="M14.9 17.6 14 22l2.5-1.4L19 22l-.9-4.4"></path></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6.5 3.5h11l4.5 6-10 11-10-11Z"></path><path d="M2 9.5h20M9.5 3.5 8 9.5l4 11 4-11-1.5-6"></path></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="3.5"></circle><path d="M9.5 7h12M18.5 7v3M15.5 7v2"></path><circle cx="6" cy="17" r="3.5"></circle><path d="M9.5 17h12M18.5 17v3M15.5 17v2"></path></symbol>
 </defs></svg>
 
 <main id="main">
@@ -104,7 +113,7 @@
 <section class="hero" id="top" aria-labelledby="h-hero">
  <div class="hero-stage">
   <div class="paths" aria-hidden="true" style="--period:11s">
-    <svg class="paths-layer paths-orange" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <svg class="paths-layer paths-l" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true">
       <defs>
         <path id="l0" d="M-60 63.0C378.4 63.0 698.4 233.0 698.4 980" pathLength="1" vector-effect="non-scaling-stroke"></path>
         <path id="l1" d="M-60 84.9C349.3 84.9 669.3 254.9 669.3 980" pathLength="1" vector-effect="non-scaling-stroke"></path>
@@ -180,7 +189,7 @@
       <use class="flow" href="#l22" stroke-width="1.40" stroke-opacity="0.41" style="--o:-10.08s"></use>
       <use class="flow" href="#l23" stroke-width="1.30" stroke-opacity="0.38" style="--o:-10.54s"></use>
     </svg>
-    <svg class="paths-layer paths-green" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    <svg class="paths-layer paths-r" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" aria-hidden="true">
       <defs>
         <path id="r0" d="M1500 63.0C1061.6 63.0 741.6 233.0 741.6 980" pathLength="1" vector-effect="non-scaling-stroke"></path>
         <path id="r1" d="M1500 84.9C1090.7 84.9 770.7 254.9 770.7 980" pathLength="1" vector-effect="non-scaling-stroke"></path>
@@ -263,45 +272,63 @@
       <span class="sr-only">Liquid Native, Smart contracts, trasparenti, sicuri.</span>
       <span class="mark" id="hero-mark" aria-hidden="true"><span class="mark-txt" data-tone="liquid">Liquid Native</span> <span class="mark-txt" data-tone="contract">Smart contracts</span> <span class="mark-txt" data-tone="clear">trasparenti</span> <span class="mark-txt" data-tone="safe">sicuri</span></span></h1>
   </div>
-  <a class="hero-down" href="#fondamentali" aria-label="Scorri alla sezione successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></a>
+  <a class="hero-down" href="#alpha" aria-label="Scorri alla sezione successiva"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"></path></svg></a>
   <i class="hero-prog" aria-hidden="true"></i>
  </div>
 </section>
 
-<!-- FONDAMENTALI · the four rules the protocol stands on, one line each -->
+<!-- ALPHA · what the alpha is today, in one sentence, and where the docs say more (plan S4); the wallet page keeps its own band -->
+<section class="alpha-band" id="alpha" aria-label="Stato del software">
+  <div class="wrap ab-in ab-flat">
+    <span class="tag tag-warn"><i class="dot"></i>Alpha</span>
+    <p class="ab-t">Solo rete di prova, con monete senza valore. Oggi il collaterale sta in un contratto a 2&nbsp;firme su&nbsp;2 con scadenza; il covenant descritto qui &egrave; ancora in sviluppo.</p>
+    <p class="doc-line ab-doc"><a href="docs/#alpha">Cosa fa gi&agrave; l'alpha</a> <span aria-hidden="true">&#8594;</span></p>
+  </div>
+</section>
+
+<!-- FONDAMENTALI · the problem in one sentence, then the four answers the protocol gives, one line each. The icons
+     move once, on first view (main.js initFund): the lock closes, the shield's check draws, a flat line runs under
+     the tag, the slash crosses the eye. Without JS or with reduced motion they stand in their final frame -->
 <section class="spec" id="fondamentali" aria-label="I fondamentali del protocollo">
-  <ul class="spec-fund">
-    <li class="fund"><svg class="fund-ic is-liquid" aria-hidden="true"><use href="#i-lock"></use></svg><b class="fund-k">Nessun custode</b><span class="fund-v">la garanzia sta in un contratto su Liquid: prima della scadenza nessuno la muove da solo</span></li>
-    <li class="fund"><svg class="fund-ic is-proof" aria-hidden="true"><use href="#i-shield"></use></svg><b class="fund-k">Nessun oracolo</b><span class="fund-v">il prezzo del bitcoin non chiude il prestito: conta solo la scadenza</span></li>
-    <li class="fund"><svg class="fund-ic is-ink" aria-hidden="true"><use href="#i-blocks"></use></svg><b class="fund-k">Scadenza in blocchi</b><span class="fund-v">scritta nel contratto (43.200&nbsp;blocchi &asymp; 30&nbsp;giorni)</span></li>
-    <li class="fund"><svg class="fund-ic is-proof" aria-hidden="true"><use href="#i-tag"></use></svg><b class="fund-k">Commissione fissa</b><span class="fund-v">scritta nell'offerta, non cresce con i giorni</span></li>
-  </ul>
+  <div class="wrap spec-in">
+    <p class="spec-lead">Negli altri prestiti con collaterale in bitcoin ti affidi a un custode o a una piattaforma, e se il prezzo scende il collaterale pu&ograve; essere venduto.</p>
+    <ul class="spec-fund">
+      <li class="fund"><svg class="fund-ic is-liquid fm-lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use class="fm-open" href="#i-lock-open"></use><use class="fm-shut" href="#i-lock"></use></svg><b class="fund-k">Nessun custode</b><span class="fund-v">il collaterale sta in un covenant su Liquid</span></li>
+      <li class="fund"><svg class="fund-ic is-proof" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M11.93 23 11.41 22.78Q10.31 22.27 9.07 21.46Q6.57 19.77 4.96 17.79Q2.83 15.08 2.83 12V6.06Q2.83 5.18 3.35 4.45Q3.86 3.71 4.74 3.42L12 1L19.26 3.42Q20.14 3.71 20.65 4.45Q21.17 5.18 21.17 6.06V12Q21.17 15.52 18.97 18.23Q17.43 20.29 14.86 21.68Q13.54 22.49 12.44 22.85ZM12 3.93 5.62 6.06V12Q5.62 14.79 8.26 17.28Q9.87 18.89 12.07 19.99Q14.27 19.11 15.81 17.65Q18.38 15.23 18.38 12V6.06Z"></path><path class="fm-chk" d="M8.66 10.97 11.2 13.62 16.36 8.52" pathLength="1"></path></svg><b class="fund-k">Nessun oracolo</b><span class="fund-v">se il prezzo scende, il prestito continua</span></li>
+      <li class="fund"><svg class="fund-ic is-ink" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-tag"></use><path class="fm-flat" d="M1 25.6H23" pathLength="1"></path></svg><b class="fund-k">Tasso fisso, a rate</b><span class="fund-v">scritto nella proposta</span></li>
+      <li class="fund"><svg class="fund-ic is-liquid fm-eye" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.6 12C3.9 7.5 7.6 4.9 12 4.9S20.1 7.5 22.4 12C20.1 16.5 16.4 19.1 12 19.1S3.9 16.5 1.6 12Z"></path><circle cx="12" cy="12" r="3.3"></circle><path class="fm-cut" d="M3.4 3.4 20.6 20.6" pathLength="1"></path><path class="fm-slash" d="M3.4 3.4 20.6 20.6" pathLength="1"></path></svg><b class="fund-k">Importi nascosti</b><span class="fund-v">chi guarda la rete non li vede</span></li>
+    </ul>
+  </div>
 </section>
 
 <!-- 001 · COME FUNZIONA — one screen, plays on a clock. A big title and one sentence tell the step;
-     underneath, Alice, the contract and Bob, with coins that really move, a previous/next button on
-     either side (inside the player bar on narrow screens); below, play/pause and a dot per step. -->
-<section class="sec-moves" id="protocollo" data-nav="Esempio" aria-labelledby="h-moves">
+     underneath, Bob (lends) on the left, the contract in the centre, Alice (borrows) on the right, Templar and its
+     orderbook plumb under the contract, the blocks of Liquid at the foot. Proposal, signed sheets and coins really
+     move. A previous/next button on either side (inside the player bar on narrow screens); below, play/pause and
+     a dot per step; on phones five tap stops. -->
+<section class="sec-moves" id="protocollo" data-nav="Come funziona" aria-labelledby="h-moves">
   <div class="moves-pin">
     <div class="wrap moves-top">
       <div class="dg-head">
-        <p class="dg-state" id="dg-tone" data-tone="idle"><i class="dg-dot"></i><b id="dg-state">Richiesta</b></p>
+        <span class="sec-n dg-n" aria-hidden="true">001</span>
+        <p class="dg-state" id="dg-tone" data-tone="idle"><i class="dg-dot"></i><b id="dg-state">Proposta</b></p>
         <p class="forks only-desktop" id="forks">
-          <button type="button" class="fk fk-a" data-go="repay"><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>1 &middot; rimborsa</button>
-          <button type="button" class="fk fk-b" data-go="cut">2 &middot; non rimborsa</button>
+          <button type="button" class="fk fk-a" data-go="repay"><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>1 &middot; paga le rate</button>
+          <button type="button" class="fk fk-b" data-go="cut">2 &middot; non paga</button>
         </p>
-        <p class="label dg-sec">SEC/001 &middot; <strong>Come funziona</strong></p>
       </div>
       <ol class="story" id="story">
-        <li class="st st-intro" data-d="1.2"><h2 class="st-k" id="h-moves">Come funziona il prestito</h2><p class="st-p">Alice ha poco pi&ugrave; di 1&nbsp;L-BTC, cio&egrave; bitcoin sulla rete Liquid, e le servono 40.000&nbsp;USDt per 30&nbsp;giorni. Bob glieli presta per una commissione.</p></li>
-        <li class="st" data-d="1.6" data-step="offer"><h3 class="st-k"><em>01</em>Alice chiede</h3><p class="st-p">Sul mercato dell'app chiede 40.000&nbsp;USDt per 30&nbsp;giorni. Offre 1.000&nbsp;USDt di commissione e in garanzia 1&nbsp;L-BTC, che vale 80.000&nbsp;USDt. Non firma niente.</p></li>
-        <li class="st" data-d="2.2" data-step="accept" data-r="0.45"><h3 class="st-k"><em>02</em>Bob accetta</h3><p class="st-p">Lui e Alice firmano una sola transazione: 1&nbsp;L-BTC va nel contratto, 40.000&nbsp;USDt ad Alice e 0,002&nbsp;L-BTC a Bob come commissione di apertura.</p></li>
-        <li class="st" data-d="1.3" data-step="time"><h3 class="st-k">Passano 18 giorni</h3><p class="st-p">Su Liquid esce circa un blocco al minuto e la scadenza cade 43.200&nbsp;blocchi dopo l'apertura. Alice pu&ograve; restituire in qualunque momento prima.</p></li>
-        <li class="st" data-d="2.4" data-step="repay" data-r="0.45"><h3 class="st-k"><em>1</em>Alice restituisce</h3><p class="st-p">Paga 41.000&nbsp;USDt e riprende il bitcoin nella stessa transazione, firmata da tutti e due. A Bob vanno 40.900&nbsp;USDt, al protocollo 100.</p></li>
-        <li class="st" data-d="0.9" data-step="cut"><h3 class="st-k">E se Alice non paga?</h3><p class="st-p">Torniamo al giorno dell'apertura. Stavolta Alice non restituisce niente, perch&eacute; non pu&ograve; o perch&eacute; non le conviene pi&ugrave;.</p></li>
-        <li class="st" data-d="1.4" data-step="timeB"><h3 class="st-k">Passano 30 giorni</h3><p class="st-p">Per 43.200&nbsp;blocchi nessuno dei due pu&ograve; muovere il bitcoin da solo. Non c'&egrave; proroga: un blocco dopo la scadenza &egrave; gi&agrave; tardi.</p></li>
-        <li class="st" data-d="1.6" data-step="claim" data-r="0.6"><h3 class="st-k"><em>2</em>Bob prende il bitcoin</h3><p class="st-p">Quando vuole, firma da solo e prende tutta la garanzia: 1&nbsp;L-BTC, che nell'esempio vale 80.000&nbsp;USDt. Alice si tiene i 40.000&nbsp;USDt e perde il bitcoin.</p></li>
-        <li class="st st-outro" data-d="1.2" data-step="outro" aria-hidden="true"><p class="st-k">Chi rischia se il prezzo <span class="muted" id="h-moves-end">crolla?</span></p><p class="st-p">Il prestito continua. Bob ci perde solo se il bitcoin scende sotto 40.000&nbsp;USDt e Alice non paga: per questo vuole una garanzia che valga il doppio.</p></li>
+        <li class="st st-intro" data-d="1.2"><h2 class="st-k" id="h-moves">Come funziona il prestito</h2><p class="st-p">Alice ha 1&nbsp;L&#8209;BTC, bitcoin su Liquid. Le servono dollari per 30&nbsp;giorni, senza venderlo.</p></li>
+        <li class="st" data-d="1.8" data-step="offer"><h3 class="st-k"><em>01</em>Bob propone</h3><p class="st-p">40.000&nbsp;USDt per 30&nbsp;giorni al 2,5%, in 4&nbsp;rate, con 1&nbsp;L&#8209;BTC come collaterale. La proposta va nell'orderbook.</p></li>
+        <li class="st" data-d="2.2" data-step="accept" data-r="0.45"><h3 class="st-k"><em>02</em>Alice accetta</h3><p class="st-p">Sceglie la proposta di Bob. Templar scrive il contratto con tutte le uscite possibili.</p></li>
+        <li class="st" data-d="1.9" data-step="sign" data-r="0.5"><h3 class="st-k"><em>03</em>Firmano</h3><p class="st-p">Ognuno firma solo la sua parte. Dopo, nessuno pu&ograve; cambiare importi o destinatari.</p></li>
+        <li class="st" data-d="2.6" data-step="merge" data-r="0.45"><h3 class="st-k"><em>04</em>Templar unisce</h3><p class="st-p">Una sola transazione: il collaterale entra nel covenant, i dollari vanno ad Alice, Templar prende la sua commissione.</p></li>
+        <li class="st st-long" data-d="1.4" data-step="time"><h3 class="st-k">Una rata ogni 10.800&nbsp;blocchi</h3><p class="st-p">Su Liquid esce circa un blocco al minuto: 10.800&nbsp;blocchi sono 7&nbsp;giorni e mezzo.</p></li>
+        <li class="st" data-d="3.6" data-step="repay" data-r="0.4"><h3 class="st-k"><em>1</em>Alice paga le rate</h3><p class="st-p">10.400, 10.300, 10.200 e 10.100&nbsp;USDt, e solo verso Bob. Dopo l'ultima il collaterale torna ad Alice.</p></li>
+        <li class="st" data-d="0.9" data-step="cut"><h3 class="st-k">E se Alice non paga?</h3><p class="st-p">Torniamo all'apertura. Stavolta Alice non paga nessuna rata.</p></li>
+        <li class="st" data-d="1.6" data-step="timeB"><h3 class="st-k">Passano 43.200&nbsp;blocchi</h3><p class="st-p">Il collaterale resta nel covenant. Non c'&egrave; proroga: il blocco 43.201 &egrave; gi&agrave; tardi.</p></li>
+        <li class="st" data-d="1.6" data-step="claim" data-r="0.6"><h3 class="st-k"><em>2</em>Il collaterale va a Bob</h3><p class="st-p">Il covenant apre la strada di Bob, che prende 1&nbsp;L&#8209;BTC. Con qualche rata pagata, solo la parte che copre il debito.</p></li>
+        <li class="st st-outro" data-d="1.2" data-step="outro"><p class="st-k">Chi rischia se il prezzo <span class="muted" id="h-moves-end">crolla?</span></p><p class="st-p">Il prestito va avanti: non c'&egrave; oracolo. Bob perde solo se Alice non paga e il collaterale vale meno del debito. Per questo vale almeno il 150% del prestito: Bob ne ha chiesto il 200%.</p></li>
       </ol>
     </div>
 
@@ -312,47 +339,56 @@
           <svg class="rails" id="rails" focusable="false"></svg>
 
           <div class="dg-grid">
-            <div class="node" id="node-b">
-              <svg class="node-ic"><use href="#i-person"></use></svg>
-              <b class="node-k">Alice</b><span class="node-s">chiede</span>
-              <div class="pocket"><i class="slot slot-sm" data-slot="bs"></i><i class="slot slot-lg" data-slot="bA"></i></div>
-            </div>
-
-            <div class="node node-c" id="node-c">
-              <svg class="node-ic ic-lk"><use href="#i-lock"></use></svg>
-              <b class="node-k" id="deal-k">Contratto</b>
-              <ul class="terms" id="terms">
-                <li class="t-btc"><svg class="ic"><use href="#i-btc"></use></svg><i class="bar"><i class="bar-f"></i><i class="bar-x"></i></i><span>garanzia</span></li>
-                <li class="t-usd"><svg class="ic"><use href="#i-usd"></use></svg><i class="bar"><i class="bar-f"></i></i><span>prestito</span></li>
-                <li class="t-fee"><svg class="ic"><use href="#i-tag"></use></svg><i class="bar"><i class="bar-f"></i></i><span>commissione</span></li>
-                <li class="t-time"><svg class="ic"><use href="#i-blocks"></use></svg><i class="bar bar-minis"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></i><span>scadenza</span></li>
-              </ul>
-              <p class="sigs"><span class="sg" id="sg-b"><b class="sg-n">A</b><svg class="ic sg-ok"><use href="#i-check"></use></svg></span><span class="sg" id="sg-l"><b class="sg-n">B</b><svg class="ic sg-ok"><use href="#i-check"></use></svg></span></p>
-              <div class="pocket"><i class="slot slot-lg" data-slot="cA"></i></div>
-            </div>
-
             <div class="node" id="node-l">
               <svg class="node-ic"><use href="#i-person"></use></svg>
               <b class="node-k">Bob</b><span class="node-s">presta</span>
-              <div class="pocket"><i class="slot slot-lg" data-slot="lA"></i><i class="slot slot-sm" data-slot="ls1"></i><i class="slot slot-sm" data-slot="ls2"></i></div>
+              <div class="pocket"><i class="slot slot-sm" data-slot="lS"></i><i class="slot slot-lg" data-slot="lA"></i></div>
+            </div>
+
+            <div class="node node-c" id="node-c">
+              <svg class="node-ic ic-lk"><use href="#i-lock-open"></use></svg>
+              <b class="node-k">Contratto</b><span class="node-s">covenant</span>
+              <ul class="terms" id="terms">
+                <li class="t-btc"><svg class="ic"><use href="#i-btc"></use></svg><i class="bar"><i class="bar-f"></i><i class="bar-x"></i></i><span>collaterale</span></li>
+                <li class="t-usd"><svg class="ic"><use href="#i-usd"></use></svg><i class="bar"><i class="bar-f"></i></i><span>prestito</span></li>
+                <li class="t-rate"><svg class="ic"><use href="#i-tag"></use></svg><b class="tv">2,5%</b><span>tasso</span></li>
+                <li class="t-inst"><svg class="ic"><use href="#i-blocks"></use></svg><i class="bar bar-minis"><i></i><i></i><i></i><i></i></i><span>rate</span></li>
+                <li class="t-time"><svg class="ic"><use href="#i-flag"></use></svg><b class="tv">43.200</b><span>scadenza</span></li>
+              </ul>
+              <div class="pocket"><i class="slot slot-lg" data-slot="cA"></i></div>
+            </div>
+
+            <div class="node" id="node-b">
+              <svg class="node-ic"><use href="#i-person"></use></svg>
+              <b class="node-k">Alice</b><span class="node-s">chiede</span>
+              <div class="pocket"><i class="slot slot-lg" data-slot="aB"></i><i class="slot slot-sm" data-slot="aS"></i></div>
             </div>
           </div>
 
           <div class="lane">
-            <div class="toll" id="toll"><i class="slot slot-xs toll-slot" data-slot="ps"></i><svg class="ic"><use href="#i-squid"></use></svg><b>Protocollo</b></div>
+            <div class="tpl" id="tpl">
+              <i class="slot slot-xs tpl-slot" data-slot="ps"></i>
+              <p class="tpl-k"><img class="tpl-ic" src="assets/img/templar-cross.svg" alt="" width="24" height="24"><b>Templar</b><span class="tpl-fee">+ commissione</span></p>
+              <ul class="book"><li class="ob-x" aria-hidden="true"></li><li class="ob-bob" id="ob-bob" data-slot="ob">2,5%</li><li class="ob-x" aria-hidden="true"></li></ul>
+            </div>
           </div>
 
           <div class="chain" id="chain">
             <svg class="ic"><use href="#i-blocks"></use></svg>
-            <div class="blocks" id="blocks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="blocks" id="blocks"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b class="tick">10.800</b><b class="tick">21.600</b><b class="tick">32.400</b><b class="tick">43.200</b></div>
             <svg class="ic chain-flag"><use href="#i-flag"></use></svg>
+            <output class="blk-n mono num" id="blk-n" data-unit="blocchi" data-late="scaduto"><b>0</b> / 43.200 blocchi</output>
           </div>
 
           <div class="coin coin-lg is-btc" id="c-btc"><svg><use href="#g-btc"></use></svg></div>
           <div class="coin coin-lg is-usd" id="c-usd"><svg><use href="#g-usd"></use></svg></div>
-          <div class="coin coin-sm is-btc" id="c-orig"><svg><use href="#g-btc"></use></svg></div>
-          <div class="coin coin-xs is-usd" id="c-cut"><svg><use href="#g-usd"></use></svg></div>
-          <div class="coin coin-sm is-usd" id="c-fee"><svg><use href="#g-usd"></use></svg></div>
+          <div class="coin coin-lg is-usd" id="c-got"><svg><use href="#g-usd"></use></svg></div>
+          <div class="coin coin-sm is-usd c-inst"><svg><use href="#g-usd"></use></svg></div><div class="coin coin-sm is-usd c-inst"><svg><use href="#g-usd"></use></svg></div><div class="coin coin-sm is-usd c-inst"><svg><use href="#g-usd"></use></svg></div><div class="coin coin-sm is-usd c-inst"><svg><use href="#g-usd"></use></svg></div>
+          <div class="tok tok-rate" id="t-offer">2,5%</div>
+          <div class="tok tok-ok" id="t-ok"><svg><use href="#i-check"></use></svg></div>
+          <div class="tok tok-doc" id="t-sb"><svg><use href="#i-doc"></use></svg><b class="tok-ok"><svg><use href="#i-check"></use></svg></b></div>
+          <div class="tok tok-doc" id="t-sa"><svg><use href="#i-doc"></use></svg><b class="tok-ok"><svg><use href="#i-check"></use></svg></b></div>
+          <div class="tok tok-doc" id="t-tx"><svg><use href="#i-doc"></use></svg><img class="tok-x" src="assets/img/templar-cross.svg" alt="" width="12" height="12"></div>
         </div>
         <svg class="cut-ic" id="cut-ic"><use href="#i-swap"></use></svg>
       </div>
@@ -366,134 +402,152 @@
         <div class="pl-dots" id="pl-dots"></div>
         <button type="button" class="pl-btn pl-in" data-by="1" aria-label="Passo successivo"><svg aria-hidden="true"><use href="#i-next"></use></svg></button>
       </div>
-      <!-- phones: four stops, by tap (main.js initMobDiagram drives the engine's own dots) -->
+      <!-- phones: five stops, by tap (main.js initMobDiagram drives the engine's own dots) -->
       <div class="mob-step only-phone">
         <div class="mob-row">
           <button type="button" class="mob-btn" data-mob="-1" aria-label="Passo precedente"><svg aria-hidden="true"><use href="#i-prev"></use></svg></button>
-          <span class="mob-lbl mono" aria-live="polite">Passo 1 di 4</span>
+          <span class="mob-lbl mono" aria-live="polite">Passo 1 di 5</span>
           <button type="button" class="mob-btn" data-mob="1" aria-label="Passo successivo"><svg aria-hidden="true"><use href="#i-next"></use></svg></button>
         </div>
         <button type="button" class="mob-next"><span>Avanti</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></button>
       </div>
-      <p class="mob-note only-phone">La versione per computer mostra l'animazione completa, passo per passo.</p>
     </div>
+    <div class="wrap dg-docs"><p class="doc-line"><a href="docs/#flusso">Docs &middot; Il flusso passo per passo</a> <span aria-hidden="true">&#8594;</span></p></div>
   </div>
 </section>
 
-<!-- 002 · CONFRONTO — Templar Lend beside Aave, Morpho and a bank, in general terms; generic icons, no third-party marks -->
-<section class="sec" id="perche" data-nav="Confronto" aria-labelledby="h-why">
-  <span class="sec-num" aria-hidden="true">002</span>
+<!-- 002 · DOVE PUÒ ANDARE IL COLLATERALE — the covenant as a picture: the collateral sits in the vault's dial and the only ways
+     out are drawn as rails (an installment into a new covenant with less debt, back to the borrower, to the lender
+     after expiry); a fourth rail runs to a gate the network keeps shut. Beside it the four exits as rows; on desktop a
+     slow loop (main.js initExits) rides the coin down each rail in turn, a row click jumps to its rail; on phones a tap
+     runs one rail once. Then how Templar earns (plan C8), the assets Liquid can carry, one docs line.
+     Labels sit in HTML over the drawing, so they keep their size at every width -->
+<section class="sec" id="il-protocollo" data-nav="Protocollo" aria-labelledby="h-pr">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="label">SEC/002 &middot; <strong>Confronto</strong></p>
-      <div>
-        <h2 class="h2" id="h-why">Templar vs Altre soluzioni</h2>
-        <p class="lede" style="margin-top: var(--s2)">Con Templar Lend il bitcoin resta in un contratto sulla rete Liquid, tra chi chiede e chi presta. Le alternative pi&ugrave; vicine sono i protocolli di prestito su Ethereum, come Aave e Morpho, e la banca.</p>
+      <h2 class="h2 sec-t" id="h-pr"><span class="sec-n" aria-hidden="true">002</span>Dove pu&ograve; andare il collaterale</h2>
+      <p class="lede">Il collaterale sta in un covenant: uno script su Liquid che accetta solo le transazioni scritte nel contratto. Le regole le verificano i nodi della rete. Il collaterale vale dal&nbsp;150% del prestito in su, quanto vuoi.</p>
+    </div>
+    <div class="ex reveal" id="ex">
+      <div class="ex-fig" aria-hidden="true">
+        <svg class="ex-svg" viewBox="0 0 640 420" focusable="false">
+          <path class="ex-rail is-ok" data-ex="0" d="M320 244V328"></path>
+          <path class="ex-rail is-ok" data-ex="1" d="M274 197H99"></path>
+          <path class="ex-rail is-late" data-ex="2" d="M366 197H541"></path>
+          <path class="ex-rail is-no" data-ex="3" d="M320 158V84"></path>
+          <g class="ex-vault"><rect x="282" y="166" width="76" height="62" rx="6"></rect><circle cx="320" cy="197" r="19"></circle><path d="M320 182v30M305 197h30M350 187v20M282 178h-3v9h3M282 207h-3v9h3M293 228v8M347 228v8"></path></g>
+          <g class="ex-ghost"><rect x="289" y="334" width="62" height="50" rx="5"></rect><circle cx="320" cy="359" r="17"></circle><path d="M289 359h5M346 359h5"></path></g>
+          <g class="ex-debt"><rect x="366" y="366" width="18" height="6" rx="1"></rect><rect x="388" y="366" width="18" height="6" rx="1"></rect><rect x="410" y="366" width="18" height="6" rx="1"></rect><rect class="ex-d4" x="432" y="366" width="18" height="6" rx="1"></rect></g>
+          <g class="ex-gate"><circle cx="320" cy="58" r="20"></circle><path d="M312 50 328 66M328 50 312 66"></path></g>
+          <use class="ex-who" href="#i-person" x="54" y="175" width="44" height="44"></use>
+          <use class="ex-who" href="#i-person" x="542" y="175" width="44" height="44"></use>
+          <g class="ex-coin" transform="translate(320 197)"><circle r="15"></circle><use href="#g-btc" x="-10" y="-10" width="20" height="20"></use></g>
+        </svg>
+        <span class="ex-l is-k is-start" style="--x:366;--y:214;--ty:0%">Covenant</span>
+        <span class="ex-l" style="--x:76;--y:240">chi chiede</span>
+        <span class="ex-l" style="--x:564;--y:240">chi presta</span>
+        <span class="ex-l is-start" style="--x:366;--y:362;--ty:-100%">nuovo covenant</span>
+        <span class="ex-l is-start" style="--x:352;--y:58">altre transazioni</span>
+        <span class="ex-chip" data-ex="2" style="--x:454;--y:179">dopo la scadenza</span>
+      </div>
+      <div class="ex-side">
+        <ol class="ex-list" aria-label="Le uscite del covenant">
+          <li><button type="button" class="ex-row" data-ex="0" aria-pressed="false"><i class="ex-stub is-ok"></i><b class="ex-k">Rata pagata</b><span class="sr-only">: </span><span class="ex-v">nuovo covenant, con meno debito</span></button></li>
+          <li><button type="button" class="ex-row" data-ex="1" aria-pressed="false"><i class="ex-stub is-ok"></i><b class="ex-k">Tutto pagato</b><span class="sr-only">: </span><span class="ex-v">il collaterale torna a chi chiede</span></button></li>
+          <li><button type="button" class="ex-row" data-ex="2" aria-pressed="false"><i class="ex-stub is-late"></i><b class="ex-k">Scaduto</b><span class="sr-only">: </span><span class="ex-v">va a chi presta, dopo la scadenza</span></button></li>
+          <li><button type="button" class="ex-row" data-ex="3" aria-pressed="false"><i class="ex-stub is-no"></i><b class="ex-k">Qualsiasi altra transazione</b><span class="sr-only">: </span><span class="ex-v">la rete la rifiuta, anche se la prepara Templar</span></button></li>
+        </ol>
+        <div class="ex-tpl"><img src="assets/img/templar-cross.svg" alt="" width="28" height="28"><p>Templar tiene l'orderbook, unisce le firme e segue il contratto fino alla chiusura. Guadagna una commissione su ogni contratto che apre, senza prestare soldi suoi n&eacute; tenere fondi.</p></div>
       </div>
     </div>
-    <div class="schema reveal" role="table" aria-label="Templar Lend, Aave, Morpho e la banca a confronto">
+    <div class="ex-assets reveal">
+      <p class="ex-al">Funziona con qualsiasi asset emesso su Liquid, anche titoli tokenizzati.</p>
+      <ul class="ex-kinds">
+        <li><svg class="is-btc" aria-hidden="true"><use href="#i-btc"></use></svg>Bitcoin</li>
+        <li><svg class="is-usd" aria-hidden="true"><use href="#i-usd"></use></svg>Dollari digitali</li>
+        <li><svg aria-hidden="true"><use href="#i-share"></use></svg>Titoli tokenizzati</li>
+        <li><svg aria-hidden="true"><use href="#i-gem"></use></svg>Oggetti unici</li>
+      </ul>
+      <p class="ex-now"><i class="dot" aria-hidden="true"></i>Oggi l'app usa L&#8209;BTC e USDt di prova</p>
+    </div>
+    <p class="doc-line">Docs &middot; <a href="docs/#garanzia">Collaterale</a> &middot; <a href="docs/#covenant">Covenant</a> &middot; <a href="docs/#rate">Rate</a> &middot; <a href="docs/#asset">Asset</a> <span aria-hidden="true">&#8594;</span></p>
+  </div>
+</section>
+
+<!-- 003 · CONFRONTO — Templar beside the three common ways to borrow against bitcoin: a multisig priced by the
+     platform, a token on another blockchain, a bank or lender. Categories only, no names (plan C4); generic icons.
+     A tick only where Templar really wins, a dash where the answer is a trade-off. Each cell is a few words; the
+     explanations live in the docs (#confronto). Under Durata a 120×28 micro-chart per column (.dm, main.js
+     initSchemaMotion draws it once on view). The Templar column is the full design: the amber line says so. -->
+<section class="sec" id="perche" data-nav="Confronto" aria-labelledby="h-why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="h2 sec-t" id="h-why"><span class="sec-n" aria-hidden="true">003</span>Quattro tipi di prestito con collaterale in bitcoin</h2>
+    </div>
+    <div class="schema reveal" role="table" aria-label="Templar e altri tre tipi di prestito con collaterale in bitcoin, a confronto">
       <div class="sch-heads" role="row">
         <div class="sch-k" role="columnheader"><span class="sr-only">Criterio</span></div>
-        <div class="sch-head sch-us" role="columnheader"><img src="assets/img/templar-cross.svg" alt="" width="40" height="40"><b>Templar Lend</b><span>un contratto sulla rete Liquid</span></div>
-        <div class="sch-head" role="columnheader"><svg aria-hidden="true"><use href="#i-blocks"></use></svg><b>Aave</b><span>un pool di prestiti su Ethereum</span></div>
-        <div class="sch-head" role="columnheader"><svg aria-hidden="true"><use href="#i-link"></use></svg><b>Morpho</b><span>mercati isolati su Ethereum</span></div>
-        <div class="sch-head" role="columnheader"><svg aria-hidden="true"><use href="#i-bank"></use></svg><b>Banca</b><span>un prestito in filiale</span></div>
+        <div class="sch-head sch-us" role="columnheader"><img src="assets/img/templar-cross.svg" alt="" width="40" height="40"><b>Templar</b><span>contratto tra due persone</span></div>
+        <div class="sch-head" role="columnheader"><svg aria-hidden="true"><use href="#i-keys"></use></svg><b>Oracoli multisig</b><span>multisig, prezzo della piattaforma</span></div>
+        <div class="sch-head" role="columnheader"><svg aria-hidden="true"><use href="#i-link"></use></svg><b>Altre blockchain</b><span>un token in un pool</span></div>
+        <div class="sch-head" role="columnheader"><svg aria-hidden="true"><use href="#i-bank"></use></svg><b>Banche</b><span>collaterale in custodia</span></div>
       </div>
       <div class="sch-row" role="row">
-        <p class="sch-k" role="rowheader">Dove sta il bitcoin</p>
-        <div class="sch-c sch-us" role="cell" data-who="Templar Lend"><b class="yes">In un contratto su Liquid</b><span>L&#8209;BTC, cio&egrave; bitcoin sulla rete Liquid, bloccato in un contratto che vale solo per quel prestito.</span></div>
-        <div class="sch-c" role="cell" data-who="Aave"><b class="no">Impacchettato, in un pool</b><span>Serve una versione di bitcoin su Ethereum, come WBTC o cbBTC, emessa da un custode; finisce in un pool condiviso.</span></div>
-        <div class="sch-c" role="cell" data-who="Morpho"><b class="no">Impacchettato, in un mercato</b><span>Anche qui bitcoin su Ethereum (WBTC, cbBTC) emesso da un custode, in un mercato isolato.</span></div>
-        <div class="sch-c" role="cell" data-who="Banca"><b class="no">Nel conto della banca</b><span>Se accetta bitcoin in garanzia, lo tiene in custodia direttamente o tramite un'altra societ&agrave;.</span></div>
+        <p class="sch-k" role="rowheader">Bitcoin <span>dove sta il collaterale</span></p>
+        <div class="sch-c sch-us" role="cell" data-who="Templar"><b>L&#8209;BTC in un covenant</b></div>
+        <div class="sch-c" role="cell" data-who="Oracoli multisig"><b>BTC in un multisig</b></div>
+        <div class="sch-c" role="cell" data-who="Altre blockchain"><b class="no">Un token al posto del BTC</b></div>
+        <div class="sch-c" role="cell" data-who="Banche"><b class="no">In custodia del prestatore</b></div>
       </div>
       <div class="sch-row" role="row">
-        <p class="sch-k" role="rowheader">Chi pu&ograve; muoverlo</p>
-        <div class="sch-c sch-us" role="cell" data-who="Templar Lend"><b class="yes">Le due parti insieme</b><span>Prima della scadenza nessuno lo muove da solo; dopo, basta la firma di chi ha prestato. Con Templar Wallet il sito non pu&ograve; firmare.</span></div>
-        <div class="sch-c" role="cell" data-who="Aave"><b class="no">Il contratto, se il prezzo scende</b><span>Sotto una soglia chiunque pu&ograve; liquidare la garanzia al prezzo dell'oracolo.</span></div>
-        <div class="sch-c" role="cell" data-who="Morpho"><b class="no">Il contratto, se il prezzo scende</b><span>Ogni mercato ha la sua soglia: superata quella, la garanzia si pu&ograve; liquidare.</span></div>
-        <div class="sch-c" role="cell" data-who="Banca"><b class="no">La banca</b><span>Secondo il contratto che ha scritto lei.</span></div>
+        <p class="sch-k" role="rowheader">Stablecoin <span>in che moneta arriva</span></p>
+        <div class="sch-c sch-us" role="cell" data-who="Templar"><b>USDt su Liquid</b></div>
+        <div class="sch-c" role="cell" data-who="Oracoli multisig"><b>Pi&ugrave; reti, anche euro</b></div>
+        <div class="sch-c" role="cell" data-who="Altre blockchain"><b>La stablecoin della catena</b></div>
+        <div class="sch-c" role="cell" data-who="Banche"><b>Sul conto, o in stablecoin</b></div>
       </div>
       <div class="sch-row" role="row">
-        <p class="sch-k" role="rowheader">Cosa lo chiude prima del tempo</p>
-        <div class="sch-c sch-us" role="cell" data-who="Templar Lend"><b class="yes">Niente</b><span>Conta solo la scadenza, scritta in blocchi. Il prezzo del bitcoin non c'entra, perch&eacute; non c'&egrave; oracolo.</span></div>
-        <div class="sch-c" role="cell" data-who="Aave"><b class="no">Il prezzo</b><span>La liquidazione &egrave; automatica e dipende da un oracolo dei prezzi.</span></div>
-        <div class="sch-c" role="cell" data-who="Morpho"><b class="no">Il prezzo</b><span>Stesso meccanismo, con l'oracolo scelto da chi ha creato il mercato.</span></div>
-        <div class="sch-c" role="cell" data-who="Banca"><b class="no">La banca</b><span>Pu&ograve; chiedere altre garanzie o chiudere il prestito, se il contratto lo prevede.</span></div>
+        <p class="sch-k" role="rowheader">Fiducia <span>di chi ti fidi</span></p>
+        <div class="sch-c sch-us" role="cell" data-who="Templar"><b class="yes">N&eacute; custode n&eacute; oracolo</b></div>
+        <div class="sch-c" role="cell" data-who="Oracoli multisig"><b class="no">Piattaforma e oracolo</b></div>
+        <div class="sch-c" role="cell" data-who="Altre blockchain"><b class="no">Custode, oracolo, governance</b></div>
+        <div class="sch-c" role="cell" data-who="Banche"><b class="no">Prestatore e custode</b></div>
       </div>
       <div class="sch-row" role="row">
-        <p class="sch-k" role="rowheader">Il costo</p>
-        <div class="sch-c sch-us" role="cell" data-who="Templar Lend"><b class="yes">Fisso, scritto nell'offerta</b><span>Lo decide chi pubblica; chi accetta lo legge prima di firmare, e non cambia con i giorni.</span></div>
-        <div class="sch-c" role="cell" data-who="Aave"><b class="no">Variabile</b><span>Il tasso segue quanto &egrave; usato il pool e cambia in continuazione.</span></div>
-        <div class="sch-c" role="cell" data-who="Morpho"><b class="no">Variabile</b><span>Il tasso lo fissa il modello del mercato e si muove con la domanda.</span></div>
-        <div class="sch-c" role="cell" data-who="Banca"><b class="no">Deciso dalla banca</b><span>Tasso, spese di istruttoria e penali previste dal contratto.</span></div>
+        <p class="sch-k" role="rowheader">Privacy <span>chi vede gli importi</span></p>
+        <div class="sch-c sch-us" role="cell" data-who="Templar"><b class="yes">Importi nascosti</b></div>
+        <div class="sch-c" role="cell" data-who="Oracoli multisig"><b class="no">Indirizzo pubblico</b></div>
+        <div class="sch-c" role="cell" data-who="Altre blockchain"><b class="no">Tutto pubblico</b></div>
+        <div class="sch-c" role="cell" data-who="Banche"><b>Identit&agrave; verificata</b></div>
       </div>
-      <div class="sch-row" role="row">
-        <p class="sch-k" role="rowheader">La durata</p>
-        <div class="sch-c sch-us" role="cell" data-who="Templar Lend"><b class="yes">Fissa, in blocchi</b><span>Per esempio 43.200 blocchi, circa 30 giorni. Si pu&ograve; rimborsare prima.</span></div>
-        <div class="sch-c" role="cell" data-who="Aave"><b>Aperta</b><span>Finch&eacute; la garanzia regge il prezzo.</span></div>
-        <div class="sch-c" role="cell" data-who="Morpho"><b>Aperta</b><span>Finch&eacute; la garanzia regge il prezzo.</span></div>
-        <div class="sch-c" role="cell" data-who="Banca"><b>Da contratto</b><span>Rate e scadenze fissate dalla banca.</span></div>
+      <div class="sch-row sch-term" role="row">
+        <p class="sch-k" role="rowheader">Durata <span>cosa lo chiude</span></p>
+        <div class="sch-c sch-us" role="cell" data-who="Templar"><b class="yes">Fissa, senza margin call</b><svg class="dm" viewBox="0 0 120 28" aria-hidden="true" focusable="false"><path class="dm-ax" d="M0 25.5H108"></path><path class="dm-g" d="M2.0 18h4.4v4.4h-4.4zM7.6 18h4.4v4.4h-4.4zM13.2 18h4.4v4.4h-4.4zM18.8 18h4.4v4.4h-4.4z"></path><path class="dm-g" d="M28.0 18h4.4v4.4h-4.4zM33.6 18h4.4v4.4h-4.4zM39.2 18h4.4v4.4h-4.4zM44.8 18h4.4v4.4h-4.4z"></path><path class="dm-g" d="M54.0 18h4.4v4.4h-4.4zM59.6 18h4.4v4.4h-4.4zM65.2 18h4.4v4.4h-4.4zM70.8 18h4.4v4.4h-4.4z"></path><path class="dm-g" d="M80.0 18h4.4v4.4h-4.4zM85.6 18h4.4v4.4h-4.4zM91.2 18h4.4v4.4h-4.4zM96.8 18h4.4v4.4h-4.4z"></path><path class="dm-flag is-ok" d="M110.5 25.5V4.5h7.5l-2.4 3.5 2.4 3.5h-7.5"></path></svg></div>
+        <div class="sch-c" role="cell" data-who="Oracoli multisig"><b class="no">Fissa, con margin call</b><svg class="dm" viewBox="0 0 120 28" aria-hidden="true" focusable="false"><path class="dm-ax" d="M0 25.5H108"></path><path class="dm-th" d="M0 18H108"></path><path class="dm-p" pathLength="1" d="M2 9L12 7L22 10L32 6L42 8L52 12L60 18L66 23L74 21L84 15L94 13L104 11"></path><g class="dm-x"><circle cx="60" cy="18" r="4.2"></circle><path d="M57.8 15.8l4.4 4.4m0-4.4l-4.4 4.4"></path></g><path class="dm-flag" d="M110.5 25.5V4.5h7.5l-2.4 3.5 2.4 3.5h-7.5"></path></svg></div>
+        <div class="sch-c" role="cell" data-who="Altre blockchain"><b class="no">Aperta, tasso variabile</b><svg class="dm" viewBox="0 0 120 28" aria-hidden="true" focusable="false"><path class="dm-ax" d="M0 25.5H120"></path><path class="dm-th" d="M0 18H120"></path><path class="dm-p" pathLength="1" d="M2 9L12 7L22 10L32 6L42 8L52 12L60 18L66 23L74 21L84 15L94 13L104 11L118 9"></path><g class="dm-x"><circle cx="60" cy="18" r="4.2"></circle><path d="M57.8 15.8l4.4 4.4m0-4.4l-4.4 4.4"></path></g></svg></div>
+        <div class="sch-c" role="cell" data-who="Banche"><b class="no">Con margin call</b><svg class="dm" viewBox="0 0 120 28" aria-hidden="true" focusable="false"><path class="dm-ax" d="M0 25.5H108"></path><path class="dm-th" d="M0 18H108"></path><path class="dm-p" pathLength="1" d="M2 9L12 7L22 10L32 6L42 8L52 12L60 18L66 23L74 21L84 15L94 13L104 11"></path><g class="dm-x"><circle cx="60" cy="18" r="4.2"></circle><path d="M57.8 15.8l4.4 4.4m0-4.4l-4.4 4.4"></path></g><path class="dm-flag" d="M110.5 25.5V4.5h7.5l-2.4 3.5 2.4 3.5h-7.5"></path></svg></div>
       </div>
-      <div class="sch-row" role="row">
-        <p class="sch-k" role="rowheader">Chi presta</p>
-        <div class="sch-c sch-us" role="cell" data-who="Templar Lend"><b class="yes">Una persona</b><span>Chi chiede e chi presta si trovano sul mercato dell'app e firmano tra loro.</span></div>
-        <div class="sch-c" role="cell" data-who="Aave"><b>Un pool</b><span>Tanti depositanti insieme; nessuno sa a chi presta.</span></div>
-        <div class="sch-c" role="cell" data-who="Morpho"><b>Un mercato</b><span>Depositanti e prestatori in un mercato che chiunque pu&ograve; creare.</span></div>
-        <div class="sch-c" role="cell" data-who="Banca"><b>La banca</b><span>Con i suoi soldi, alle sue condizioni.</span></div>
-      </div>
+    </div>
+    <div class="sch-foot reveal">
+      <p class="sch-note">Con Templar resta la fiducia nella federazione di Liquid, che tiene i BTC, nell'emittente di USDt e nel codice del covenant.</p>
+      <p class="dl-alpha sch-alpha"><i class="dot" aria-hidden="true"></i>La colonna Templar descrive il protocollo completo; l'alpha usa un contratto a 2&nbsp;firme su&nbsp;2.</p>
+      <p class="doc-line">Docs &middot; <a href="docs/#confronto">Il confronto, casella per casella</a> &middot; <a href="docs/#riservatezza">Riservatezza</a> <span aria-hidden="true">&#8594;</span></p>
     </div>
   </div>
 </section>
 
-<!-- 003 · SICUREZZA — three things to know, in general terms, the small print behind a + -->
-<section class="sec" id="sicurezza" data-nav="Sicurezza" aria-labelledby="h-sec">
-  <span class="sec-num" aria-hidden="true">003</span>
+<!-- 004 · COSTI — the three fees drawn, each with one key word and one line: who pays whom, and when. The
+     network fee is a note under them; the details live in the docs (#commissioni) -->
+<section class="sec sec-fees" id="costi" data-nav="Costi" aria-labelledby="h-fees">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="label">SEC/003 &middot; <strong>Sicurezza</strong></p>
-      <div><h2 class="h2" id="h-sec">Chi controlla cosa</h2></div>
-    </div>
-    <div class="qa reveal">
-      <details class="qa-row">
-        <summary><span class="qa-q">Chi pu&ograve; muovere il bitcoin</span><span class="qa-a">Le due parti insieme; dopo la scadenza, chi ha prestato da solo.</span><i class="plus-i" aria-hidden="true"></i></summary>
-        <div class="qa-d"><p>Il bitcoin sta in un contratto sulla rete Liquid che si apre in due modi: con le firme di chi chiede e di chi presta insieme, in qualunque momento, oppure con la sola firma di chi ha prestato dal 43.200&deg; blocco dopo l'apertura. Chi chiede non pu&ograve; aprirlo da solo, quindi anche per rimborsare gli serve la firma dell'altra parte; se chi ha prestato non firma e aspetta la scadenza, pu&ograve; prendersi tutta la garanzia. &Egrave; un limite di questa versione, da tenere presente prima di firmare.</p></div>
-      </details>
-      <details class="qa-row">
-        <summary><span class="qa-q">Cosa vede il sito</span><span class="qa-a">Saldi e movimenti del wallet collegato, mai le chiavi.</span><i class="plus-i" aria-hidden="true"></i></summary>
-        <div class="qa-d">
-          <p>Templar Lend prepara ogni transazione e, quando ci sono tutte le firme, la invia alla rete. Con Templar Wallet collegato il sito non riceve mai la seed, cio&egrave; le parole di recupero, n&eacute; altre chiavi segrete, quindi non pu&ograve; firmare al posto di nessuno. <a href="#wallet">Come si firma &#8594;</a></p>
-          <div class="share">
-            <div class="share-col is-ok"><p class="label"><svg class="ic" aria-hidden="true"><use href="#i-check"></use></svg>Il wallet condivide</p><ul><li>Una copia del wallet in sola lettura (il &laquo;descriptor watch&#8209;only&raquo;): il sito vede indirizzi, saldi e movimenti.</li><li>La chiave pubblica per i contratti: il sito la usa per scrivere ogni prestito, e con quella non si pu&ograve; spendere niente.</li></ul></div>
-            <div class="share-col is-no"><p class="label"><svg class="ic" aria-hidden="true"><use href="#i-lock"></use></svg>Non condivide mai</p><ul><li>La seed e le chiavi private.</li><li>La password o il PIN del wallet.</li></ul></div>
-          </div>
-          <p>L'app offre anche un wallet di prova per fare esperimenti: in quel caso le chiavi le tiene il sito, che firma al posto di chi lo usa, e le condizioni del prestito finiscono in chiaro sulla rete.</p>
-        </div>
-      </details>
-      <details class="qa-row">
-        <summary><span class="qa-q">Se il sito chiude</span><span class="qa-a">Il contratto resta sulla rete Liquid.</span><i class="plus-i" aria-hidden="true"></i></summary>
-        <div class="qa-d"><p>Il contratto sta sulla rete Liquid, fuori dai server del sito. Le due parti possono chiuderlo insieme, e dopo la scadenza chi ha prestato anche da solo; oggi per&ograve; queste transazioni le prepara il sito. Ogni prestito ha un file di recupero pensato per farne a meno, e nessun wallet lo sa ancora leggere.</p></div>
-      </details>
-    </div>
-    <p class="status reveal">
-      <span class="tag tag-warn"><i class="dot"></i>Alpha</span>
-      <span class="muted">L'app &egrave; in versione alpha e per ora funziona solo sulla rete di prova, con monete senza valore. Il codice di Templar Wallet, compresa la sua parte del collegamento con il sito, &egrave; open source con licenza MIT: <a href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener">codice</a>, <a href="wallet/docs/">documentazione</a>. Il codice del protocollo e del sito non &egrave; ancora pubblico.</span>
-    </p>
-  </div>
-</section>
-
-<!-- 004 · COSTI -->
-<section class="sec sec-fees" id="costi" data-nav="Fee" aria-labelledby="h-fees">
-  <span class="sec-num" aria-hidden="true">004</span>
-  <div class="wrap">
-    <div class="sec-head-c reveal">
-      <p class="label">SEC/004 &middot; <strong>Costi</strong></p>
-      <h2 class="h2" id="h-fees">Fee trasparenti</h2>
-      <p class="lede">Ogni costo &egrave; deciso da chi pubblica il contratto e scritto nell'offerta. Chi accetta lo legge prima di firmare, e dopo non cambia: n&eacute; con i giorni, n&eacute; con il prezzo del bitcoin. Restano fuori solo le commissioni di rete, pochi centesimi in L&#8209;BTC.</p>
+      <h2 class="h2 sec-t" id="h-fees"><span class="sec-n" aria-hidden="true">004</span>Tutti i costi, prima di firmare</h2>
+      <p class="lede">Li scrive la proposta: chi accetta li legge prima di firmare, e dopo non cambiano.</p>
     </div>
     <div class="fees reveal snap" data-snap-label="Commissione">
-      <!-- loan fee: written at the start, flat while the blocks pass, paid at the end -->
+      <!-- interest: a fixed rate written at the start, flat while the blocks pass, paid with the installments -->
       <div class="fee">
-        <h3 class="h3">Commissione del prestito</h3>
+        <h3 class="h3">Interessi</h3>
         <svg class="fx fx-flat" viewBox="0 0 260 120" aria-hidden="true" focusable="false">
           <g class="fx-blocks"><rect x="33" y="88" width="14" height="14" rx="2"></rect><rect x="53" y="88" width="14" height="14" rx="2"></rect><rect x="73" y="88" width="14" height="14" rx="2"></rect><rect x="93" y="88" width="14" height="14" rx="2"></rect><rect x="113" y="88" width="14" height="14" rx="2"></rect><rect x="133" y="88" width="14" height="14" rx="2"></rect><rect x="153" y="88" width="14" height="14" rx="2"></rect><rect x="173" y="88" width="14" height="14" rx="2"></rect><rect x="193" y="88" width="14" height="14" rx="2"></rect><rect x="213" y="88" width="14" height="14" rx="2"></rect></g>
           <g class="fx-blocks-on"><rect class="fx-span" x="33" y="88" width="200" height="14"></rect><rect x="33" y="88" width="14" height="14" rx="2"></rect><rect x="53" y="88" width="14" height="14" rx="2"></rect><rect x="73" y="88" width="14" height="14" rx="2"></rect><rect x="93" y="88" width="14" height="14" rx="2"></rect><rect x="113" y="88" width="14" height="14" rx="2"></rect><rect x="133" y="88" width="14" height="14" rx="2"></rect><rect x="153" y="88" width="14" height="14" rx="2"></rect><rect x="173" y="88" width="14" height="14" rx="2"></rect><rect x="193" y="88" width="14" height="14" rx="2"></rect><rect x="213" y="88" width="14" height="14" rx="2"></rect></g>
@@ -503,9 +557,8 @@
           <use class="fx-ic" href="#i-tag" x="26" y="32" width="28" height="28"></use>
           <g class="fx-coin is-usd"><circle cx="220" cy="46" r="16"></circle><use href="#g-usd" x="208" y="34" width="24" height="24"></use></g>
         </svg>
-        <p class="fee-v is-word">Fissa</p>
-        <p class="fee-when label">al rimborso &middot; paga chi chiede &middot; in USDt</p>
-        <details class="more"><summary><i class="plus-i"></i><span>Dettagli</span></summary><p>La scrive chi pubblica, in USDt, ed &egrave; la stessa al giorno 1 e alla scadenza: non matura interessi. Se il prestito non viene rimborsato e chi ha prestato prende la garanzia, la commissione non la paga nessuno.</p></details>
+        <p class="fee-v is-word">Tasso fisso</p>
+        <p class="fee-when"><span>a ogni rata o al rimborso &middot;</span> <span>da chi chiede a chi presta</span></p>
       </div>
       <!-- opening fee: the borrower's small coin hops over to the lender when the loan opens; it never enters the contract -->
       <div class="fee">
@@ -517,160 +570,241 @@
           <use class="fx-ic" href="#i-person" x="206" y="52" width="40" height="40"></use>
           <text class="fx-t" x="58" y="110" text-anchor="middle">chiede</text><text class="fx-t" x="226" y="110" text-anchor="middle">presta</text>
         </svg>
-        <p class="fee-v is-word">All'apertura</p>
-        <p class="fee-when label">all'apertura &middot; da chi chiede a chi presta &middot; in L&#8209;BTC</p>
-        <details class="more"><summary><i class="plus-i"></i><span>Dettagli</span></summary><p>Va a chi presta nella stessa transazione che apre il prestito, fuori dal contratto, e resta sua anche se il rimborso arriva il giorno dopo. La decide chi pubblica e pu&ograve; essere zero.</p></details>
+        <p class="fee-v is-word">Facoltativa</p>
+        <p class="fee-when"><span>all'apertura &middot;</span> <span>da chi chiede a chi presta &middot;</span> <span>in L&#8209;BTC &middot;</span> <span>pu&ograve; essere zero</span></p>
       </div>
-      <!-- protocol share: one thin slice of the loan fee, out of what the lender gets back -->
+      <!-- Templar's fee: the two signed sheets meet and become one transaction; in that moment a coin drops into the cross -->
       <div class="fee">
-        <h3 class="h3">Quota del protocollo</h3>
-        <svg class="fx fx-slice" viewBox="0 0 260 120" aria-hidden="true" focusable="false">
-          <use class="fx-ic" href="#i-person" x="14" y="36" width="40" height="40"></use>
-          <g class="fx-pie is-usd"><path d="M126 56L158.340 45.490A34 34 0 1 0 158.340 66.510Z"></path><use href="#g-usd" x="104" y="38" width="36" height="36"></use></g>
-          <path class="fx-wedge" d="M126 56L158.340 45.490A34 34 0 0 1 158.340 66.510Z"></path>
-          <use class="fx-ic fx-squid" href="#i-squid" x="208" y="36" width="40" height="40"></use>
-          <text class="fx-t" x="34" y="110" text-anchor="middle">presta</text><text class="fx-t" x="228" y="110" text-anchor="middle">protocollo</text>
+        <h3 class="h3">Commissione di Templar</h3>
+        <svg class="fx fx-join" viewBox="0 0 260 120" aria-hidden="true" focusable="false">
+          <g class="fx-sheet fx-s1"><use class="fx-ic" href="#i-doc" x="22" y="7" width="36" height="36"></use><circle class="fx-sig" cx="55" cy="11" r="8"></circle><use class="fx-ok" href="#i-check" x="50" y="6" width="10" height="10"></use></g>
+          <g class="fx-sheet fx-s2"><use class="fx-ic" href="#i-doc" x="22" y="51" width="36" height="36"></use><circle class="fx-sig" cx="55" cy="55" r="8"></circle><use class="fx-ok" href="#i-check" x="50" y="50" width="10" height="10"></use></g>
+          <g class="fx-tx"><use class="fx-ic" href="#i-doc" x="96" y="26" width="42" height="42"></use></g>
+          <path class="fx-rule" d="M146 47H186"></path><path class="fx-head" d="M186 41l9 6-9 6Z"></path>
+          <g class="fx-drop"><circle cx="150" cy="47" r="10"></circle><use href="#i-tag" x="143" y="40" width="14" height="14"></use></g>
+          <image class="fx-cross" href="assets/img/templar-cross.svg" x="198" y="23" width="48" height="48"></image>
+          <text class="fx-t" x="40" y="110" text-anchor="middle">firme</text><text class="fx-t" x="222" y="110" text-anchor="middle">Templar</text>
         </svg>
-        <p class="fee-v is-word">Una quota</p>
-        <p class="fee-when label">al rimborso &middot; dalla parte di chi presta &middot; in USDt</p>
-        <details class="more"><summary><i class="plus-i"></i><span>Dettagli</span></summary><p>Una percentuale della commissione del prestito, scritta nell'offerta, va a chi gestisce Templar Lend; il resto a chi ha prestato. La percentuale la sceglie chi pubblica, e pu&ograve; essere zero.</p></details>
+        <p class="fee-v is-word">All'apertura</p>
+        <p class="fee-when"><span>quando Templar unisce le firme &middot;</span> <span>l'importo &egrave; nella proposta</span></p>
       </div>
     </div>
-    <p class="fees-note reveal">Le commissioni di rete, pochi centesimi in L&#8209;BTC, le paga chi chiede all'apertura e al rimborso, e chi presta se prende la garanzia. Per questo a chi chiede serve un po' di L&#8209;BTC fuori dal contratto.</p>
+    <div class="fees-foot reveal">
+      <p class="fees-note">In pi&ugrave; la rete Liquid chiede pochi centesimi in L&#8209;BTC a ogni transazione.</p>
+      <p class="doc-line">Docs &middot; <a href="docs/#commissioni">Commissioni</a> <span aria-hidden="true">&#8594;</span></p>
+    </div>
   </div>
 </section>
 
-<!-- 005 · LA FIRMA — the two ways to sign, side by side in one sheet: Templar Wallet and, on the test
-     network, another wallet. The connector diagram lives in 006, as the wallet's advantage -->
-<section class="sec" id="wallet" data-nav="Firma" aria-labelledby="h-wallet">
-  <span class="sec-num" aria-hidden="true">005</span>
+<!-- 005 · SICUREZZA — who controls the collateral and who takes which risk, as a spec sheet: three columns (borrower,
+     lender, the site shutting down), then on the same grid the keys (what the wallet shares, what it never shares),
+     the alpha limit in amber and the docs line. Nothing hidden: the long answers live in the docs -->
+<section class="sec" id="sicurezza" data-nav="Sicurezza" aria-labelledby="h-sec">
   <div class="wrap">
     <div class="sec-head reveal">
-      <p class="label">SEC/005 &middot; <strong>La firma</strong></p>
-      <div>
-        <h2 class="h2" id="h-wallet">Firmi con il tuo wallet</h2>
-        <p class="lede" style="margin-top: var(--s2)">Il sito prepara ogni transazione; il wallet mostra quanto esce e quanto entra, e se i conti tornano firmi. Oggi puoi collegare Templar Wallet oppure, sulla rete di prova, un altro wallet.</p>
+      <h2 class="h2 sec-t" id="h-sec"><span class="sec-n" aria-hidden="true">005</span>Chi controlla, chi rischia</h2>
+    </div>
+    <div class="risk reveal">
+      <ul class="risk-row snap" data-snap-label="Rischio">
+        <li class="risk-c"><svg class="risk-ic is-btc" aria-hidden="true"><use href="#i-btc"></use></svg><h3 class="risk-k">Se chiedi</h3><p class="risk-v">Se non paghi entro la scadenza perdi il collaterale, o la parte che copre il debito.</p></li>
+        <li class="risk-c"><svg class="risk-ic is-usd" aria-hidden="true"><use href="#i-usd"></use></svg><h3 class="risk-k">Se presti</h3><p class="risk-v">Se il prezzo crolla e chi chiede non paga, il collaterale pu&ograve; valere meno del prestito.</p></li>
+        <li class="risk-c"><svg class="risk-ic" aria-hidden="true"><use href="#i-blocks"></use></svg><h3 class="risk-k">Se il sito chiude</h3><p class="risk-v">Il covenant resta su Liquid: chi chiede pu&ograve; ancora pagare, chi presta pu&ograve; ancora prendere il collaterale dopo la scadenza.</p></li>
+      </ul>
+      <div class="keys">
+        <h3 class="h3 keys-t">Le chiavi restano nel tuo wallet</h3>
+        <div class="keys-c is-ok"><p class="keys-k"><svg aria-hidden="true"><use href="#i-check"></use></svg>Il wallet condivide</p><ul><li>Una copia in sola lettura</li><li>La chiave pubblica per i contratti</li></ul></div>
+        <div class="keys-c is-no"><p class="keys-k"><svg aria-hidden="true"><use href="#i-lock"></use></svg>Non condivide mai</p><ul><li>Seed e chiavi private</li><li>Password o PIN</li></ul></div>
       </div>
     </div>
-
-    <div class="sgn reveal snap" data-snap-label="Wallet" aria-label="I due modi di firmare">
-      <article class="sgn-col" aria-labelledby="h-sgn-1">
-        <h3 class="sgn-t" id="h-sgn-1"><img src="assets/img/templar-cross.svg" alt="" width="28" height="28">Templar Wallet</h3>
-        <dl class="sgn-kv">
-          <div><dt>Chiavi</dt><dd>Sul tuo computer. Il sito ne riceve una copia in sola lettura.</dd></div>
-          <div><dt>Firma</dt><dd>Ogni richiesta arriva con un link <span class="mono">templar://</span>; il wallet la ricontrolla, poi firmi tu.</dd></div>
-          <div><dt>Rete</dt><dd>Rete di prova oggi; &egrave; il wallet pensato per l'uso vero.</dd></div>
-          <div><dt>Dove</dt><dd>macOS, Windows, Linux. Su Android la firma arriva pi&ugrave; avanti.</dd></div>
-        </dl>
-        <a class="sgn-more" href="#connector">Come funziona il connector <span aria-hidden="true">&#8595;</span></a>
-      </article>
-      <article class="sgn-col" aria-labelledby="h-sgn-2">
-        <h3 class="sgn-t" id="h-sgn-2"><svg aria-hidden="true"><use href="#i-wallet"></use></svg>Un altro wallet</h3>
-        <dl class="sgn-kv">
-          <div><dt>Chiavi</dt><dd>Le tiene il sito: porti le 12 o 24 parole di un wallet di prova, oppure l'app ne crea uno.</dd></div>
-          <div><dt>Firma</dt><dd>La fa il sito al posto tuo.</dd></div>
-          <div><dt>Rete</dt><dd>Solo rete di prova, con monete senza valore.</dd></div>
-          <div><dt>Dove</dt><dd>Nel browser, senza installare niente.</dd></div>
-        </dl>
-      </article>
+    <div class="risk-foot reveal">
+      <p class="dl-alpha risk-alpha"><i class="dot" aria-hidden="true"></i>Alpha: oggi per rimborsare serve anche la firma di chi presta, e le transazioni le prepara ancora il sito.</p>
+      <p class="doc-line">Docs &middot; <a href="docs/#sicurezza">Sicurezza</a> &middot; <a href="docs/#riservatezza">Riservatezza</a> <span aria-hidden="true">&#8594;</span></p>
     </div>
   </div>
 </section>
 
-<!-- 006 · TEMPLAR WALLET — the wallet straightens as you scroll (ContainerScroll, React island), then what it
-     does for Alice, the connector as its advantage (moved here from 005) and the way to its own page -->
-<section class="sec sec-tw" id="templar-wallet" data-nav="Wallet" aria-labelledby="h-tw">
-  <span class="sec-num" aria-hidden="true">006</span>
+<!-- 006 · FIRMA — Templar prepares the transaction, the wallet shows what comes in and what goes out, you sign your
+     part. Order inside: the head over the real dashboard that straightens as you scroll (ContainerScroll, React
+     island; a still frame on phones), the connector strip (site → templar:// → wallet, three one-line steps), the
+     two ways to sign as a two-column list on hairlines, the CTAs with the amber line, the docs line -->
+<section class="sec" id="wallet" data-nav="Firma" aria-labelledby="h-wallet">
   <div class="tw-show">
-    <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(a,s,c)=>s in a?g(a,s,{enumerable:!0,configurable:!0,writable:!0,value:c}):a[s]=c;var l=(a,s,c)=>w(a,typeof s!="symbol"?s+"":s,c);var E=new Set(["__proto__","constructor","prototype"]);{let a={0:t=>y(t),1:t=>c(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(c(t)),5:t=>new Set(c(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in a?a[p](e):void 0},c=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let r=this.querySelectorAll("astro-slot"),n={},d=this.querySelectorAll("template[data-astro-template]");for(let o of d){let i=o.closest(this.tagName);i!=null&&i.isSameNode(this)&&(n[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of r){let i=o.closest(this.tagName);i!=null&&i.isSameNode(this)&&(n[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let i=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(i+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${i}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),r.disconnect(),this.childrenConnectedCallback()},r=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});r.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let r=new URL(e,document.baseURI);return r.searchParams.set("astro-retry",Date.now().toString()),r.toString()}async importWithRetry(e){try{return await import(e)}catch(r){return await new Promise(n=>setTimeout(n,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let r=this.getAttribute("component-url"),n=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:r}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${r}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),r=this.getAttribute("client");if(Astro[r]===void 0){window.addEventListener(`astro:${r}`,()=>this.start(),{once:!0});return}try{await Astro[r](async()=>{let n=this.getAttribute("renderer-url");try{let[d,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),n?this.importWithRetry(n):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=d;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=d[h]}return this.hydrator=u,this.hydrate}catch(d){return this.handleHydrationError(d),()=>{}}},e,this)}catch(n){this.handleHydrationError(n)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="Z2snrEr" prefix="r1" component-url="/_astro/container-scroll-animation.-4gEn1G3.js" component-export="ContainerScroll" renderer-url="/_astro/client.RMePetAg.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ContainerScroll&quot;,&quot;value&quot;:true}" await-children><div class="h-[48rem] md:h-[80rem] flex items-center justify-center relative p-2 md:p-20"><div class="py-10 md:py-40 w-full relative" style="perspective:1000px"><div class="div max-w-5xl mx-auto text-center" style="transform:none"><astro-slot name="titleComponent"><div class="tw-show-head">
-        <p class="label">SEC/006 &middot; <strong>Il wallet</strong></p>
-        <h2 class="h2" id="h-tw">Templar Wallet, il wallet fatto per Templar Lend</h2>
-        <p class="lede">Templar Wallet &egrave; un wallet open source per Bitcoin e Liquid, per ora sul computer: tiene il bitcoin, firma i prestiti e con le stesse parole di recupero salva anche le chiavi dei prestiti.</p>
+    <style>astro-island,astro-slot,astro-static-slot{display:contents}</style><script>(()=>{var e=async t=>{await(await t())()};(self.Astro||(self.Astro={})).load=e;window.dispatchEvent(new Event("astro:load"));})();</script><script>(()=>{var g=Object.defineProperty;var w=(a,s,c)=>s in a?g(a,s,{enumerable:!0,configurable:!0,writable:!0,value:c}):a[s]=c;var l=(a,s,c)=>w(a,typeof s!="symbol"?s+"":s,c);var E=new Set(["__proto__","constructor","prototype"]);{let a={0:t=>y(t),1:t=>c(t),2:t=>new RegExp(t),3:t=>new Date(t),4:t=>new Map(c(t)),5:t=>new Set(c(t)),6:t=>BigInt(t),7:t=>new URL(t),8:t=>new Uint8Array(t),9:t=>new Uint16Array(t),10:t=>new Uint32Array(t),11:t=>Number.POSITIVE_INFINITY*t},s=t=>{let[p,e]=t;return p in a?a[p](e):void 0},c=t=>t.map(s),y=t=>typeof t!="object"||t===null?t:Object.fromEntries(Object.entries(t).map(([p,e])=>[p,s(e)]));class f extends HTMLElement{constructor(){super(...arguments);l(this,"Component");l(this,"hydrator");l(this,"hydrate",async()=>{var b;if(!this.hydrator||!this.isConnected)return;let e=(b=this.parentElement)==null?void 0:b.closest("astro-island[ssr]");if(e){e.addEventListener("astro:hydrate",this.hydrate,{once:!0});return}let r=this.querySelectorAll("astro-slot"),n={},d=this.querySelectorAll("template[data-astro-template]");for(let o of d){let i=o.closest(this.tagName);i!=null&&i.isSameNode(this)&&(n[o.getAttribute("data-astro-template")||"default"]=o.innerHTML,o.remove())}for(let o of r){let i=o.closest(this.tagName);i!=null&&i.isSameNode(this)&&(n[o.getAttribute("name")||"default"]=o.innerHTML)}let u;try{u=this.hasAttribute("props")?y(JSON.parse(this.getAttribute("props"))):{}}catch(o){let i=this.getAttribute("component-url")||"<unknown>",v=this.getAttribute("component-export");throw v&&(i+=` (export ${v})`),console.error(`[hydrate] Error parsing props for component ${i}`,this.getAttribute("props"),o),o}let h;await this.hydrator(this)(this.Component,u,n,{client:this.getAttribute("client")}),this.removeAttribute("ssr"),this.dispatchEvent(new CustomEvent("astro:hydrate"))});l(this,"unmount",()=>{this.isConnected||this.dispatchEvent(new CustomEvent("astro:unmount"))})}disconnectedCallback(){document.removeEventListener("astro:after-swap",this.unmount),document.addEventListener("astro:after-swap",this.unmount,{once:!0})}connectedCallback(){if(!this.hasAttribute("await-children")||document.readyState==="interactive"||document.readyState==="complete")this.childrenConnectedCallback();else{let e=()=>{document.removeEventListener("DOMContentLoaded",e),r.disconnect(),this.childrenConnectedCallback()},r=new MutationObserver(()=>{var n;((n=this.lastChild)==null?void 0:n.nodeType)===Node.COMMENT_NODE&&this.lastChild.nodeValue==="astro:end"&&(this.lastChild.remove(),e())});r.observe(this,{childList:!0}),document.addEventListener("DOMContentLoaded",e)}}async childrenConnectedCallback(){let e=this.getAttribute("before-hydration-url");e&&await import(e),this.start()}getRetryImportUrl(e){let r=new URL(e,document.baseURI);return r.searchParams.set("astro-retry",Date.now().toString()),r.toString()}async importWithRetry(e){try{return await import(e)}catch(r){return await new Promise(n=>setTimeout(n,1e3)),import(this.getRetryImportUrl(e))}}handleHydrationError(e){let r=this.getAttribute("component-url"),n=new CustomEvent("astro:hydration-error",{cancelable:!0,bubbles:!0,composed:!0,detail:{error:e,componentUrl:r}});this.dispatchEvent(n)&&console.error(`[astro-island] Error hydrating ${r}`,e)}async start(){let e=JSON.parse(this.getAttribute("opts")),r=this.getAttribute("client");if(Astro[r]===void 0){window.addEventListener(`astro:${r}`,()=>this.start(),{once:!0});return}try{await Astro[r](async()=>{let n=this.getAttribute("renderer-url");try{let[d,{default:u}]=await Promise.all([this.importWithRetry(this.getAttribute("component-url")),n?this.importWithRetry(n):Promise.resolve({default:()=>()=>{}})]),h=this.getAttribute("component-export")||"default";if(h.includes(".")){this.Component=d;for(let m of h.split(".")){if(E.has(m)||!this.Component||typeof this.Component!="object"&&typeof this.Component!="function"||!Object.hasOwn(this.Component,m))throw new Error(`Invalid component export path: ${h}`);this.Component=this.Component[m]}}else{if(E.has(h))throw new Error(`Invalid component export path: ${h}`);this.Component=d[h]}return this.hydrator=u,this.hydrate}catch(d){return this.handleHydrationError(d),()=>{}}},e,this)}catch(n){this.handleHydrationError(n)}}attributeChangedCallback(){this.hydrate()}}l(f,"observedAttributes",["props"]),customElements.get("astro-island")||customElements.define("astro-island",f)}})();</script><astro-island uid="JMsGJ" prefix="r1" component-url="/_astro/container-scroll-animation.-4gEn1G3.js" component-export="ContainerScroll" renderer-url="/_astro/client.RMePetAg.js" props="{}" ssr client="load" opts="{&quot;name&quot;:&quot;ContainerScroll&quot;,&quot;value&quot;:true}" await-children><div class="h-[48rem] md:h-[80rem] flex items-center justify-center relative p-2 md:p-20"><div class="py-10 md:py-40 w-full relative" style="perspective:1000px"><div class="div max-w-5xl mx-auto text-center" style="transform:none"><astro-slot name="titleComponent"><div class="tw-show-head">
+        <h2 class="h2 sec-t" id="h-wallet"><span class="sec-n" aria-hidden="true">006</span>Firmi con il tuo wallet</h2>
+        <p class="lede">Templar prepara la transazione. Templar Wallet ti mostra cosa entra e cosa esce, e tu firmi solo la tua parte.</p>
       </div></astro-slot></div><div class="max-w-5xl -mt-12 mx-auto h-auto md:h-[40rem] w-full border-4 border-[#6C6C6C] p-2 md:p-6 bg-[#222222] rounded-[20px] md:rounded-[30px] shadow-2xl" style="box-shadow:0 0 #0000004d, 0 9px 20px #0000004a, 0 37px 37px #00000042, 0 84px 50px #00000026, 0 149px 60px #0000000a, 0 233px 65px #00000003;transform:scale(1.05) rotateX(20deg)"><div class="aspect-[16/10] md:aspect-auto h-auto md:h-full w-full overflow-hidden rounded-xl md:rounded-2xl bg-gray-100 dark:bg-zinc-900 md:p-4"><astro-slot>
       
-      <picture class="tw-scr tw-scr-dark"><source srcset="assets/img/wallet/dashboard-dark.webp" type="image/webp"><img src="assets/img/wallet/dashboard-dark.jpg" alt="La dashboard: il saldo, il grafico degli ultimi 30 giorni e le due reti" width="1280" height="800" loading="lazy" decoding="async" draggable="false"></picture>
-      <picture class="tw-scr tw-scr-light"><source srcset="assets/img/wallet/dashboard-light.webp" type="image/webp"><img src="assets/img/wallet/dashboard-light.jpg" alt="La dashboard: il saldo, il grafico degli ultimi 30 giorni e le due reti (tema chiaro)" width="1280" height="800" loading="lazy" decoding="async" draggable="false"></picture>
+      <picture class="tw-scr tw-scr-dark"><source srcset="assets/img/wallet/dashboard-dark.webp" type="image/webp"><img src="assets/img/wallet/dashboard-dark.jpg" alt="Templar Wallet: il saldo, il grafico degli ultimi 30 giorni e le due reti" width="1280" height="800" loading="lazy" decoding="async" draggable="false"></picture>
+      <picture class="tw-scr tw-scr-light"><source srcset="assets/img/wallet/dashboard-light.webp" type="image/webp"><img src="assets/img/wallet/dashboard-light.jpg" alt="Templar Wallet: il saldo, il grafico degli ultimi 30 giorni e le due reti (tema chiaro)" width="1280" height="800" loading="lazy" decoding="async" draggable="false"></picture>
     </astro-slot></div></div></div></div><template data-astro-template="title-component"><div class="tw-show-head">
-        <p class="label">SEC/006 &middot; <strong>Il wallet</strong></p>
-        <h2 class="h2" id="h-tw">Templar Wallet, il wallet fatto per Templar Lend</h2>
-        <p class="lede">Templar Wallet &egrave; un wallet open source per Bitcoin e Liquid, per ora sul computer: tiene il bitcoin, firma i prestiti e con le stesse parole di recupero salva anche le chiavi dei prestiti.</p>
+        <h2 class="h2 sec-t" id="h-wallet"><span class="sec-n" aria-hidden="true">006</span>Firmi con il tuo wallet</h2>
+        <p class="lede">Templar prepara la transazione. Templar Wallet ti mostra cosa entra e cosa esce, e tu firmi solo la tua parte.</p>
       </div></template><!--astro:end--></astro-island>
   </div>
   <div class="wrap">
-    <div class="tw-info reveal">
-      <p class="tw-brand"><img src="assets/img/templar-cross.svg" alt="" width="60" height="60"><span>Templar Wallet</span></p>
-      <ul class="tw-points tw-points-row snap" data-snap-label="Punto">
-        <li><svg class="way-ic" aria-hidden="true"><use href="#i-github"></use></svg><div><h3 class="h3">Open source</h3><p>Il codice si legge e si ricostruisce riga per riga, con licenza MIT.</p></div></li>
-        <li><svg class="way-ic" aria-hidden="true"><use href="#i-swap"></use></svg><div><h3 class="h3">Bitcoin + Liquid</h3><p>BTC, L&#8209;BTC e gli asset di Liquid come USDt in un wallet solo.</p></div></li>
-        <li><svg class="way-ic" aria-hidden="true"><use href="#i-shield"></use></svg><div><h3 class="h3">Gestione multisig facilitata</h3><p>Pi&ugrave; chiavi che devono essere d'accordo, con una procedura guidata, anche con dispositivi come Blockstream Jade.</p></div></li>
-      </ul>
-      <div class="tw-conn" id="connector">
-        <div class="tw-conn-head">
-          <p class="label">Il vantaggio &middot; <strong>Templar connector</strong></p>
-          <h3 class="tw-conn-h">Le richieste di firma arrivano da sole nel wallet</h3>
-          <p class="lede">Il sito manda ogni richiesta come link <span class="mono">templar://</span> o QR, valido 15 minuti. Templar Wallet la apre da s&eacute;, ricontrolla importi e indirizzi e ti chiede di firmare, senza niente da copiare a mano. Con un altro wallet questo controllo non c'&egrave;, perch&eacute; le chiavi le tiene il sito.</p>
-        </div>
-        <div class="conn reveal only-desktop" aria-label="Dal sito al wallet">
-          <figure class="cn-site">
-            <div class="win">
-              <div class="win-bar"><i class="d d1"></i><i class="d d2"></i><i class="d d3"></i><span class="win-url">templar-lend &middot; app</span></div>
-              <div class="win-pg">
-                <p class="label">Il sito</p>
-                <p class="win-h">Apertura del prestito</p>
-                <ul class="win-rows">
-                  <li><i class="d-btc"></i><b>1 L-BTC</b><span>&#8594; contratto</span></li>
-                  <li><i class="d-usd"></i><b>40.000 USDt</b><span>&#8594; Alice</span></li>
-                  <li><i class="d-btc"></i><b>0,002 L-BTC</b><span>&#8594; Bob</span></li>
-                </ul>
-                <p class="win-small">attende le firme di Alice e Bob</p>
-                <span class="cta cta-sm win-cta"><span>Apri e firma</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></span>
-              </div>
-            </div>
-            <figcaption class="label">Il sito &middot; nel browser</figcaption>
-          </figure>
-          <div class="cn-link" aria-hidden="true"><i class="ln out"></i><span class="lab">da firmare</span><i class="ln back"></i><span class="lab is-proof">firmata</span></div>
-          <figure class="cn-conn">
-            <div class="conn-box">
-              <p class="label is-primary">Templar connector</p>
-              <span class="conn-ring"><img src="assets/img/templar-cross.svg" alt="" width="44" height="44"></span>
-              <p class="conn-scheme mono">templar://</p>
-              <p class="win-small">link o QR &middot; vale 15 minuti</p>
-            </div>
-            <figcaption class="label">Il collegamento</figcaption>
-          </figure>
-          <div class="cn-link" aria-hidden="true"><i class="ln out"></i><span class="lab">da firmare</span><i class="ln back"></i><span class="lab is-proof">firmata</span></div>
-          <figure class="cn-wallet">
-            <div class="lap"><picture><source srcset="assets/img/wallet/send-review.webp" type="image/webp"><img src="assets/img/wallet/send-review.jpg" alt="Templar Wallet sul computer: la revisione della transazione, con entrate, uscite e commissione di rete, prima della firma" width="1280" height="800" loading="lazy" decoding="async"></picture></div>
-            <figcaption class="label">Templar Wallet &middot; sul computer</figcaption>
-          </figure>
-        </div>
+    <ol class="cstrip reveal" aria-label="Dal sito al wallet">
+      <li class="cs-step">
+        <span class="cs-ic"><svg aria-hidden="true"><use href="#i-browser"></use></svg></span>
+        <span class="cs-k"><b>1</b> Il sito</span>
+        <p class="cs-cap">Il sito prepara la transazione</p>
+        <span class="cs-wire" aria-hidden="true"><i class="ln out"></i><span class="lab">da firmare</span><i class="ln back"></i><span class="lab is-proof">firmata</span></span>
+      </li>
+      <li class="cs-step">
+        <span class="cs-ic cs-ring"><img src="assets/img/templar-cross.svg" alt="" width="40" height="40"></span>
+        <span class="cs-k is-scheme"><b>2</b> templar://</span>
+        <p class="cs-cap">Il link <span class="mono">templar://</span> apre il wallet &middot; vale 15&nbsp;minuti</p>
+        <span class="cs-wire" aria-hidden="true"><i class="ln out"></i><span class="lab">da firmare</span><i class="ln back"></i><span class="lab is-proof">firmata</span></span>
+      </li>
+      <li class="cs-step">
+        <span class="cs-ic"><svg aria-hidden="true"><use href="#i-laptop"></use></svg></span>
+        <span class="cs-k"><b>3</b> Templar Wallet</span>
+        <p class="cs-cap">Controlli importi e destinatari, poi firmi</p>
+      </li>
+    </ol>
 
-        <ol class="way reveal" aria-label="Il giro di firme">
-          <li><svg class="way-ic" aria-hidden="true"><use href="#i-link"></use></svg><h3 class="h3">1 &middot; Il link</h3><p>Alice apre il link <span class="mono">templar://</span> e la richiesta compare in Templar Wallet. Resta valida 15 minuti: se scade, non si muove niente.</p></li>
-          <li><svg class="way-ic" aria-hidden="true"><use href="#i-pen"></use></svg><h3 class="h3">2 &middot; La firma</h3><p>Alice controlla importi e destinatari nel wallet. Se i conti tornano firma, altrimenti chiude e non succede niente.</p></li>
-          <li><svg class="way-ic" aria-hidden="true"><use href="#i-send"></use></svg><h3 class="h3">3 &middot; L'invio</h3><p>Quando ha firmato anche Bob, il sito invia la transazione alla rete, che la registra in un blocco dopo circa un minuto.</p></li>
-        </ol>
-        <p class="mob-note only-phone">Il disegno del collegamento sito &#8594; wallet &egrave; nella versione per computer.</p>
-      </div>
-      <div class="tw-ctas">
-        <a class="cta" href="wallet/"><span>Scopri Templar Wallet</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
-        <a class="btn btn-ghost" href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener">Codice su GitHub &#8594;</a>
-        <p class="label tw-note">Firma i prestiti sul computer (macOS, Windows, Linux) &middot; su Android non ancora</p>
-      </div>
+    <div class="sign2 reveal snap" data-snap-label="Modo di firmare">
+      <article class="sign-c" aria-labelledby="h-sgn-1">
+        <h3 class="sign-t" id="h-sgn-1"><img src="assets/img/templar-cross.svg" alt="" width="28" height="28">Templar Wallet</h3>
+        <ul class="sign-l"><li>Chiavi sul tuo computer</li><li>Firmi tu, nel wallet</li><li>macOS, Windows, Linux</li></ul>
+      </article>
+      <article class="sign-c" aria-labelledby="h-sgn-2">
+        <h3 class="sign-t" id="h-sgn-2"><svg aria-hidden="true"><use href="#i-wallet"></use></svg>Wallet di prova</h3>
+        <ul class="sign-l"><li>Le chiavi le tiene il sito, che firma per te</li><li>Nel browser, senza installare niente</li><li>Solo rete di prova; i termini del prestito si vedono sulla rete</li></ul>
+      </article>
     </div>
+
+    <div class="wl-ctas reveal">
+      <a class="btn btn-ghost" href="wallet/">Scopri Templar Wallet <span aria-hidden="true">&#8594;</span></a>
+      <a class="btn btn-ghost" href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener">Codice su GitHub <span aria-hidden="true">&#8594;</span></a>
+      <p class="dl-alpha"><i class="dot" aria-hidden="true"></i>Alpha &middot; rete di prova</p>
+      <p class="wl-note">Open source (MIT) &middot; su Android la firma arriva pi&ugrave; avanti</p>
+    </div>
+    <p class="doc-line">Docs &middot; <a href="docs/#flusso">Il flusso</a> &middot; <a href="docs/#sicurezza">Sicurezza</a> <span aria-hidden="true">&#8594;</span></p>
   </div>
 </section>
 
-<!-- CHIUSURA — the one thing to do next -->
+<!-- 007 · CHIUSURA — the two crusaders hand over the sword, then the one thing to do next, the protocol docs as a
+     quiet alternative and the address for investors. The drawing stays outside .reveal: it plays its own draw-in
+     once, when it enters the screen. -->
 <section class="sec sec-cta" id="inizia" data-nav="Inizia" aria-labelledby="h-cta">
-  <span class="sec-num" aria-hidden="true">007</span>
-  <div class="wrap cta-final reveal">
-    <p class="label">SEC/007 &middot; <strong>Inizia</strong></p>
-    <h2 class="display cta-h" id="h-cta">In attesa dell'app, dai un'occhiata al wallet</h2>
-    <p class="lede">Sul mercato dell'app potrai chiedere un prestito, come Alice, o offrirne uno, come Bob. Ti serviranno Templar Wallet sul computer e un po' di monete di prova, che sono gratis. Non dovrai registrarti.</p>
-    <a class="cta cta-hero cta-xl" href="wallet/"><span>Vai a Templar Wallet</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
-    <span class="cta cta-sm is-soon" aria-disabled="true"><span>Apri l'app</span><em>in arrivo</em></span>
-    <p class="cta-note label">Rete di prova Liquid &middot; monete senza valore</p>
+  <div class="wrap cta-final">
+    <div class="tc-wrap cta-knights" data-astro-cid-4ughdgb4>
+  <svg id="tc-7neg3b" class="tc" viewBox="0 0 900 520" role="img" aria-label="Il cavaliere che presta consegna la spada a quello che prende in prestito; tra loro la croce di Templar sigilla il contratto" focusable="false" xmlns="http://www.w3.org/2000/svg" data-astro-cid-4ughdgb4>
+    <defs data-astro-cid-4ughdgb4>
+      <path id="tc-7neg3b-cross" pathLength="1" d="M 180.000,44.008 C 177.505,44.205 175.034,44.768 172.538,44.985 C 170.041,45.202 167.526,45.152 165.021,45.311 C 162.515,45.469 159.984,45.611 157.503,45.936 C 155.023,46.260 152.603,46.771 150.137,47.259 C 147.671,47.746 144.926,47.840 142.710,48.859 C 140.493,49.878 137.415,51.448 136.836,53.373 C 136.257,55.299 137.931,58.358 139.235,60.414 C 140.540,62.469 142.960,63.863 144.663,65.705 C 146.366,67.546 147.860,69.528 149.453,71.462 C 151.045,73.396 152.760,75.268 154.217,77.306 C 155.674,79.345 156.900,81.543 158.192,83.693 C 159.485,85.842 160.787,87.993 161.971,90.203 C 163.155,92.413 164.225,94.683 165.297,96.952 C 166.370,99.221 167.405,101.517 168.404,103.818 C 169.403,106.118 170.465,108.391 171.292,110.753 C 172.118,113.115 172.686,115.567 173.363,117.988 C 174.039,120.408 174.705,122.863 175.350,125.276 C 175.995,127.689 176.741,129.986 177.235,132.467 C 177.729,134.949 178.298,137.714 178.313,140.167 C 178.328,142.619 178.728,145.714 177.327,147.181 C 175.925,148.649 172.387,148.864 169.904,148.970 C 167.422,149.077 164.909,148.204 162.432,147.822 C 159.955,147.441 157.488,147.210 155.044,146.681 C 152.600,146.151 150.173,145.367 147.769,144.646 C 145.365,143.926 142.965,143.234 140.620,142.358 C 138.276,141.482 136.021,140.343 133.703,139.389 C 131.384,138.436 128.978,137.697 126.711,136.634 C 124.445,135.572 122.288,134.245 120.101,133.017 C 117.915,131.789 115.715,130.593 113.590,129.264 C 111.465,127.935 109.385,126.513 107.350,125.043 C 105.315,123.573 103.329,122.016 101.381,120.441 C 99.433,118.866 97.486,117.317 95.662,115.595 C 93.838,113.873 92.327,111.749 90.437,110.108 C 88.547,108.468 86.426,106.048 84.323,105.750 C 82.220,105.452 79.278,106.640 77.819,108.319 C 76.361,109.998 76.101,113.340 75.573,115.825 C 75.045,118.311 74.993,120.757 74.650,123.232 C 74.307,125.708 73.799,128.188 73.516,130.680 C 73.233,133.171 73.112,135.681 72.952,138.183 C 72.792,140.685 72.728,143.190 72.556,145.690 C 72.383,148.190 72.010,150.680 71.918,153.184 C 71.825,155.688 71.976,158.204 72.001,160.715 C 72.027,163.226 72.079,165.741 72.068,168.250 C 72.057,170.759 71.955,173.262 71.936,175.768 C 71.917,178.274 71.876,180.779 71.952,183.288 C 72.028,185.797 72.195,188.314 72.392,190.821 C 72.589,193.328 72.869,195.839 73.137,198.332 C 73.404,200.826 73.704,203.306 73.997,205.781 C 74.291,208.256 74.536,210.686 74.897,213.183 C 75.258,215.680 75.405,218.399 76.164,220.760 C 76.923,223.122 77.684,226.215 79.453,227.350 C 81.222,228.484 84.678,228.456 86.777,227.567 C 88.877,226.677 90.201,223.726 92.048,222.012 C 93.895,220.297 95.928,218.874 97.859,217.280 C 99.790,215.686 101.692,214.039 103.633,212.447 C 105.575,210.854 107.486,209.204 109.509,207.725 C 111.531,206.246 113.628,204.875 115.767,203.573 C 117.905,202.272 120.118,201.081 122.341,199.917 C 124.565,198.753 126.833,197.657 129.106,196.588 C 131.378,195.518 133.663,194.468 135.977,193.501 C 138.290,192.534 140.619,191.602 142.988,190.786 C 145.356,189.971 147.762,189.242 150.189,188.607 C 152.616,187.972 155.101,187.476 157.548,186.977 C 159.995,186.479 162.343,185.939 164.871,185.616 C 167.399,185.293 170.459,184.584 172.718,185.041 C 174.976,185.498 177.583,186.485 178.423,188.358 C 179.262,190.231 178.018,193.703 177.757,196.278 C 177.496,198.853 177.203,201.342 176.854,203.808 C 176.504,206.275 176.230,208.651 175.660,211.078 C 175.089,213.506 174.243,215.990 173.430,218.374 C 172.617,220.757 171.653,223.034 170.781,225.380 C 169.908,227.726 169.203,230.158 168.196,232.450 C 167.189,234.742 165.897,236.905 164.738,239.133 C 163.580,241.361 162.458,243.620 161.245,245.817 C 160.033,248.013 158.836,250.221 157.464,252.314 C 156.092,254.407 154.557,256.394 153.013,258.374 C 151.470,260.354 149.831,262.306 148.203,264.197 C 146.574,266.088 144.959,267.844 143.240,269.721 C 141.521,271.598 138.875,273.399 137.889,275.459 C 136.903,277.519 136.271,280.329 137.323,282.083 C 138.375,283.837 141.830,285.100 144.201,285.984 C 146.572,286.868 149.086,286.978 151.551,287.386 C 154.016,287.794 156.501,288.162 158.992,288.432 C 161.483,288.701 163.994,288.864 166.496,289.004 C 168.997,289.143 171.504,289.087 174.001,289.269 C 176.498,289.451 178.974,289.980 181.475,290.096 C 183.976,290.211 186.495,289.975 189.006,289.962 C 191.517,289.949 194.030,290.001 196.540,290.018 C 199.050,290.036 201.558,290.096 204.066,290.066 C 206.573,290.036 209.077,289.942 211.582,289.837 C 214.087,289.732 216.593,289.591 219.097,289.437 C 221.601,289.282 224.110,289.146 226.607,288.912 C 229.104,288.678 231.597,288.356 234.079,288.032 C 236.562,287.708 239.030,287.431 241.503,286.968 C 243.977,286.504 246.796,286.370 248.920,285.248 C 251.045,284.127 253.824,282.237 254.250,280.236 C 254.677,278.235 252.846,275.285 251.478,273.244 C 250.109,271.202 247.739,269.830 246.039,267.989 C 244.339,266.149 242.859,264.140 241.278,262.199 C 239.696,260.258 238.055,258.356 236.549,256.346 C 235.042,254.335 233.561,252.267 232.239,250.135 C 230.918,248.003 229.753,245.786 228.620,243.555 C 227.488,241.323 226.484,239.029 225.443,236.746 C 224.401,234.464 223.383,232.161 222.371,229.860 C 221.359,227.559 220.242,225.287 219.371,222.941 C 218.499,220.596 217.787,218.205 217.142,215.786 C 216.497,213.368 216.066,210.861 215.501,208.431 C 214.936,206.000 214.233,203.697 213.752,201.205 C 213.271,198.713 212.590,195.909 212.616,193.479 C 212.641,191.050 212.435,188.031 213.905,186.627 C 215.374,185.222 218.936,185.120 221.433,185.053 C 223.931,184.986 226.414,185.835 228.888,186.224 C 231.362,186.614 233.834,186.850 236.277,187.388 C 238.719,187.925 241.143,188.719 243.544,189.449 C 245.945,190.179 248.346,190.871 250.682,191.766 C 253.019,192.661 255.275,193.783 257.562,194.819 C 259.849,195.855 262.144,196.906 264.407,197.983 C 266.670,199.061 268.962,200.062 271.142,201.286 C 273.322,202.510 275.399,203.931 277.488,205.328 C 279.577,206.724 281.645,208.188 283.677,209.663 C 285.709,211.139 287.749,212.595 289.680,214.180 C 291.610,215.766 293.453,217.432 295.260,219.177 C 297.067,220.923 298.564,223.084 300.523,224.656 C 302.483,226.227 304.870,228.355 307.017,228.606 C 309.165,228.858 312.026,227.847 313.409,226.163 C 314.793,224.479 314.832,221.019 315.320,218.504 C 315.807,215.990 315.986,213.544 316.333,211.076 C 316.680,208.608 317.122,206.185 317.403,203.696 C 317.684,201.207 317.880,198.646 318.019,196.140 C 318.158,193.634 318.058,191.153 318.236,188.660 C 318.414,186.166 318.952,183.682 319.085,181.179 C 319.219,178.677 319.059,176.154 319.035,173.645 C 319.010,171.135 318.946,168.630 318.938,166.121 C 318.930,163.613 318.956,161.106 318.984,158.595 C 319.012,156.084 319.123,153.565 319.109,151.056 C 319.094,148.547 319.072,146.039 318.898,143.542 C 318.723,141.046 318.379,138.566 318.060,136.077 C 317.741,133.587 317.325,131.089 316.985,128.604 C 316.644,126.119 316.336,123.653 316.018,121.166 C 315.699,118.679 315.754,116.078 315.074,113.682 C 314.393,111.286 313.652,108.089 311.934,106.791 C 310.217,105.494 306.831,105.130 304.767,105.897 C 302.702,106.665 301.302,109.564 299.549,111.398 C 297.795,113.232 296.106,115.215 294.243,116.903 C 292.380,118.591 290.374,120.043 288.370,121.525 C 286.366,123.008 284.283,124.374 282.220,125.800 C 280.158,127.226 278.107,128.716 275.995,130.081 C 273.883,131.446 271.756,132.804 269.549,133.991 C 267.343,135.177 265.044,136.180 262.756,137.201 C 260.469,138.222 258.152,139.180 255.826,140.117 C 253.501,141.054 251.162,141.962 248.804,142.824 C 246.445,143.686 244.077,144.568 241.674,145.290 C 239.272,146.013 236.836,146.680 234.388,147.158 C 231.941,147.635 229.506,147.842 226.991,148.155 C 224.475,148.467 221.654,149.325 219.294,149.033 C 216.935,148.740 213.877,148.135 212.834,146.399 C 211.790,144.663 212.806,141.153 213.033,138.617 C 213.260,136.081 213.677,133.626 214.195,131.180 C 214.714,128.735 215.535,126.373 216.143,123.943 C 216.752,121.514 217.152,119.011 217.846,116.602 C 218.540,114.193 219.449,111.844 220.307,109.488 C 221.164,107.133 221.961,104.750 222.991,102.469 C 224.022,100.189 225.352,98.037 226.491,95.803 C 227.630,93.570 228.629,91.269 229.824,89.066 C 231.020,86.864 232.385,84.741 233.664,82.587 C 234.942,80.433 236.045,78.180 237.494,76.142 C 238.944,74.104 240.732,72.257 242.360,70.360 C 243.988,68.462 245.545,66.619 247.261,64.757 C 248.976,62.894 251.513,61.245 252.651,59.185 C 253.789,57.126 254.959,54.181 254.090,52.398 C 253.221,50.615 249.794,49.297 247.438,48.485 C 245.081,47.673 242.432,47.883 239.953,47.526 C 237.475,47.170 235.052,46.643 232.567,46.347 C 230.082,46.050 227.543,45.975 225.044,45.749 C 222.545,45.522 220.072,45.139 217.574,44.989 C 215.075,44.840 212.552,45.022 210.054,44.849 C 207.556,44.676 205.087,44.096 202.587,43.952 C 200.087,43.808 197.567,44.012 195.053,43.988 C 192.540,43.963 190.016,43.802 187.507,43.805 C 184.999,43.809 182.495,43.811 180.000,44.008 Z" data-astro-cid-4ughdgb4></path>
+      <linearGradient id="tc-7neg3b-ground" gradientUnits="userSpaceOnUse" x1="110" y1="0" x2="790" y2="0" data-astro-cid-4ughdgb4>
+        <stop offset="0" stop-color="currentColor" stop-opacity="0" data-astro-cid-4ughdgb4></stop>
+        <stop offset=".22" stop-color="currentColor" stop-opacity=".55" data-astro-cid-4ughdgb4></stop>
+        <stop offset=".78" stop-color="currentColor" stop-opacity=".55" data-astro-cid-4ughdgb4></stop>
+        <stop offset="1" stop-color="currentColor" stop-opacity="0" data-astro-cid-4ughdgb4></stop>
+      </linearGradient>
+    </defs>
+
+    <g class="tc-ground" stroke="url(#tc-7neg3b-ground)" data-astro-cid-4ughdgb4>
+      <path class="tc-gd" pathLength="1" d="M 450 496 L 110 496" data-astro-cid-4ughdgb4></path>
+      <path class="tc-gd" pathLength="1" d="M 450 496 L 790 496" data-astro-cid-4ughdgb4></path>
+    </g>
+
+    <g class="tc-fig tc-fig-L" data-astro-cid-4ughdgb4>
+      <path class="tc-ln tc-g1" pathLength="1" d="M 221 84 C 221 75 227 70 236 70 L 253 70 C 262 70 268 75 268 84 L 269 116 C 269 122.5 265 126.5 259 127 L 229 127.5 C 223 127.5 220 123.5 220 117 Z" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g4 tc-fine" pathLength="1" d="M 221.4 81 Q 244.5 85.5 267.9 81 M 255 70.6 L 255 126.8" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g4" pathLength="1" d="M 226 91.6 L 252.2 92.6 L 252.2 97 L 226 96.2 Z M 258 92.6 L 267.9 91.9 L 268 96.2 L 258 97 Z" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g5 tc-fine tc-dt" pathLength="1" d="M 261 104.5 A 1.5 1.5 0 1 0 264 104.5 A 1.5 1.5 0 1 0 261 104.5 M 257.1 108.4 A 1.5 1.5 0 1 0 260.1 108.4 A 1.5 1.5 0 1 0 257.1 108.4 M 261 108.4 A 1.5 1.5 0 1 0 264 108.4 A 1.5 1.5 0 1 0 261 108.4 M 264.9 108.4 A 1.5 1.5 0 1 0 267.9 108.4 A 1.5 1.5 0 1 0 264.9 108.4 M 261 112.3 A 1.5 1.5 0 1 0 264 112.3 A 1.5 1.5 0 1 0 261 112.3 M 238.5 106.5 A 1.5 1.5 0 1 0 241.5 106.5 A 1.5 1.5 0 1 0 238.5 106.5 M 234.6 110.4 A 1.5 1.5 0 1 0 237.6 110.4 A 1.5 1.5 0 1 0 234.6 110.4 M 238.5 110.4 A 1.5 1.5 0 1 0 241.5 110.4 A 1.5 1.5 0 1 0 238.5 110.4 M 242.4 110.4 A 1.5 1.5 0 1 0 245.4 110.4 A 1.5 1.5 0 1 0 242.4 110.4 M 238.5 114.3 A 1.5 1.5 0 1 0 241.5 114.3 A 1.5 1.5 0 1 0 238.5 114.3" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g1" pathLength="1" d="M 227 127.5 C 219 135 208 139 198 143 C 188 147 182.5 154 180.5 165" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g1" pathLength="1" d="M 261 127 C 268 134 278 138 288 142 C 297 146 302 153 304 163" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g4 tc-fine" pathLength="1" d="M 199 144 C 207 155.5 224 162.5 243.5 162.5 C 263 162.5 279 155.5 287 143" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g5 tc-fine tc-dt" pathLength="1" d="M 221 138.4 Q 223.8 140.8 226.5 138.4 M 228 137.6 Q 230.8 140 233.5 137.6 M 235 136.7 Q 237.8 139.1 240.5 136.7 M 242 136.1 Q 244.8 138.5 247.5 136.1 M 249 137 Q 251.8 139.4 254.5 137 M 256 137.8 Q 258.8 140.2 261.5 137.8 M 207 145 Q 209.8 147.4 212.5 145 M 214 145 Q 216.8 147.4 219.5 145 M 221 145 Q 223.8 147.4 226.5 145 M 228 145 Q 230.8 147.4 233.5 145 M 235 145 Q 237.8 147.4 240.5 145 M 242 145 Q 244.8 147.4 247.5 145 M 249 145 Q 251.8 147.4 254.5 145 M 256 145 Q 258.8 147.4 261.5 145 M 263 145 Q 265.8 147.4 268.5 145 M 270 145 Q 272.8 147.4 275.5 145 M 277 145 Q 279.8 147.4 282.5 145 M 217 153 Q 219.8 155.4 222.5 153 M 224 153 Q 226.8 155.4 229.5 153 M 231 153 Q 233.8 155.4 236.5 153 M 238 153 Q 240.8 155.4 243.5 153 M 245 153 Q 247.8 155.4 250.5 153 M 252 153 Q 254.8 155.4 257.5 153 M 259 153 Q 261.8 155.4 264.5 153 M 266 153 Q 268.8 155.4 271.5 153" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g1" pathLength="1" d="M 201.5 177 C 204 200 207.5 225 210.5 248 M 287 177 C 284.5 200 280.5 225 276.5 248" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g1" pathLength="1" d="M 210.5 248 Q 243.5 253 276.5 248 L 277.5 256 Q 243.5 261 209.5 256 Z" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g4 tc-fine" pathLength="1" d="M 238 250.1 L 249 250.4 L 249 258.1 L 238 257.8 Z" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g1" pathLength="1" d="M 209.5 256 C 205 298 198 356 188 427 C 199 431 209 432 219 430 C 229 428 237 431.5 245 433 C 254 434.5 262 431 271 429.5 C 281 428 291 430 301 426 C 291 356 283.5 298 277.5 256" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g5 tc-fine" pathLength="1" d="M 222 296 C 219 344 214 390 209.2 431.4 M 266 296 C 269 344 274 390 279 429.2 M 244.5 326 C 244.8 368 245 404 245 432.6" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g2" pathLength="1" d="M 214 432.2 C 213 450 213.5 466 215 480 C 213 488 214 494 220 495 L 248 495 C 254 495 254 489 248 487.5 C 241 486 236 483.5 232 480 C 234 466 235.5 450 235 432.4" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g2" pathLength="1" d="M 258 433.4 C 258.5 450 259 466 260 480 C 258 488 259 494 265 495 L 294 495 C 300 495 300 489 294 487.5 C 287 486 281 483.5 276.5 480 C 279 466 279.5 450 278 430.2" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g5 tc-fine tc-dt" pathLength="1" d="M 216.5 443 Q 219.2 445.4 222 443 M 224 443 Q 226.8 445.4 229.5 443 M 216.5 457 Q 219.2 459.4 222 457 M 224 457 Q 226.8 459.4 229.5 457 M 216.5 471 Q 219.2 473.4 222 471 M 224 471 Q 226.8 473.4 229.5 471 M 261 443 Q 263.8 445.4 266.5 443 M 268.5 443 Q 271.2 445.4 274 443 M 261 457 Q 263.8 459.4 266.5 457 M 268.5 457 Q 271.2 459.4 274 457 M 261 471 Q 263.8 473.4 266.5 471 M 268.5 471 Q 271.2 473.4 274 471" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g2" pathLength="1" d="M 180.5 165 C 176 186 173 210 172.5 234 C 172 256 175 278 181 298 C 180 306 182 314 188 317.5 C 194 320.5 200 317 200.5 311 C 201 304 199.5 296 197.5 290 C 194 272 192.5 254 193.5 236 C 195 218 198 198 200 178" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g5 tc-fine" pathLength="1" d="M 180.4 294.2 Q 189 292.2 197 287.2 M 173 234 Q 183 238.2 193.5 236" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g5 tc-fine tc-dt" pathLength="1" d="M 177 184 Q 179.8 186.4 182.5 184 M 185 185 Q 187.8 187.4 190.5 185 M 175.5 198 Q 178.2 200.4 181 198 M 183.5 199 Q 186.2 201.4 189 199 M 174.5 212 Q 177.2 214.4 180 212 M 182.5 213 Q 185.2 215.4 188 213 M 175 252 Q 177.8 254.4 180.5 252 M 183 253 Q 185.8 255.4 188.5 253 M 176.5 266 Q 179.2 268.4 182 266 M 184.5 267 Q 187.2 269.4 190 267" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g5 tc-fine tc-dt" pathLength="1" d="M 292 188 Q 294.8 190.4 297.5 188 M 299.5 188 Q 302.2 190.4 305 188 M 292 202 Q 294.8 204.4 297.5 202 M 299.5 202 Q 302.2 204.4 305 202 M 292.5 216 Q 295.2 218.4 298 216 M 299.5 216 Q 302.2 218.4 305 216" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g2 tc-arm" pathLength="1" d="M 288 178 C 288.5 198 289.5 220 291 238 C 291 242.5 299 247.6 303.2 245.9 C 319.7 240.9 338.8 232.8 355.5 222.1 C 357 221.3 359 220.3 361 219 C 364.5 216.4 368 214.6 372 213.8 C 375 213.2 376.5 212.2 376.5 210 C 376.5 207.4 374.5 205.8 371 205.8 L 356.5 205.8 C 353.5 205.9 351.8 207.6 351 210.9 C 338 216.1 319.8 219.8 309 225.2 C 309.8 205 308.8 181 304 163" data-astro-cid-4ughdgb4><animate attributeName="d" dur="2.35s" begin="indefinite" fill="freeze" calcMode="linear" keyTimes="0;0.4468;0.4851;0.5234;0.5617;0.6;0.6383;0.6766;0.7149;0.7532;0.7915;0.8298;1" values="M 288 178 C 288.5 198 289.5 220 291 238 C 291 242.5 297 247.2 301.5 246.4 C 318.7 245 339 241 357.6 234 C 359.2 233.5 361.4 233 363.6 232.1 C 367.6 230.3 371.4 229.2 375.5 229.3 C 378.5 229.3 380.2 228.7 380.6 226.5 C 381.2 224 379.6 222 376.1 221.3 L 362 218.3 C 359 217.7 357 219 355.5 222.1 C 341.7 224.5 320.6 224.7 309 227.8 C 309.8 205 308.8 181 304 163;M 288 178 C 288.5 198 289.5 220 291 238 C 291 242.5 297 247.2 301.5 246.4 C 318.7 245 339 241 357.6 234 C 359.2 233.5 361.4 233 363.6 232.1 C 367.6 230.3 371.4 229.2 375.5 229.3 C 378.5 229.3 380.2 228.7 380.6 226.5 C 381.2 224 379.6 222 376.1 221.3 L 362 218.3 C 359 217.7 357 219 355.5 222.1 C 341.7 224.5 320.6 224.7 309 227.8 C 309.8 205 308.8 181 304 163;M 288 178 C 288.5 198 289.5 220 291 238 C 291 242.5 297.1 247.2 301.5 246.4 C 318.7 244.9 339 240.8 357.6 233.7 C 359.2 233.3 361.4 232.7 363.6 231.8 C 367.5 230 371.3 229 375.4 229 C 378.5 229 380.2 228.3 380.6 226.2 C 381.1 223.6 379.5 221.7 376.1 221 L 361.9 218 C 358.9 217.5 356.9 218.8 355.5 221.9 C 341.7 224.4 320.6 224.6 309 227.7 C 309.8 205 308.8 181 304 163;M 288 178 C 288.5 198 289.5 220 291 238 C 291 242.5 297.2 247.2 301.6 246.3 C 318.9 244.6 339 240.2 357.5 232.8 C 359.1 232.3 361.3 231.7 363.5 230.8 C 367.4 228.9 371.2 227.8 375.3 227.8 C 378.3 227.7 380 227 380.4 224.9 C 380.9 222.3 379.2 220.4 375.8 219.7 L 361.5 217 C 358.6 216.5 356.6 217.9 355.2 221 C 341.4 223.7 320.6 224.3 309 227.6 C 309.8 205 308.8 181 304 163;M 288 178 C 288.5 198 289.5 220 291 238 C 291 242.5 297.6 247.3 302 246.3 C 319.1 243.9 339.1 238.7 357.3 230.7 C 358.9 230.1 361 229.4 363.2 228.4 C 367 226.4 370.8 225.1 374.8 224.9 C 377.9 224.8 379.5 224 379.9 221.9 C 380.2 219.3 378.5 217.4 375 216.9 L 360.7 214.7 C 357.7 214.3 355.8 215.8 354.5 218.9 C 340.9 222.1 320.4 223.4 309 227.1 C 309.8 205 308.8 181 304 163;M 288 178 C 288.5 198 289.5 220 291 238 C 291 242.5 298.1 247.4 302.4 246.2 C 319.4 242.8 339.1 236.6 356.8 227.6 C 358.4 227 360.5 226.2 362.6 225.1 C 366.3 222.8 370 221.4 374 221 C 377.1 220.7 378.7 219.8 378.9 217.6 C 379.1 215.1 377.3 213.3 373.8 212.9 L 359.4 211.5 C 356.4 211.3 354.5 212.8 353.4 216 C 340 220 320.2 222.2 309 226.5 C 309.8 205 308.8 181 304 163;M 288 178 C 288.5 198 289.5 220 291 238 C 291 242.5 298.5 247.5 302.7 246 C 319.6 242 339 235 356.3 225.3 C 357.9 224.6 359.9 223.7 362 222.5 C 365.6 220.1 369.2 218.5 373.3 217.9 C 376.3 217.5 377.8 216.6 378 214.4 C 378.1 211.8 376.2 210.1 372.7 209.9 L 358.2 209.1 C 355.2 209 353.4 210.6 352.5 213.8 C 339.2 218.3 320 221.2 309 226 C 309.8 205 308.8 181 304 163;M 288 178 C 288.5 198 289.5 220 291 238 C 291 242.5 298.7 247.5 302.9 246 C 319.7 241.5 338.9 234 356 223.8 C 357.5 223.1 359.5 222.1 361.6 220.9 C 365.1 218.4 368.7 216.7 372.7 216 C 375.7 215.5 377.3 214.6 377.3 212.4 C 377.4 209.8 375.5 208.1 372 208 L 357.5 207.6 C 354.5 207.6 352.7 209.2 351.8 212.5 C 338.7 217.3 319.9 220.5 309 225.6 C 309.8 205 308.8 181 304 163;M 288 178 C 288.5 198 289.5 220 291 238 C 291 242.5 298.9 247.6 303.1 245.9 C 319.7 241.2 338.8 233.4 355.7 222.9 C 357.2 222.2 359.3 221.2 361.3 219.9 C 364.8 217.4 368.3 215.6 372.4 214.9 C 375.4 214.3 376.9 213.4 376.9 211.2 C 377 208.6 375 206.9 371.5 206.9 L 357 206.7 C 354 206.7 352.3 208.4 351.4 211.7 C 338.3 216.7 319.8 220.1 309 225.4 C 309.8 205 308.8 181 304 163;M 288 178 C 288.5 198 289.5 220 291 238 C 291 242.5 299 247.6 303.1 245.9 C 319.7 241 338.8 233 355.6 222.4 C 357.1 221.6 359.1 220.7 361.1 219.4 C 364.6 216.8 368.1 215 372.1 214.2 C 375.1 213.6 376.7 212.7 376.7 210.5 C 376.7 207.9 374.7 206.2 371.2 206.2 L 356.7 206.1 C 353.7 206.2 352 207.9 351.2 211.2 C 338.1 216.4 319.8 219.9 309 225.3 C 309.8 205 308.8 181 304 163;M 288 178 C 288.5 198 289.5 220 291 238 C 291 242.5 299 247.6 303.2 245.9 C 319.7 240.9 338.8 232.9 355.5 222.2 C 357 221.4 359 220.4 361 219.1 C 364.5 216.5 368 214.7 372 213.9 C 375 213.3 376.5 212.3 376.5 210.1 C 376.5 207.5 374.5 205.9 371 205.9 L 356.5 205.9 C 353.5 206 351.8 207.7 351 211 C 338 216.2 319.8 219.8 309 225.2 C 309.8 205 308.8 181 304 163;M 288 178 C 288.5 198 289.5 220 291 238 C 291 242.5 299 247.6 303.2 245.9 C 319.7 240.9 338.8 232.8 355.5 222.1 C 357 221.3 359 220.3 361 219 C 364.5 216.4 368 214.6 372 213.8 C 375 213.2 376.5 212.2 376.5 210 C 376.5 207.4 374.5 205.8 371 205.8 L 356.5 205.8 C 353.5 205.9 351.8 207.6 351 210.9 C 338 216.1 319.8 219.8 309 225.2 C 309.8 205 308.8 181 304 163;M 288 178 C 288.5 198 289.5 220 291 238 C 291 242.5 299 247.6 303.2 245.9 C 319.7 240.9 338.8 232.8 355.5 222.1 C 357 221.3 359 220.3 361 219 C 364.5 216.4 368 214.6 372 213.8 C 375 213.2 376.5 212.2 376.5 210 C 376.5 207.4 374.5 205.8 371 205.8 L 356.5 205.8 C 353.5 205.9 351.8 207.6 351 210.9 C 338 216.1 319.8 219.8 309 225.2 C 309.8 205 308.8 181 304 163" data-astro-cid-4ughdgb4></animate></path>
+      <g class="tc-fore" data-astro-cid-4ughdgb4><animateTransform attributeName="transform" type="rotate" dur="2.35s" begin="indefinite" fill="freeze" calcMode="linear" keyTimes="0;0.4468;0.4851;0.5234;0.5617;0.6;0.6383;0.6766;0.7149;0.7532;0.7915;0.8298;1" values="12 300 238;12 300 238;11.8 300 238;10.8 300 238;8.7 300 238;5.6 300 238;3.2 300 238;1.8 300 238;0.9 300 238;0.3 300 238;0.1 300 238;0 300 238;0 300 238" additive="sum" data-astro-cid-4ughdgb4></animateTransform><path class="tc-ln tc-g5 tc-fine" pathLength="1" d="M 346.3 212.7 L 350.8 223.9 M 362 209.4 L 374.8 209.3" data-astro-cid-4ughdgb4></path><path class="tc-ln tc-g5 tc-fine tc-dt" pathLength="1" d="M 311 231.5 Q 313.8 233.9 316.5 231.5 M 319 228.5 Q 321.8 230.9 324.5 228.5 M 327 225.5 Q 329.8 227.9 332.5 225.5 M 314.5 238.5 Q 317.2 240.9 320 238.5 M 322.5 235.5 Q 325.2 237.9 328 235.5 M 330.5 232.5 Q 333.2 234.9 336 232.5" data-astro-cid-4ughdgb4></path></g>
+      <use class="tc-ln tc-g4 tc-badge" href="#tc-7neg3b-cross" transform="translate(244 204) scale(0.158) translate(-195.5 -167)" data-astro-cid-4ughdgb4></use>
+      <use class="tc-bfill" href="#tc-7neg3b-cross" transform="translate(244 204) scale(0.158) translate(-195.5 -167)" data-astro-cid-4ughdgb4></use>
+      <g class="tc-sw" data-astro-cid-4ughdgb4>
+        <animateTransform attributeName="transform" type="rotate" dur="2.35s" begin="indefinite" fill="freeze" calcMode="linear" keyTimes="0;0.4468;0.4851;0.5234;0.5617;0.6;0.6383;0.6766;0.7149;0.7532;0.7915;0.8298;1" values="12 300 238;12 300 238;11.8 300 238;10.8 300 238;8.7 300 238;5.6 300 238;3.2 300 238;1.8 300 238;0.9 300 238;0.3 300 238;0.1 300 238;0 300 238;0 300 238" additive="sum" data-astro-cid-4ughdgb4></animateTransform>
+        <animateTransform attributeName="transform" type="translate" dur="2.35s" begin="indefinite" fill="freeze" calcMode="linear" keyTimes="0;0.4468;0.4851;0.5234;0.5617;0.6;0.6383;0.6766;0.7149;0.7532;0.7915;0.8298;1" values="-20 0;-20 0;-19.6 0;-18 0;-14.5 0;-9.4 0;-5.4 0;-2.9 0;-1.4 0;-0.6 0;-0.1 0;0 0;0 0" additive="sum" data-astro-cid-4ughdgb4></animateTransform>
+        <path class="tc-ln tc-g3" pathLength="1" d="M 513 194 L 358 195 Q 344 195.4 335 200 Q 344 204.6 358 205 L 513 206" data-astro-cid-4ughdgb4></path>
+        <path class="tc-ln tc-g3" pathLength="1" d="M 513 182 C 513 179.5 514.5 178.5 516.5 178.5 C 518.5 178.5 520 179.5 520 182 L 520 218 C 520 220.5 518.5 221.5 516.5 221.5 C 514.5 221.5 513 220.5 513 218 Z" data-astro-cid-4ughdgb4></path>
+        <path class="tc-ln tc-g3" pathLength="1" d="M 520 195.8 C 530 194.8 540 194.8 550 195.8 M 520 204.2 C 530 205.2 540 205.2 550 204.2" data-astro-cid-4ughdgb4></path>
+        <path class="tc-ln tc-g3" pathLength="1" d="M 550 200 A 7 7 0 1 0 564 200 A 7 7 0 1 0 550 200" data-astro-cid-4ughdgb4></path>
+        <path class="tc-ln tc-g5 tc-fine" pathLength="1" d="M 372 200 L 506 200 M 554.2 200 A 2.8 2.8 0 1 0 559.8 200 A 2.8 2.8 0 1 0 554.2 200" data-astro-cid-4ughdgb4></path>
+        <path class="tc-ln tc-g5 tc-fine tc-dt" pathLength="1" d="M 527 195.2 L 531 204.8 M 534 195 L 538 205 M 541 195.2 L 545 204.8" data-astro-cid-4ughdgb4></path>
+      </g>
+    </g>
+    <g class="tc-fig tc-fig-R" data-astro-cid-4ughdgb4>
+      <path class="tc-ln tc-g1" pathLength="1" d="M 679 84 C 679 75 673 70 664 70 L 647 70 C 638 70 632 75 632 84 L 631 116 C 631 122.5 635 126.5 641 127 L 671 127.5 C 677 127.5 680 123.5 680 117 Z" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g4 tc-fine" pathLength="1" d="M 678.6 81 Q 655.5 85.5 632.1 81 M 645 70.6 L 645 126.8" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g4" pathLength="1" d="M 674 91.6 L 647.8 92.6 L 647.8 97 L 674 96.2 Z M 642 92.6 L 632.1 91.9 L 632 96.2 L 642 97 Z" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g5 tc-fine tc-dt" pathLength="1" d="M 639 104.5 A 1.5 1.5 0 1 1 636 104.5 A 1.5 1.5 0 1 1 639 104.5 M 642.9 108.4 A 1.5 1.5 0 1 1 639.9 108.4 A 1.5 1.5 0 1 1 642.9 108.4 M 639 108.4 A 1.5 1.5 0 1 1 636 108.4 A 1.5 1.5 0 1 1 639 108.4 M 635.1 108.4 A 1.5 1.5 0 1 1 632.1 108.4 A 1.5 1.5 0 1 1 635.1 108.4 M 639 112.3 A 1.5 1.5 0 1 1 636 112.3 A 1.5 1.5 0 1 1 639 112.3 M 661.5 106.5 A 1.5 1.5 0 1 1 658.5 106.5 A 1.5 1.5 0 1 1 661.5 106.5 M 665.4 110.4 A 1.5 1.5 0 1 1 662.4 110.4 A 1.5 1.5 0 1 1 665.4 110.4 M 661.5 110.4 A 1.5 1.5 0 1 1 658.5 110.4 A 1.5 1.5 0 1 1 661.5 110.4 M 657.6 110.4 A 1.5 1.5 0 1 1 654.6 110.4 A 1.5 1.5 0 1 1 657.6 110.4 M 661.5 114.3 A 1.5 1.5 0 1 1 658.5 114.3 A 1.5 1.5 0 1 1 661.5 114.3" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g1" pathLength="1" d="M 673 127.5 C 681 135 692 139 702 143 C 712 147 717.5 154 719.5 165" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g1" pathLength="1" d="M 639 127 C 632 134 622 138 612 142 C 603 146 598 153 596 163" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g4 tc-fine" pathLength="1" d="M 701 144 C 693 155.5 676 162.5 656.5 162.5 C 637 162.5 621 155.5 613 143" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g5 tc-fine tc-dt" pathLength="1" d="M 679 138.4 Q 676.2 140.8 673.5 138.4 M 672 137.6 Q 669.2 140 666.5 137.6 M 665 136.7 Q 662.2 139.1 659.5 136.7 M 658 136.1 Q 655.2 138.5 652.5 136.1 M 651 137 Q 648.2 139.4 645.5 137 M 644 137.8 Q 641.2 140.2 638.5 137.8 M 693 145 Q 690.2 147.4 687.5 145 M 686 145 Q 683.2 147.4 680.5 145 M 679 145 Q 676.2 147.4 673.5 145 M 672 145 Q 669.2 147.4 666.5 145 M 665 145 Q 662.2 147.4 659.5 145 M 658 145 Q 655.2 147.4 652.5 145 M 651 145 Q 648.2 147.4 645.5 145 M 644 145 Q 641.2 147.4 638.5 145 M 637 145 Q 634.2 147.4 631.5 145 M 630 145 Q 627.2 147.4 624.5 145 M 623 145 Q 620.2 147.4 617.5 145 M 683 153 Q 680.2 155.4 677.5 153 M 676 153 Q 673.2 155.4 670.5 153 M 669 153 Q 666.2 155.4 663.5 153 M 662 153 Q 659.2 155.4 656.5 153 M 655 153 Q 652.2 155.4 649.5 153 M 648 153 Q 645.2 155.4 642.5 153 M 641 153 Q 638.2 155.4 635.5 153 M 634 153 Q 631.2 155.4 628.5 153" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g1" pathLength="1" d="M 698.5 177 C 696 200 692.5 225 689.5 248 M 613 177 C 615.5 200 619.5 225 623.5 248" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g1" pathLength="1" d="M 689.5 248 Q 656.5 253 623.5 248 L 622.5 256 Q 656.5 261 690.5 256 Z" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g4 tc-fine" pathLength="1" d="M 662 250.1 L 651 250.4 L 651 258.1 L 662 257.8 Z" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g1" pathLength="1" d="M 690.5 256 C 695 298 702 356 712 427 C 701 431 691 432 681 430 C 671 428 663 431.5 655 433 C 646 434.5 638 431 629 429.5 C 619 428 609 430 599 426 C 609 356 616.5 298 622.5 256" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g5 tc-fine" pathLength="1" d="M 678 296 C 681 344 686 390 690.8 431.4 M 634 296 C 631 344 626 390 621 429.2 M 655.5 326 C 655.2 368 655 404 655 432.6" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g2" pathLength="1" d="M 686 432.2 C 687 450 686.5 466 685 480 C 687 488 686 494 680 495 L 652 495 C 646 495 646 489 652 487.5 C 659 486 664 483.5 668 480 C 666 466 664.5 450 665 432.4" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g2" pathLength="1" d="M 642 433.4 C 641.5 450 641 466 640 480 C 642 488 641 494 635 495 L 606 495 C 600 495 600 489 606 487.5 C 613 486 619 483.5 623.5 480 C 621 466 620.5 450 622 430.2" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g5 tc-fine tc-dt" pathLength="1" d="M 683.5 443 Q 680.8 445.4 678 443 M 676 443 Q 673.2 445.4 670.5 443 M 683.5 457 Q 680.8 459.4 678 457 M 676 457 Q 673.2 459.4 670.5 457 M 683.5 471 Q 680.8 473.4 678 471 M 676 471 Q 673.2 473.4 670.5 471 M 639 443 Q 636.2 445.4 633.5 443 M 631.5 443 Q 628.8 445.4 626 443 M 639 457 Q 636.2 459.4 633.5 457 M 631.5 457 Q 628.8 459.4 626 457 M 639 471 Q 636.2 473.4 633.5 471 M 631.5 471 Q 628.8 473.4 626 471" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g2" pathLength="1" d="M 719.5 165 C 724 186 727 210 727.5 234 C 728 256 725 278 719 298 C 720 306 718 314 712 317.5 C 706 320.5 700 317 699.5 311 C 699 304 700.5 296 702.5 290 C 706 272 707.5 254 706.5 236 C 705 218 702 198 700 178" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g5 tc-fine" pathLength="1" d="M 719.6 294.2 Q 711 292.2 703 287.2 M 727 234 Q 717 238.2 706.5 236" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g5 tc-fine tc-dt" pathLength="1" d="M 723 184 Q 720.2 186.4 717.5 184 M 715 185 Q 712.2 187.4 709.5 185 M 724.5 198 Q 721.8 200.4 719 198 M 716.5 199 Q 713.8 201.4 711 199 M 725.5 212 Q 722.8 214.4 720 212 M 717.5 213 Q 714.8 215.4 712 213 M 725 252 Q 722.2 254.4 719.5 252 M 717 253 Q 714.2 255.4 711.5 253 M 723.5 266 Q 720.8 268.4 718 266 M 715.5 267 Q 712.8 269.4 710 267" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g5 tc-fine tc-dt" pathLength="1" d="M 608 188 Q 605.2 190.4 602.5 188 M 600.5 188 Q 597.8 190.4 595 188 M 608 202 Q 605.2 204.4 602.5 202 M 600.5 202 Q 597.8 204.4 595 202 M 607.5 216 Q 604.8 218.4 602 216 M 600.5 216 Q 597.8 218.4 595 216" data-astro-cid-4ughdgb4></path>
+      <path class="tc-ln tc-g2 tc-arm" pathLength="1" d="M 612 178 C 611.5 198 610.5 220 609 238 C 609 242.5 601 247.6 596.8 245.9 C 580.3 240.9 561.2 232.8 544.5 222.1 C 543 221.3 541 220.3 539 219 C 535.5 216.4 532 214.6 528 213.8 C 525 213.2 523.5 212.2 523.5 210 C 523.5 207.4 525.5 205.8 529 205.8 L 543.5 205.8 C 546.5 205.9 548.2 207.6 549 210.9 C 562 216.1 580.2 219.8 591 225.2 C 590.2 205 591.2 181 596 163" data-astro-cid-4ughdgb4><animate attributeName="d" dur="2.35s" begin="indefinite" fill="freeze" calcMode="linear" keyTimes="0;0.5745;0.617;0.6596;0.7021;0.7447;0.7872;0.8298;0.8723;0.9149;0.9574;1" values="M 612 178 C 611.5 198 610.5 220 609 238 C 609 242.5 609.3 240.3 606.3 243.7 C 596 257.6 581.9 272.6 566.1 284.7 C 564.8 285.9 563.2 287.4 561.3 288.8 C 557.6 291.2 554.8 293.9 552.6 297.4 C 551 300 549.6 301.1 547.5 300.3 C 545.1 299.4 544.3 297 545.5 293.7 L 550.4 280.1 C 551.5 277.3 553.7 276.3 557.1 276.7 C 566.5 266.3 582.2 243.5 591 235.3 C 590.2 205 591.2 181 596 163;M 612 178 C 611.5 198 610.5 220 609 238 C 609 242.5 609.3 240.3 606.3 243.7 C 596 257.6 581.9 272.6 566.1 284.7 C 564.8 285.9 563.2 287.4 561.3 288.8 C 557.6 291.2 554.8 293.9 552.6 297.4 C 551 300 549.6 301.1 547.5 300.3 C 545.1 299.4 544.3 297 545.5 293.7 L 550.4 280.1 C 551.5 277.3 553.7 276.3 557.1 276.7 C 566.5 266.3 582.2 243.5 591 235.3 C 590.2 205 591.2 181 596 163;M 612 178 C 611.5 198 610.5 220 609 238 C 609 242.5 609.2 240.8 606 244 C 595 257.3 580.2 271.7 563.8 283 C 562.5 284.1 560.8 285.5 558.8 286.9 C 555.1 289.1 552.1 291.6 549.8 295 C 548.1 297.5 546.6 298.5 544.5 297.7 C 542.1 296.6 541.4 294.2 542.8 291 L 548.4 277.6 C 549.7 274.9 551.9 274 555.2 274.5 C 565.1 264.6 581.8 242.8 591 235 C 590.2 205 591.2 181 596 163;M 612 178 C 611.5 198 610.5 220 609 238 C 609 242.5 608.4 242.7 604.6 245.1 C 591.1 255.9 573.5 266.8 555.2 274.4 C 553.7 275.1 551.7 276.2 549.5 277.1 C 545.3 278.5 541.9 280.3 538.9 283.1 C 536.7 285.3 535 285.9 533.2 284.7 C 531.1 283.2 530.9 280.6 532.9 277.7 L 541.2 265.9 C 543 263.5 545.4 263 548.6 264.3 C 560.3 256.6 580.4 239.4 591 233.7 C 590.2 205 591.2 181 596 163;M 612 178 C 611.5 198 610.5 220 609 238 C 609 242.5 606.4 245.2 602 246.3 C 585.7 251.9 565.5 256.5 545.7 257.6 C 544 257.9 541.8 258.2 539.4 258.3 C 535.1 258.3 531.2 258.9 527.5 260.6 C 524.7 261.8 522.9 261.9 521.6 260.1 C 520.1 258 520.8 255.5 523.6 253.5 L 535.3 245 C 537.8 243.3 540.2 243.7 542.8 245.9 C 556.4 242.6 579.1 233.4 591 231.5 C 590.2 205 591.2 181 596 163;M 612 178 C 611.5 198 610.5 220 609 238 C 609 242.5 604.5 246.5 600 246.5 C 582.7 248 562.1 247.6 542.6 243.9 C 540.9 243.7 538.6 243.5 536.3 243 C 532.1 241.9 528.2 241.6 524.2 242.3 C 521.2 242.9 519.4 242.5 518.6 240.4 C 517.6 238 518.9 235.8 522.1 234.5 L 535.6 229.1 C 538.4 228.1 540.6 229 542.6 231.8 C 556.6 231.8 579 228.4 591 229.5 C 590.2 205 591.2 181 596 163;M 612 178 C 611.5 198 610.5 220 609 238 C 609 242.5 603.1 247.1 598.7 246.4 C 581.4 245.3 561.1 241.7 542.3 235 C 540.7 234.5 538.5 234 536.3 233.2 C 532.3 231.5 528.5 230.5 524.4 230.6 C 521.3 230.7 519.7 230.1 519.2 227.9 C 518.6 225.4 520.2 223.4 523.6 222.6 L 537.7 219.3 C 540.7 218.8 542.7 220 544.2 223.1 C 558 225.3 579.3 225.1 591 228 C 590.2 205 591.2 181 596 163;M 612 178 C 611.5 198 610.5 220 609 238 C 609 242.5 602.2 247.4 597.8 246.2 C 580.8 243.4 560.9 237.8 542.9 229.3 C 541.3 228.7 539.2 228 537.1 226.9 C 533.3 224.8 529.6 223.5 525.5 223.2 C 522.4 223 520.8 222.2 520.6 220 C 520.2 217.4 522 215.6 525.5 215.1 L 539.9 213.3 C 542.8 213 544.7 214.5 546 217.6 C 559.5 221.2 579.6 222.9 591 226.9 C 590.2 205 591.2 181 596 163;M 612 178 C 611.5 198 610.5 220 609 238 C 609 242.5 601.6 247.5 597.3 246.1 C 580.5 242.2 561 235.3 543.6 225.7 C 542 225 540 224.2 537.9 223 C 534.2 220.6 530.6 219.1 526.6 218.5 C 523.6 218.1 522 217.2 521.8 215 C 521.7 212.4 523.6 210.7 527.1 210.5 L 541.5 209.5 C 544.5 209.4 546.3 211 547.4 214.3 C 560.6 218.7 579.9 221.4 591 226.1 C 590.2 205 591.2 181 596 163;M 612 178 C 611.5 198 610.5 220 609 238 C 609 242.5 601.2 247.5 597 246 C 580.3 241.4 561.1 233.8 544.1 223.6 C 542.6 222.8 540.6 221.9 538.5 220.6 C 535 218.1 531.4 216.4 527.4 215.7 C 524.4 215.2 522.8 214.2 522.8 212 C 522.7 209.4 524.7 207.8 528.2 207.7 L 542.7 207.3 C 545.7 207.3 547.4 209 548.3 212.2 C 561.4 217.2 580.1 220.4 591 225.6 C 590.2 205 591.2 181 596 163;M 612 178 C 611.5 198 610.5 220 609 238 C 609 242.5 601 247.6 596.9 245.9 C 580.3 241 561.2 233 544.4 222.4 C 542.9 221.6 540.9 220.7 538.9 219.4 C 535.4 216.8 531.9 215 527.9 214.2 C 524.9 213.7 523.3 212.7 523.3 210.5 C 523.3 207.9 525.3 206.3 528.8 206.2 L 543.3 206.1 C 546.3 206.2 548 207.9 548.8 211.2 C 561.8 216.4 580.2 219.9 591 225.3 C 590.2 205 591.2 181 596 163;M 612 178 C 611.5 198 610.5 220 609 238 C 609 242.5 601 247.6 596.8 245.9 C 580.3 240.9 561.2 232.8 544.5 222.1 C 543 221.3 541 220.3 539 219 C 535.5 216.4 532 214.6 528 213.8 C 525 213.2 523.5 212.2 523.5 210 C 523.5 207.4 525.5 205.8 529 205.8 L 543.5 205.8 C 546.5 205.9 548.2 207.6 549 210.9 C 562 216.1 580.2 219.8 591 225.2 C 590.2 205 591.2 181 596 163" data-astro-cid-4ughdgb4></animate></path>
+      <g class="tc-fore" data-astro-cid-4ughdgb4><animateTransform attributeName="transform" type="rotate" dur="2.35s" begin="indefinite" fill="freeze" calcMode="linear" keyTimes="0;0.5745;0.617;0.6596;0.7021;0.7447;0.7872;0.8298;0.8723;0.9149;0.9574;1" values="-70 600 238;-70 600 238;-67.2 600 238;-55 600 238;-35.9 600 238;-21.8 600 238;-13 600 238;-7.3 600 238;-3.7 600 238;-1.5 600 238;-0.3 600 238;0 600 238" additive="sum" data-astro-cid-4ughdgb4></animateTransform><path class="tc-ln tc-g5 tc-fine" pathLength="1" d="M 553.7 212.7 L 549.2 223.9 M 538 209.4 L 525.2 209.3" data-astro-cid-4ughdgb4></path><path class="tc-ln tc-g5 tc-fine tc-dt" pathLength="1" d="M 589 231.5 Q 586.2 233.9 583.5 231.5 M 581 228.5 Q 578.2 230.9 575.5 228.5 M 573 225.5 Q 570.2 227.9 567.5 225.5 M 585.5 238.5 Q 582.8 240.9 580 238.5 M 577.5 235.5 Q 574.8 237.9 572 235.5 M 569.5 232.5 Q 566.8 234.9 564 232.5" data-astro-cid-4ughdgb4></path></g>
+      <use class="tc-ln tc-g4 tc-badge" href="#tc-7neg3b-cross" transform="translate(656 204) scale(0.158) translate(-195.5 -167)" data-astro-cid-4ughdgb4></use>
+      <use class="tc-bfill" href="#tc-7neg3b-cross" transform="translate(656 204) scale(0.158) translate(-195.5 -167)" data-astro-cid-4ughdgb4></use>
+    </g>
+
+    <g class="tc-seal" data-astro-cid-4ughdgb4>
+      <use class="tc-edge" href="#tc-7neg3b-cross" transform="translate(450 100) scale(0.38) translate(-195.5 -167)" data-astro-cid-4ughdgb4></use>
+      <use class="tc-fill" href="#tc-7neg3b-cross" transform="translate(450 100) scale(0.38) translate(-195.5 -167)" data-astro-cid-4ughdgb4></use>
+    </g>
+  </svg>
+</div>
+<script>(function(){const rid = "tc-7neg3b";
+
+  (function () {
+    var el = document.getElementById(rid);
+    if (!el) return;
+    var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function go() {
+      el.classList.add("is-in");
+      if (still) return;
+      var a = el.querySelectorAll("animate, animateTransform");
+      for (var i = 0; i < a.length; i++) { try { a[i].beginElement(); } catch (e) {} }
+    }
+    el.classList.add("tc-js");
+    if (!("IntersectionObserver" in window)) { go(); return; }
+    var io = new IntersectionObserver(function (es) {
+      for (var i = 0; i < es.length; i++) if (es[i].isIntersecting) { go(); io.disconnect(); break; }
+    }, { threshold: 0.35 });
+    io.observe(el);
+  })();
+})();</script>
+    <div class="cta-body reveal">
+      <h2 class="display cta-h sec-t" id="h-cta"><span class="sec-n" aria-hidden="true">007</span>Inizia dal wallet</h2>
+      <p class="lede">Il mercato aprir&agrave; con l'app. Templar Wallet puoi gi&agrave; installarlo e provarlo con monete di prova, senza registrarti.</p>
+      <div class="cta-acts">
+        <a class="cta cta-hero cta-xl" href="wallet/"><span>Vai a Templar Wallet</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
+        <span class="cta cta-sm is-soon" aria-disabled="true"><span>Apri l'app</span><em>in arrivo</em></span>
+      </div>
+      <p class="doc-line cta-docs"><a href="docs/">Oppure leggi i docs del protocollo</a> <span aria-hidden="true">&#8594;</span></p>
+      <p class="dl-alpha cta-alpha"><i class="dot" aria-hidden="true"></i>Alpha &middot; rete di prova &middot; monete senza valore</p>
+      <p class="cta-inv">Investitori e partner: <a href="mailto:contact.templar@protonmail.com">contact.templar@protonmail.com</a></p>
+    </div>
   </div>
 </section>
 
@@ -684,7 +818,7 @@
       <img class="brand-mark" src="assets/img/templar-cross.svg" alt="" width="26" height="26">
         <span class="word">Templar Lend</span>
       </a>
-      <p class="disclaimer">Templar Lend è un software in sviluppo, pensato per ora solo per la rete di prova; chi lo usa lo fa sotto la propria responsabilità. Un prestito comporta rischi reali: chi chiede può perdere tutta la garanzia se non rimborsa in tempo, o se chi presta non firma il rimborso prima della scadenza, e chi presta può ritrovarsi una garanzia che vale meno del prestito. Il software non è stato verificato da terzi e può contenere errori. Questa pagina descrive un protocollo in sviluppo e non è un'offerta di servizi finanziari né un invito a investire.</p>
+      <p class="disclaimer">Templar Lend è un software in sviluppo, solo per la rete di prova, e non è stato verificato da terzi: chi lo usa lo fa a proprio rischio. Chi chiede può perdere il collaterale se non rimborsa in tempo (nell'alpha, anche se chi presta non firma il rimborso prima della scadenza). Chi presta può ritrovarsi un collaterale che vale meno del prestito. Questa pagina non è un'offerta di servizi finanziari né un invito a investire.</p>
       <p class="foot-copy">© 2026 Templar Lend. Tutti i diritti riservati.</p>
     </div>
     <div class="foot-cols">
@@ -692,19 +826,22 @@
         <h3>Protocollo</h3>
         <ul>
           <li><a href="#protocollo">Come funziona</a></li>
+          <li><a href="#il-protocollo">Protocollo</a></li>
           <li><a href="#perche">Confronto</a></li>
-          <li><a href="#sicurezza">Sicurezza</a></li>
           <li><a href="#costi">Costi</a></li>
-          <li><a href="#wallet">La firma</a></li>
+          <li><a href="#sicurezza">Sicurezza</a></li>
+          <li><a href="#wallet">Firma</a></li>
         </ul>
       </div>
       <div class="foot-col foot-anim">
-        <h3>Risorse</h3>
+        <h3>Documentazione</h3>
         <ul>
-          <li><a href="wallet/docs/">Documentazione del wallet</a></li>
+          <li><a href="docs/">Docs del protocollo</a></li>
+          <li><a href="docs/#glossario">Glossario</a></li>
+          <li><a href="docs/#faq">FAQ</a></li>
+          <li><a href="wallet/">Templar Wallet</a></li>
+          <li><a href="wallet/docs/">Docs del wallet</a></li>
           <li><a href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener">Codice di Templar Wallet</a></li>
-          <li><span class="foot-soon">L'app <em>in arrivo</em></span></li>
-          <li><a href="#templar-wallet">Templar Wallet</a></li>
         </ul>
       </div>
       <div class="foot-col foot-anim">
@@ -713,29 +850,16 @@
           <li><a href="mailto:contact.templar@protonmail.com"><svg aria-hidden="true"><use href="#i-mail"></use></svg>contact.templar@protonmail.com</a></li>
         </ul>
       </div>
-      <div class="foot-col foot-anim">
-        <h3>Social</h3>
-        <ul>
-          <!-- TODO(url-repo, url-x): profili pubblici -->
-          <li><a href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener"><svg aria-hidden="true"><use href="#i-github"></use></svg>GitHub</a></li>
-          
-        </ul>
-      </div>
     </div>
   </div>
   <div class="foot-bottom foot-anim">
-    <p class="foot-small">Bitcoin · Liquid · USDt · solo rete di prova · Icone: <a href="https://www.flaticon.com/uicons" rel="noopener">UIcons di Flaticon</a></p>
+    <p class="foot-small">Bitcoin · Liquid · USDt · solo rete di prova · il codice del protocollo e del sito non è ancora pubblico · Icone: <a href="https://www.flaticon.com/uicons" rel="noopener">UIcons di Flaticon</a></p>
     <div class="seg" aria-label="Lingua">
       <a href="./" aria-current="page" data-lang-set="it" hreflang="it">IT</a>
       <a href="en/" data-lang-set="en" hreflang="en" lang="en">EN</a>
     </div>
   </div>
 </footer>
-
-<div class="rule" aria-hidden="true">
-  <div class="line"><i></i></div>
-  <div class="txt mono num">BLK 000000 / 043200</div>
-</div>
 
 <script src="assets/js/vendor/gsap.min.js"></script><script src="assets/js/vendor/ScrollTrigger.min.js"></script><script src="assets/js/main.js"></script></body>
 </html>

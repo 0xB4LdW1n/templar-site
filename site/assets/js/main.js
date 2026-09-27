@@ -1,4 +1,4 @@
-/* Templar Lend landing — theme, language memory, menu, block-clock ruler, delayed nav,
+/* Templar Lend landing — theme, language memory, menu, delayed nav,
    pinned hero (four words along the scroll), worked-example diagram on a clock, device composition, footer reveal.
    Everything degrades: without JS the page is complete and static. */
 (function () {
@@ -6,11 +6,11 @@
   var root = document.documentElement;
   var EN = root.lang === "en";
   var L = EN
-    ? { light: "Switch to the light theme", dark: "Switch to the dark theme", offer: "Request", signing: "Signing", active: "Active", repaid: "Repaid", expired: "Expired", claimed: "Claimed", contract: "Contract", step: "Step", of: "of", pause: "Pause", play: "Play", vs: "Compare Templar Lend with", vsq: "Question", next: "Next", again: "Start again" }
-    : { light: "Passa al tema chiaro", dark: "Passa al tema scuro", offer: "Richiesta", signing: "In firma", active: "Attivo", repaid: "Rimborsato", expired: "Scaduto", claimed: "Reclamato", contract: "Contratto", step: "Passo", of: "di", pause: "Pausa", play: "Riproduci", vs: "Confronta Templar Lend con", vsq: "Domanda", next: "Avanti", again: "Ricomincia" };
+    ? { light: "Switch to the light theme", dark: "Switch to the dark theme", prop: "Proposal", listed: "Listed", taken: "Accepted", signing: "Signing", open: "Open", inst: "Payment", repaid: "Repaid", expired: "Expired", claimed: "Collateral to Bob", step: "Step", of: "of", pause: "Pause", play: "Play", vs: "Compare Templar with", vsq: "Question", next: "Next", again: "Start again" }
+    : { light: "Passa al tema chiaro", dark: "Passa al tema scuro", prop: "Proposta", listed: "Nell'orderbook", taken: "Accettata", signing: "In firma", open: "Aperto", inst: "Rata", repaid: "Rimborsato", expired: "Scaduto", claimed: "Collaterale a Bob", step: "Passo", of: "di", pause: "Pausa", play: "Riproduci", vs: "Confronta Templar con", vsq: "Domanda", next: "Avanti", again: "Ricomincia" };
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   /* phones (the same line as .only-phone / .only-desktop in style.css): no scroll-driven blocks, the hero's
-     words on a clock, the worked example on four tap stops. Read once: a phone does not change width */
+     words on a clock, the worked example on five tap stops. Read once: a phone does not change width */
   var PHONE = window.matchMedia("(max-width: 767px)").matches;
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -82,36 +82,18 @@
     });
   }
 
-  /* ---------- scroll ruler: page progress as block height ---------- */
-  var TERM = 43200;
-  function pad6(n) { return String(Math.round(n)).padStart(6, "0"); }
-  var rule = document.querySelector(".rule");
-  if (rule) {
-    var ruleFill = rule.querySelector(".line i");
-    var ruleTxt = rule.querySelector(".txt");
-    var ticking = false;
-    var updateRule = function () {
-      var max = root.scrollHeight - window.innerHeight;
-      var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
-      ruleFill.style.height = (p * 100) + "%";
-      ruleTxt.textContent = "BLK " + pad6(p * TERM) + " / 043200";
-      ticking = false;
-    };
-    window.addEventListener("scroll", function () {
-      if (!ticking) { window.requestAnimationFrame(updateRule); ticking = true; }
-    }, { passive: true });
-    window.addEventListener("resize", updateRule);
-    updateRule();
-  }
-
-  /* the worked example (001), the comparison picker (002) and the details on demand need no GSAP:
-     they start here, before the guard (all three are function declarations further down, hoisted) */
+  /* the worked example (001), the fundamentals' icons, the covenant's exits (002), the comparison picker and the
+     details on demand need no GSAP: they start here, before the guard (function declarations further down, hoisted) */
   initDiagram();
   if (PHONE) initMobDiagram();
   initSchemaPick();
+  initSchemaMotion();
   initDetails();
   initSnaps();
   initNavHere();
+  initFund();
+  initExits();
+  initStrip();
   if (PHONE && !reduce) initHeroCycle();
 
   /* ---------- GSAP ---------- */
@@ -123,6 +105,18 @@
     /* fonts and images change section heights after the first layout: recompute trigger positions */
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
     window.addEventListener("load", function () { ST.refresh(); });
+    /* 006's showcase is a React island: on phones it swaps its tall server markup for a still frame when it
+       hydrates, which can land after "load" and move everything under it by ~350px */
+    var show = document.querySelector(".tw-show");
+    if (show && "ResizeObserver" in window) {
+      var showH = 0, showT = 0;
+      new ResizeObserver(function () {
+        var h = show.offsetHeight;
+        if (h === showH) return;
+        showH = h; clearTimeout(showT);
+        showT = setTimeout(function () { ST.refresh(); }, 120);
+      }).observe(show);
+    }
   }
 
   /* ---------- the first screen carries its own brand and buttons: the bar arrives after it ---------- */
@@ -224,16 +218,19 @@
   }
 
   /* ---------- the worked example, step by step ----------
-     Alice borrows, Bob lends: two people, one contract between them, coins that really move
-     from pocket to pocket; above them a big title and one sentence whose words arrive one after
-     the other. The moves are the protocol's own: publishing signs nothing, opening is ONE
-     transaction both sign (collateral in, dollars out, opening fee out), repaying is ONE
-     transaction both sign (dollars and fee out, collateral back), at the deadline Bob signs
-     alone. The whole picture is a pure function of one number, the playhead t: frame(t) places
-     every coin, fills the blocks, sets state and colours, shows the right words. A clock moves t
-     (it runs only while the section is on screen); the dots and the 1/2 chips just set t, so
-     a jump, a resize or a loop always lands on the same picture. Nothing here needs GSAP: it is
-     started before the GSAP guard, and until it runs the CSS keeps the picture hidden. */
+     Bob lends, Alice borrows, Templar sits between them: Bob's proposal rides to Templar's orderbook (nobody
+     signs a proposal), Alice's yes lands on the same row and Templar writes the contract, each signs only
+     their own part (a sheet with a green check), Templar joins the two sheets into ONE transaction (the sheet
+     with the cross) that goes up into the contract, and in that same moment the collateral goes in, the dollars
+     go to Alice and «+ commissione» turns up in Templar's box. Branch 1: four installments, one per tick of the
+     blocks, the debt bar drops a quarter each time and the collateral goes home after the fourth (no fee to Templar
+     here). Branch 2, a rewind to the opening: nothing is paid, the blocks reach the flag (the counter reads
+     43.201 · scaduto) and the covenant opens Bob's path. The whole
+     picture is a pure function of one number, the playhead t: frame(t) places every coin and sheet, fills the
+     blocks, sets state and colours, shows the right words. A clock moves t (it runs only while the section is
+     on screen); the dots and the 1/2 chips just set t, so a jump, a resize or a loop always lands on the same
+     picture. Nothing here needs GSAP: it is started before the GSAP guard, and until it runs the CSS keeps the
+     picture hidden. */
   function initDiagram() {
     var movesSec = document.querySelector(".sec-moves");
     var dg = document.getElementById("diagram");
@@ -246,6 +243,7 @@
     var clamp01 = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
     var easeIO = function (u) { return u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; };
     var span = function (t, at, dur) { return clamp01((t - at) / dur); };
+    var all = function (sel) { return Array.prototype.slice.call(dg.querySelectorAll(sel)); };
 
     /* the steps come from the markup: data-step names the engine phases a step covers (one or
        more, comma separated), data-d how long each phase lasts, data-r (optional) the share of
@@ -254,10 +252,11 @@
        the phases are shorter than that, the step holds on its last frame (every move is over by
        then) for the difference; the words keep the pace of the phases (d0), not of the hold */
     var SEC = 2.65;                                /* seconds per playhead unit: the pace the story was reviewed at */
+    var WORDS = 0.5;                               /* the words arrive at twice the reviewed pace (plan §5.2); the coins keep SEC */
     var STEP = {}, END = 0;
     var steps = stEls.map(function (el, n0) {
       var keys = (el.dataset.step || "intro").split(","), ds = (el.dataset.d || "1").split(",");
-      var s = { el: el, key: keys[0], a: END, d: 0, r: parseFloat(el.dataset.r) || 0.5,
+      var s = { el: el, key: keys[0], a: END, d: 0, r: (parseFloat(el.dataset.r) || 0.5) * WORDS,
                 k: el.querySelector(".st-k"), p: el.querySelector(".st-p"), words: [], shown: null };
       keys.forEach(function (key, i) {
         var d = parseFloat(ds[i]) || 1;
@@ -278,80 +277,101 @@
       s.first = i === 0; s.last = i === steps.length - 1;
     });
     var at = function (key, f) { return STEP[key].a + STEP[key].d * f; };
-    /* a step missing from the markup: leave the static story alone rather than half a picture */
-    if (["offer", "accept", "time", "repay", "cut", "timeB", "claim", "outro"].some(function (k) { return !STEP[k]; })) return;
-
+    /* a step or a piece of the picture missing from the markup: leave the static story alone rather than half a picture */
+    if (["offer", "accept", "sign", "merge", "time", "repay", "cut", "timeB", "claim", "outro"].some(function (k) { return !STEP[k]; })) return;
     var slotEl = {};
     dg.querySelectorAll("[data-slot]").forEach(function (e) { slotEl[e.dataset.slot] = e; });
-    var tollEl = document.getElementById("toll");
-    var lockUse = dg.querySelector(".ic-lk use"), dealK = document.getElementById("deal-k");
-    var nodeC = document.getElementById("node-c");
+    var tplEl = document.getElementById("tpl"), bookRow = document.getElementById("ob-bob");
+    if (["lS", "lA", "cA", "aB", "aS", "ps", "ob"].some(function (k) { return !slotEl[k]; }) || !tplEl || !bookRow) return;
+
+    var lockUse = dg.querySelector(".ic-lk use");
     var stateEl = document.getElementById("dg-state"), toneEl = document.getElementById("dg-tone");
     var forksEl = document.getElementById("forks");
-    var sgB = document.getElementById("sg-b"), sgL = document.getElementById("sg-l");
-    var termRows = Array.prototype.slice.call(dg.querySelectorAll("#terms li"));
-    var blockEls = Array.prototype.slice.call(dg.querySelectorAll("#blocks i"));
+    var termRows = all("#terms li").map(function (li) { return { li: li, bar: li.querySelector(".bar"), tv: li.querySelector(".tv") }; });
+    var debtBar = dg.querySelector("#terms .t-usd .bar-f");
+    var minis = all("#terms .bar-minis i");
+    var blockEls = all("#blocks i"), tickEls = all("#blocks .tick");
+    /* the block counter by the flag: the real height inside the loan, 0 to 43.200, then «43.201 · scaduto».
+       Grouped by hand, so 5.400 reads like 10.800 (it-IT leaves four-digit numbers ungrouped) */
+    var blkOut = document.getElementById("blk-n"), blkNum = blkOut && blkOut.querySelector("b");
+    var blkTail = blkOut ? blkOut.lastChild : null;   /* the text after the number: « / 43.200 blocchi» */
+    var blkRest = blkTail ? blkTail.textContent : "";
+    var group = function (v) { return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, EN ? "," : "."); };
     var cutIc = document.getElementById("cut-ic");
     var endWord = document.getElementById("h-moves-end");
-    var NB = blockEls.length, NB_A = Math.round(NB * 0.6);        /* 30 blocks for 30 days: Alice repays on day 18 */
+    var NB = blockEls.length, PER = NB / 4;         /* 32 blocks for 43.200: a tick every 8, one per installment */
 
-    /* one move = a coin leaves a pocket at `at`, lands in another `dur` later. kind "bus" rides
-       the payment lane under the cards, kind "line" goes straight (collateral in and out). */
+    /* one move = a coin (or a sheet) leaves a place at `at`, lands in another `dur` later. kind "bus" rides
+       the payment lane under the cards, kind "line" goes straight (collateral in and out, up and down plumb) */
     var seg = function (key, f0, f1, from, to, kind) {
       return { at: at(key, f0), dur: STEP[key].d * (f1 - f0), from: from, to: to, kind: kind };
     };
     var jump = function (t, to) { return { at: t, dur: 0, to: to }; };
     var end = function (m) { return m.at + m.dur; };
     var cutMid = at("cut", 0.5);                                  /* the stage is dark: everything rewinds here */
-    /* opening, one transaction: the collateral goes in while the dollars ride the lane to Alice;
-       the opening fee (bitcoin, Alice to Bob) sets off as the dollars climb out of the lane,
-       so the two never cross on it */
-    var mLock = seg("accept", 0.26, 0.56, "bA", "cA", "line"), mFund = seg("accept", 0.28, 0.62, "lA", "bA", "bus"),
-        mOrig = seg("accept", 0.54, 0.88, "bs", "ls1", "bus");
-    /* repaying, one transaction: the 40.000 to Bob, the 1.000 fee behind them with a halt over
-       the protocol's slot to drop its share, and the collateral home, all at once */
-    var mPay = seg("repay", 0.22, 0.62, "bA", "lA", "bus"), mBack = seg("repay", 0.34, 0.70, "cA", "bA", "line"),
-        mFee = seg("repay", 0.31, 0.52, "bs", "C", "bus"), mDrop = seg("repay", 0.52, 0.66, "C", "ps", "line"),
-        mFeeOn = seg("repay", 0.66, 0.88, "C", "ls2", "bus");
-    var mClaim = seg("claim", 0.28, 0.66, "cA", "lA", "line");   /* the deadline: Bob alone */
+    /* 01 · 02: the proposal rides from Bob to its row in the book; Alice's yes lands on the same row */
+    var mOffer = seg("offer", 0.12, 0.6, "lS", "ob", "bus"), mOk = seg("accept", 0.04, 0.38, "aS", "ob", "bus");
+    /* 03: each signed sheet leaves its own pocket and stops on the lane, one either side of Templar */
+    var mSignB = seg("sign", 0.14, 0.6, "lS", "TB", "bus"), mSignA = seg("sign", 0.2, 0.66, "aS", "TA", "bus");
+    /* 04: the two sheets become one, it goes up into the contract, and then everything moves at once: the
+       collateral in, the dollars to Alice along the lane. Templar's fee is a word in its box (.tpl-fee), shown
+       once the contract is open */
+    var mJoinB = seg("merge", 0.02, 0.14, "TB", "C", "line"), mJoinA = seg("merge", 0.02, 0.14, "TA", "C", "line");
+    var mTx = seg("merge", 0.15, 0.33, "C", "cA", "line");
+    var mLock = seg("merge", 0.36, 0.66, "aB", "cA", "line"), mFund = seg("merge", 0.38, 0.78, "lA", "aB", "bus");
+    /* 1: the blocks run on from the first tick; at each tick a quarter leaves Alice's dollars and rides the lane
+       to Bob; the collateral goes home after the fourth */
+    var R0 = 0.04, RS = 0.19, RD = 0.13;
+    var mInst = [0, 1, 2, 3].map(function (k) { return seg("repay", R0 + RS * k, R0 + RS * k + RD, "aB", "lA", "bus"); });
+    var mBack = seg("repay", 0.8, 0.96, "cA", "aB", "line");
+    var mClaim = seg("claim", 0.28, 0.66, "cA", "lA", "line");   /* 2: after the deadline, Bob's path */
+    /* how many quarters have left Alice (gone) and reached Bob (paid), eased; nothing after the rewind */
+    var gone = function (t) { var q = 0; if (t < cutMid) mInst.forEach(function (m) { q += easeIO(span(t, m.at, 0.1)); }); return q; };
+    var paid = function (t) { var q = 0; if (t < cutMid) mInst.forEach(function (m) { q += easeIO(span(t, end(m) - 0.05, 0.1)); }); return q; };
+    var byId = function (id) { return document.getElementById(id); };
     var COINS = [
-      { el: document.getElementById("c-btc"), home: "bA", segs: [mLock, mBack, jump(cutMid, "cA"), mClaim] },
-      { el: document.getElementById("c-usd"), home: "lA", segs: [mFund, mPay, jump(cutMid, "bA")] },
-      { el: document.getElementById("c-orig"), home: "bs", segs: [mOrig] },
-      /* the protocol's share: it comes out from under the fee as the fee stops over the toll */
-      { el: document.getElementById("c-cut"), home: "C", show: [mDrop.at, cutMid], segs: [mDrop] },
-      /* the loan fee: it turns up in Alice's pocket as she repays, halts over the toll, goes on to Bob, lighter */
-      { el: document.getElementById("c-fee"), home: "bs", show: [at("repay", 0.02), cutMid], segs: [mFee, mFeeOn],
-        scale: function (t) { return 1 - 0.16 * easeIO(span(t, mDrop.at, mDrop.dur)); } }
-    ];
-    /* who signs what: both open, both repay, Bob alone claims. A badge is lit for its signing
-       step only, so the finished frame of each step still shows who signed it */
-    var tSign = at("accept", 0.14), tSignR = at("repay", 0.10), tSignC = at("claim", 0.12);
-    var tLocked = end(mLock), tOpen = end(mOrig), tRepaid = Math.max(end(mBack), end(mFeeOn)), tClaimed = end(mClaim);
-    var tPaid = end(mDrop), tExpired = at("timeB", 0.86);
+      { el: byId("c-btc"), trk: "btc", held: true, home: "aB", segs: [mLock, mBack, jump(cutMid, "cA"), mClaim] },
+      /* Alice's dollars: a quarter of the coin (by area) leaves with each installment */
+      { el: byId("c-usd"), trk: "usd", home: "lA", segs: [mFund], scale: function (t) { return Math.sqrt((4 - gone(t)) / 4); } },
+      /* Bob's dollars coming back: the coin grows by a quarter at every landing */
+      { el: byId("c-got"), home: "lA", show: [end(mInst[0]) - 0.05, cutMid], segs: [], scale: function (t) { return Math.sqrt(paid(t) / 4); } },
+      { el: byId("t-offer"), trk: "tok", home: "lS", show: [at("offer", 0.02), end(mOffer)], segs: [mOffer] },
+      { el: byId("t-ok"), trk: "ok", home: "aS", show: [at("accept", 0), end(mOk)], segs: [mOk] },
+      { el: byId("t-sb"), trk: "tok", home: "lS", show: [at("sign", 0.02), end(mJoinB)], segs: [mSignB, mJoinB] },
+      { el: byId("t-sa"), trk: "tok", home: "aS", show: [at("sign", 0.08), end(mJoinA)], segs: [mSignA, mJoinA] },
+      { el: byId("t-tx"), trk: "tok", home: "C", show: [end(mJoinB) - 0.05, end(mTx)], segs: [mTx] }
+    ].concat(all(".c-inst").slice(0, 4).map(function (el, k) {
+      return { el: el, trk: "usd", home: "aB", show: [mInst[k].at, end(mInst[k])], segs: [mInst[k]] };
+    })).filter(function (c) { return c.el; });
+    /* when things change: the row is listed and taken, the contract opens, the fee is in, the endings */
+    var tListed = end(mOffer) - 0.04, tTaken = end(mOk) - 0.04, tSign = at("sign", 0.02);
+    var tLocked = end(mLock), tOpen = end(mTx), tFeeIn = tOpen;   /* open once the transaction is in the contract; the fee with it */
+    var tRepaid = end(mBack), tClaimed = end(mClaim), tExpired = at("timeB", 0.86);
 
-    /* the fixed drawing: collateral line in, collateral line out, the payment lane with a drop to
-       every pocket that uses it, and the plumb line from the lane into the protocol's coin slot */
-    var RAILS = ["coll", "claim", "bus", "toll"], railEl = {};
+    /* the fixed drawing: the collateral line in (Alice to the contract) and Bob's line out, the payment lane
+       with a drop to every pocket that uses it, and three plumb lines at Templar: into its fee slot, into its
+       book, and up into the contract (the joined transaction's way) */
+    var RAILS = ["coll", "claim", "bus", "toll", "book", "seal"], railEl = {};
     RAILS.forEach(function (k) {
       var e = document.createElementNS(SVGNS, "path"); e.setAttribute("class", "rail"); railsSvg.appendChild(e); railEl[k] = e;
     });
     COINS.forEach(function (c) { c.segs.forEach(function (s) {
       if (!s.kind) return;
-      s.trk = document.createElementNS(SVGNS, "path"); s.trk.setAttribute("class", "trk " + (c.el.classList.contains("is-btc") ? "is-btc" : "is-usd"));
+      s.trk = document.createElementNS(SVGNS, "path"); s.trk.setAttribute("class", "trk is-" + c.trk);
       s.trk.setAttribute("pathLength", "1"); railsSvg.appendChild(s.trk);
     }); });
 
     root.classList.add("has-play");                /* one screen tall, the words share one cell */
     var pos = {}, laneY = 0, fit = 1;
-    var ROUND = { bs: 1, ls2: 1 };                 /* the two ends of the lane turn up with a curve, the rest are T drops */
+    var ROUND = { lS: 1, aS: 1 };                  /* the two ends of the lane turn up with a curve, the rest are T drops */
+    var LANE = { C: 1, TB: 1, TA: 1 };             /* points on the lane itself */
     function center(el, r) { var b = el.getBoundingClientRect(); return { x: (b.left - r.left + b.width / 2) / fit, y: (b.top - r.top + b.height / 2) / fit }; }
     function busPath(ka, kb) {
       var a = pos[ka], b = pos[kb], R = 14, dir = b.x > a.x ? 1 : -1, d;
-      if (ka === "C") d = "M" + a.x + " " + laneY;
+      if (LANE[ka]) d = "M" + a.x + " " + laneY;
       else if (ROUND[ka]) d = "M" + a.x + " " + a.y + "V" + (laneY - R) + "Q" + a.x + " " + laneY + " " + (a.x + dir * R) + " " + laneY;
       else d = "M" + a.x + " " + a.y + "V" + laneY;
-      if (kb === "C") return d + "H" + b.x;
+      if (LANE[kb]) return d + "H" + b.x;
       if (ROUND[kb]) return d + "H" + (b.x - dir * R) + "Q" + b.x + " " + laneY + " " + b.x + " " + (laneY - R) + "V" + b.y;
       return d + "H" + b.x + "V" + b.y;
     }
@@ -381,28 +401,36 @@
       if (!r.width) return;
       railsSvg.setAttribute("viewBox", "0 0 " + stage.offsetWidth + " " + stage.offsetHeight);
       Object.keys(slotEl).forEach(function (k) { pos[k] = center(slotEl[k], r); });
-      /* the protocol's slot sits on the top edge of its box; the lane runs one big coin above it */
-      var big = slotEl.bA.offsetWidth, xs = slotEl.ps.offsetWidth;
+      COINS.forEach(function (c) { c.hw = c.el.offsetWidth / 2; c.hh = c.el.offsetHeight / 2; });
+      /* Templar's slot sits on the top edge of its box; the lane runs one big coin above it. The two
+         sheets wait on the lane either side of the plumb line */
+      var big = slotEl.aB.offsetWidth, xs = slotEl.ps.offsetWidth, sheet = byId("t-sb");
       laneY = pos.ps.y - xs / 2 - 6 - big / 2;
       pos.C = { x: pos.ps.x, y: laneY };
+      var off = (sheet ? sheet.offsetWidth : big) * 0.6;
+      pos.TB = { x: pos.C.x - off, y: laneY }; pos.TA = { x: pos.C.x + off, y: laneY };
       COINS.forEach(function (c) { c.segs.forEach(function (s) {
         if (!s.trk) return;
         var a = pos[s.from], b = pos[s.to];
         s.trk.setAttribute("d", s.kind === "bus" ? busPath(s.from, s.to) : "M" + a.x + " " + a.y + "L" + b.x + " " + b.y);
         s.len = s.trk.getTotalLength();
       }); });
-      railEl.coll.setAttribute("d", "M" + pos.bA.x + " " + pos.bA.y + "H" + pos.cA.x);
+      var tplTop = tplEl.getBoundingClientRect().top;
+      tplTop = (tplTop - r.top) / fit;
+      railEl.coll.setAttribute("d", "M" + pos.aB.x + " " + pos.aB.y + "H" + pos.cA.x);
       railEl.claim.setAttribute("d", "M" + pos.cA.x + " " + pos.cA.y + "H" + pos.lA.x);
-      railEl.bus.setAttribute("d", busPath("bs", "ls2") + ["bA", "lA", "ls1"].map(function (k) {
+      railEl.bus.setAttribute("d", busPath("lS", "aS") + ["lA", "aB"].map(function (k) {
         return "M" + pos[k].x + " " + pos[k].y + "V" + laneY; }).join(""));
-      railEl.toll.setAttribute("d", "M" + pos.C.x + " " + laneY + "V" + (pos.ps.y - xs / 2));
+      railEl.toll.setAttribute("d", "M" + pos.C.x + " " + laneY + "V" + tplTop);
+      railEl.book.setAttribute("d", "M" + pos.ob.x + " " + laneY + "V" + tplTop);
+      railEl.seal.setAttribute("d", "M" + pos.C.x + " " + laneY + "V" + pos.cA.y);
     }
 
     var still = reduce;                            /* paused: a step's sentence stays, whole, to its end */
-    var last = { tone: null, scene: null, branch: null, state: null, lock: null, deal: null, n: -1, now: -2 };
+    var last = { tone: null, scene: null, branch: null, state: null, lock: null, n: -1, now: -2, ticks: "", blk: -1 };
     function paint(t) {
-      /* coins: the last finished move says where a coin rests, a running one carries it and
-         draws its route behind it */
+      /* coins and sheets: the last finished move says where one rests, a running one carries it and
+         draws its route behind it. A shown one fades in at its start and out as it lands */
       COINS.forEach(function (c) {
         var where = c.home, run = null, i, s;
         for (i = 0; i < c.segs.length; i++) if (c.segs[i].trk) c.segs[i].trk.style.strokeDasharray = "0 1";
@@ -417,33 +445,38 @@
           run.trk.style.strokeDasharray = u.toFixed(4) + " 1";
         }
         if (!pt) return;
-        var vis = !c.show || (t >= c.show[0] && t < c.show[1]);
-        var k = (vis ? (c.show ? easeIO(span(t, c.show[0], 0.12)) : 1) : 0) * (c.scale ? c.scale(t) : 1);
-        var w = c.el.offsetWidth / 2;
-        c.el.style.transform = "translate(" + (pt.x - w).toFixed(1) + "px," + (pt.y - w).toFixed(1) + "px) scale(" + k.toFixed(3) + ")";
-        c.el.classList.toggle("is-held", !run && where === "cA");
+        var k = 1;
+        if (c.show) k = t < c.show[0] || t >= c.show[1] ? 0 : easeIO(span(t, c.show[0], 0.12)) * (1 - easeIO(span(t, c.show[1] - 0.08, 0.08)));
+        if (c.scale) k *= c.scale(t);
+        c.el.style.transform = "translate(" + (pt.x - c.hw).toFixed(1) + "px," + (pt.y - c.hh).toFixed(1) + "px) scale(" + k.toFixed(3) + ")";
+        if (c.held) c.el.classList.toggle("is-held", !run && where === "cA");
       });
 
-      /* the offer writes itself: one term after the other, then the margin shows. It is an ad:
-         nobody signs it */
-      var so = STEP.offer;
-      termRows.forEach(function (li, k) {
-        var p = easeIO(span(t, so.a + so.d * (0.06 + 0.07 * k), so.d * 0.1));
-        li.style.opacity = p.toFixed(3);
-        var bar = li.querySelector(".bar"); if (bar) bar.style.transform = "scaleX(" + p.toFixed(3) + ")";
+      /* the book: Bob's row fills when his proposal lands, turns green when Alice's yes lands. Then Templar
+         writes the contract, one term after the other */
+      bookRow.classList.toggle("is-in", t >= tListed);
+      bookRow.classList.toggle("is-taken", t >= tTaken);
+      termRows.forEach(function (r, k) {
+        var p = easeIO(span(t, at("accept", 0.42 + 0.08 * k), STEP.accept.d * 0.1));
+        r.li.style.opacity = p.toFixed(3);
+        if (r.bar) r.bar.style.transform = "scaleX(" + p.toFixed(3) + ")";
+        if (r.tv) r.tv.style.clipPath = "inset(0 " + ((1 - p) * 100).toFixed(1) + "% 0 0)";
       });
-      var both = (t >= tSign && t < STEP.time.a) || (t >= tSignR && t < cutMid);
-      sgB.classList.toggle("on", both);
-      sgL.classList.toggle("on", both || t >= tSignC);
-      nodeC.classList.toggle("is-cover", t >= at("offer", 0.46) && t < STEP.accept.a);
-      tollEl.classList.toggle("is-paid", t >= tPaid && t < cutMid);
+      /* the debt drops a quarter per installment; the four marks and the four ticks turn green as they are paid,
+         amber in the second ending as the blocks pass them unpaid */
+      if (debtBar) debtBar.style.transform = "scaleX(" + (1 - paid(t) / 4).toFixed(3) + ")";
+      minis.forEach(function (m, k) { m.classList.toggle("paid", !!mInst[k] && t < cutMid && t >= end(mInst[k])); });
+      tplEl.classList.toggle("is-paid", t >= tFeeIn);
+      dg.classList.toggle("is-cover", t >= STEP.outro.a);   /* the closing line: the margin of the collateral */
 
       /* state, colour, lock */
+      var nPaid = 0; if (t < cutMid) mInst.forEach(function (m) { if (t >= end(m)) nPaid++; });
       var tone = t < tOpen ? "idle" : t < tRepaid ? "live" : t < cutMid ? "ok" : t < tExpired ? "live" : "warn";
-      var state = t < tSign ? L.offer : t < tOpen ? L.signing : t < tRepaid ? L.active : t < cutMid ? L.repaid
-                : t < tExpired ? L.active : t < tClaimed ? L.expired : L.claimed;
+      var state = t < tListed ? L.prop : t < tTaken ? L.listed : t < tSign ? L.taken : t < tOpen ? L.signing
+                : t < cutMid ? (t >= tRepaid ? L.repaid : nPaid ? L.inst + " " + nPaid + "/4" : L.open)
+                : t < tExpired ? L.open : t < tClaimed ? L.expired : L.claimed;
       var closed = (t >= tLocked && t < mBack.at) || (t >= cutMid && t < mClaim.at);
-      var scene = t < so.a ? "intro" : t < tSign ? "offer"
+      var scene = t < STEP.offer.a ? "intro" : t < STEP.accept.a ? "offer"
                 : (t >= tRepaid && t < cutMid) ? "endA" : t >= tClaimed ? "endB" : "run";
       var branch = t < STEP.repay.a ? "" : t < cutMid ? "a" : "b";
       if (tone !== last.tone) { last.tone = tone; dg.dataset.tone = tone; toneEl.dataset.tone = tone; }
@@ -451,16 +484,33 @@
       if (closed !== last.lock) { last.lock = closed; lockUse.setAttribute("href", closed ? "#i-lock" : "#i-lock-open"); }
       if (scene !== last.scene) { last.scene = scene; dg.dataset.scene = scene; }
       if (branch !== last.branch) { last.branch = branch; dg.dataset.branch = branch; forksEl.dataset.branch = branch; }
-      var deal = t < tLocked ? L.offer : L.contract;
-      if (deal !== last.deal) { last.deal = deal; dealK.textContent = deal; }
 
-      /* blocks: A stops part-way (repaid early); after the cut they start again from zero and run out */
-      var n = t < cutMid ? Math.round(NB_A * span(t, at("time", 0.12), STEP.time.d * 0.7))
-                         : Math.round(NB * span(t, at("timeB", 0.1), STEP.timeB.d * 0.7));
+      /* blocks: a quarter by the end of the first stretch, then on to the flag in step with the four installments;
+         after the cut they start again from zero and run out */
+      var fb = t >= cutMid ? span(t, at("timeB", 0.1), STEP.timeB.d * 0.7)
+             : t < STEP.repay.a ? span(t, at("time", 0.12), STEP.time.d * 0.66) / 4
+             : 0.25 + 0.75 * span(t, at("repay", R0), STEP.repay.d * 3 * RS);   /* the share of the 43.200 blocks gone by */
+      var n = Math.round(NB * fb);
       var now = (tone === "live" && n < NB) ? n : -1;
       if (n !== last.n || now !== last.now) {
         last.n = n; last.now = now;
         for (var b = 0; b < NB; b++) { blockEls[b].className = b < n ? "on" : b === now ? "now" : ""; }
+      }
+      var ticks = tickEls.map(function (e, k) {
+        return t < cutMid ? (mInst[k] && t >= end(mInst[k]) ? "paid" : "") : (n >= PER * (k + 1) ? "miss" : "");
+      });
+      if (ticks.join() !== last.ticks) {
+        last.ticks = ticks.join();
+        tickEls.forEach(function (e, k) { e.className = "tick" + (ticks[k] ? " " + ticks[k] : ""); });
+      }
+      if (blkNum) {
+        var late = t >= cutMid && t >= tExpired, blk = late ? 43201 : Math.round(fb * 4320) * 10;
+        if (blk !== last.blk) {
+          last.blk = blk;
+          blkNum.textContent = group(blk);
+          blkTail.textContent = late ? " \u00b7 " + blkOut.dataset.late : blkRest;
+          blkOut.classList.toggle("is-late", late);
+        }
       }
 
       /* the cut: the stage leaves, the swap turns, the stage comes back rewound. It comes back a
@@ -628,17 +678,17 @@
     }
   }
 
-  /* ---------- 001 on phones: four tap stops instead of the clock. The engine above stays as it is; this
+  /* ---------- 001 on phones: five tap stops instead of the clock. The engine above stays as it is; this
      pauses it (the flag sticks even before the section is on screen) and drives it through its own dots
-     (#pl-dots, one per step but the intro and the outro: offer 0 · accept 1 · time 2 · repay 3 · cut 4 ·
-     timeB 5 · claim 6), so a stop
-     always shows that step's finished picture and its whole sentence. The bar and the chips are hidden
-     by CSS; the .mob-step control (‹ · «Passo N di 4» · › and the crimson «Avanti») is what you tap ---------- */
+     (#pl-dots, one per step but the intro and the outro: offer 0 · accept 1 · sign 2 · merge 3 · time 4 ·
+     repay 5 · cut 6 · timeB 7 · claim 8), so a stop always shows that step's finished picture and its
+     whole sentence. The bar and the chips are hidden by CSS; the .mob-step control (‹ · «Passo N di 5» · ›
+     and the crimson «Avanti») is what you tap ---------- */
   function initMobDiagram() {
     var box = document.querySelector(".mob-step"), playBtn = document.getElementById("pl-play");
     var dots = Array.prototype.slice.call(document.querySelectorAll("#pl-dots .pl-dot"));
-    if (!box || !playBtn || dots.length < 7) return;
-    var STOPS = [0, 1, 3, 6];                       /* Alice chiede · Bob accetta · Alice restituisce · Bob prende il bitcoin */
+    if (!box || !playBtn || dots.length < 9) return;
+    var STOPS = [0, 1, 3, 5, 8];                    /* Bob propone · Alice accetta · Templar unisce · Alice paga le rate · Il collaterale va a Bob */
     var lbl = box.querySelector(".mob-lbl"), next = box.querySelector(".mob-next"), at = 0;
     var paint = function () {
       lbl.textContent = L.step + " " + (at + 1) + " " + L.of + " " + STOPS.length;
@@ -689,15 +739,15 @@
     run();
   }
 
-  /* ---------- 002 on phones: one rival at a time. Above the table a segmented control, one button
+  /* ---------- 003 on phones: one rival at a time. Above the table a segmented control, one button
      per rival column (its name read from the header cell, so each language keeps its own); the
-     choice lands on the table as data-vs="aave|morpho|bank" (the column order) and style.css shows,
+     choice lands on the table as data-vs="oracle|chain|bank" (the column order) and style.css shows,
      in every row, our cell beside the chosen one. Above 860px the control is hidden and the table
      keeps its four columns; without JS there is no control and the rows stack as before. ---------- */
   function initSchemaPick() {
     var schema = document.querySelector(".schema");
     if (!schema || schema.previousElementSibling && schema.previousElementSibling.classList.contains("seg-vs")) return;
-    var KEYS = ["aave", "morpho", "bank"];
+    var KEYS = ["oracle", "chain", "bank"];
     var heads = Array.prototype.slice.call(schema.querySelectorAll(".sch-heads .sch-head:not(.sch-us) b")).slice(0, KEYS.length);
     if (heads.length !== KEYS.length) return;
     var seg = document.createElement("div");
@@ -726,6 +776,28 @@
       });
       schema.appendChild(strip); schema.classList.add("has-strip");
     }
+  }
+
+  /* ---------- 003 · the three Templar ticks and the Durata micro-charts play once (style.css .schema.is-armed /
+     .is-play). Desktop and tablets: the whole table, at 35% in view. Phones: each card of the strip, when 60% of it
+     shows (a card off to the side waits for its swipe). Reduced motion or no observer: the final frame, nothing armed ---------- */
+  function initSchemaMotion() {
+    var schema = document.querySelector(".schema");
+    if (!schema || reduce || !("IntersectionObserver" in window)) return;
+    var cards = Array.prototype.slice.call(schema.querySelectorAll(".sch-card"));
+    schema.classList.add("is-armed");
+    if (!cards.length) {
+      var io = new IntersectionObserver(function (en) {
+        if (!en.some(function (e) { return e.isIntersecting; })) return;
+        io.disconnect(); schema.classList.add("is-play");
+      }, { threshold: 0.35 });
+      io.observe(schema);
+      return;
+    }
+    var ioc = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-play"); ioc.unobserve(e.target); } });
+    }, { threshold: 0.6 });
+    cards.forEach(function (c) { ioc.observe(c); });
   }
 
   /* ---------- phones: the swipe strips get their dots, the bar says which section you are in ---------- */
@@ -762,6 +834,171 @@
     secs.forEach(function (s) { io.observe(s); });
   }
 
+  /* ---------- fondamentali: the four icons move once, the first time the band is well in view (style.css .fm-*).
+     Armed here, before the band is seen; with reduced motion or no observer they keep their final frame ---------- */
+  function initFund() {
+    var band = document.getElementById("fondamentali");
+    if (!band || reduce || !("IntersectionObserver" in window)) return;
+    band.classList.add("is-armed");
+    var io = new IntersectionObserver(function (en) {
+      if (!en.some(function (e) { return e.isIntersecting; })) return;
+      io.disconnect();
+      band.classList.add("is-play");
+    }, { threshold: 0.6 });
+    io.observe(band);
+  }
+
+  /* ---------- 006 · the connector strip: the two wires run (out, the request to sign; back, the signature) and the
+     ring pulses only while 40% of the strip is on screen, at desktop widths, with motion allowed (style.css:
+     .cstrip.is-live). Phones keep a still dashed line ---------- */
+  function initStrip() {
+    var strip = document.querySelector(".cstrip");
+    if (!strip || PHONE || reduce || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (en) {
+      strip.classList.toggle("is-live", en[0].isIntersecting && en[0].intersectionRatio >= 0.4);
+    }, { threshold: [0, 0.4] }).observe(strip);
+  }
+
+  /* ---------- 002 · the covenant's exits. A coin in the vault's dial rides one rail per beat of 2.4 s (0.6 s out,
+     ease-out quart; 1.4 s held; 0.4 s back home: a fade out at the rail's end, a fade in at home), its rail and row
+     lit: data-beat on .ex, aria-pressed on the row. Every stop is read from the drawing, in SVG units (a resize
+     changes nothing): home is the vault's dial; rail 0 ends in the ghost vault's dial, rails 1 and 2 where the
+     coin's edge meets the rail's end, beside the person; on rail 3 the coin runs into the shut gate (0.3 s up,
+     speeding, 0.3 s back) and the gate shakes. Beat 1 steps the new covenant's debt from 4/4 to 3/4 as the coin
+     lands. Desktop: a loop while 40% of the block is in view, held under the mouse or the keyboard focus (on a
+     still frame: a move or a fade under way finishes first); a row
+     click jumps to its beat and holds it 8 s. Phones: no loop, a tap runs that rail once. A click while the coin is
+     out on another rail first takes it home with the loop's own fade, never a jump; a click on the rail it is
+     already on keeps it there. Reduced motion: a click lights the rail and sets the coin at its end, no travel.
+     With no data-beat the picture is whole: every rail drawn ---------- */
+  function initExits() {
+    var box = document.getElementById("ex");
+    var coin = box && box.querySelector(".ex-coin");
+    var rows = box ? Array.prototype.slice.call(box.querySelectorAll(".ex-row")) : [];
+    if (!coin || rows.length !== 4) return;
+    var num = function (sel, a) { var e = box.querySelector(sel); return e ? parseFloat(e.getAttribute(a)) : NaN; };
+    var railX = function (k) {                        /* where a level rail ends: the number after its H */
+      var d = box.querySelector('.ex-rail[data-ex="' + k + '"]');
+      d = d ? d.getAttribute("d") || "" : "";
+      return parseFloat(d.slice(d.lastIndexOf("H") + 1));
+    };
+    var R = num(".ex-coin circle", "r") || 15;
+    var HOME = [num(".ex-vault circle", "cx"), num(".ex-vault circle", "cy")];
+    var ENDS = [[num(".ex-ghost circle", "cx"), num(".ex-ghost circle", "cy")],
+      [railX(1) + R, HOME[1]], [railX(2) - R, HOME[1]],
+      [HOME[0], num(".ex-gate circle", "cy") + num(".ex-gate circle", "r") + R]];
+    if (!ENDS.concat([HOME]).every(function (p) { return isFinite(p[0]) && isFinite(p[1]); })) {
+      HOME = [320, 197]; ENDS = [[320, 359], [114, 197], [526, 197], [320, 93]];
+    }
+    var BEAT = 2.4, OUT = 0.6, BACK = 0.4, HOLD = 8, UP = OUT / 2;
+    var quart = function (u) { return 1 - Math.pow(1 - u, 4); };
+    var cur = -1, shown = "", pos = { k: 0, f: 0, o: 1 }, at = null;
+    function light(k) {
+      if (k === cur) return;
+      cur = k;
+      if (k < 0) box.removeAttribute("data-beat"); else box.setAttribute("data-beat", String(k));
+      rows.forEach(function (r, i) { r.setAttribute("aria-pressed", i === k ? "true" : "false"); });
+    }
+    function put(f, k, o) {
+      pos = { k: k, f: f, o: o };
+      var x = HOME[0] + (ENDS[k][0] - HOME[0]) * f, y = HOME[1] + (ENDS[k][1] - HOME[1]) * f;
+      var v = x.toFixed(1) + " " + y.toFixed(1);
+      if (v + o.toFixed(2) === shown) return;
+      shown = v + o.toFixed(2);
+      coin.setAttribute("transform", "translate(" + v + ")");
+      coin.style.opacity = o < 1 ? o.toFixed(2) : "";
+    }
+    /* the picture s seconds into beat k; held: stay at the end, no way back */
+    function frame(k, s, held) {
+      var f, o = 1;
+      at = { k: k, s: s };
+      if (k === 3) {                                   /* up speeding into the gate, then bounced back home */
+        f = s < UP ? Math.pow(s / UP, 3) : s < OUT ? Math.pow(1 - (s - UP) / UP, 4) : 0;
+        box.classList.remove("is-full");
+        box.classList.toggle("is-hit", s >= UP && s < UP + 0.4);
+      } else {
+        f = quart(Math.min(1, s / OUT));
+        box.classList.remove("is-hit");
+        box.classList.toggle("is-full", k === 0 && s < OUT && f < 0.98);   /* the debt steps down as the coin lands */
+        if (!held && s > BEAT - BACK) {
+          var r = (s - (BEAT - BACK)) / BACK;
+          if (r < 0.5) o = 1 - r * 2; else { f = 0; o = (r - 0.5) * 2; }
+        }
+      }
+      put(f, k, o);
+    }
+    /* before a clicked beat (pin.s from -BACK to 0): the coin fades out where it is and back in at home */
+    function home(p) {
+      var r = 1 + p.s / BACK;
+      box.classList.remove("is-full", "is-hit");
+      if (r < 0.5) put(p.f, p.from, 1 - r * 2); else put(0, p.k, (r - 0.5) * 2);
+    }
+    function rest() { light(-1); at = null; box.classList.remove("is-full", "is-hit"); put(0, 0, 1); }
+    var live = !PHONE && !reduce;
+    var t = 0, last = 0, raf = 0, seen = false, hov = false, foc = false, pin = null;
+    function tick(now) {
+      raf = 0;
+      var dt = last ? Math.min(0.1, (now - last) / 1000) : 0;
+      last = now;
+      if (pin) {
+        pin.s += dt;
+        light(pin.k);
+        if (pin.s < 0) home(pin);
+        else if (!live) {                              /* phones: one beat, then the whole picture again */
+          if (pin.s >= BEAT) { pin = null; rest(); last = 0; return; }
+          frame(pin.k, pin.s, false);
+        } else {
+          frame(pin.k, Math.min(pin.s, BEAT - BACK), true);
+          if (pin.s >= HOLD) { t = pin.k * BEAT + (BEAT - BACK); pin = null; }   /* resume with the way back */
+        }
+      } else if (live) {
+        /* held (the mouse, the focus, out of view) only on a still frame: a move runs on to its rail's end, a way
+           back to the coin whole at home; never frozen mid-rail or half faded */
+        var n = Math.floor(t / BEAT), s = t - n * BEAT, E = 0.001;
+        if (hov || foc || !seen) {
+          if (s < E || s > BEAT - 2 * E || (s > OUT - E && s < BEAT - BACK + E)) { last = 0; return; }
+          dt = Math.min(dt, (s < OUT ? OUT : BEAT - E) - s);
+        }
+        t += dt;
+        var k = Math.floor(t / BEAT) % 4;
+        light(k); frame(k, t % BEAT, false);
+      } else { last = 0; return; }
+      raf = requestAnimationFrame(tick);
+    }
+    function wake() { if (!raf) { last = 0; raf = requestAnimationFrame(tick); } }
+    /* a click: stay if the coin is already on that rail (out, or held at its end); take it home first if it is
+       anywhere else, picking up a fade already under way; start at once if it sits at home */
+    function go(k) {
+      if (at && at.k === k && at.s <= BEAT - BACK) pin = { k: k, s: Math.min(at.s, OUT) };
+      else if (pos.f > 0 || pos.o < 1) {
+        var r0 = pos.f > 0 ? (1 - pos.o) / 2 : 0.5 + pos.o / 2;
+        pin = { k: k, s: -BACK * (1 - r0), from: pos.k, f: pos.f };
+      } else pin = { k: k, s: 0 };
+      at = null;
+      wake();
+    }
+    rows.forEach(function (row, k) {
+      row.addEventListener("click", function () {
+        if (reduce) {
+          if (cur === k) { rest(); return; }
+          light(k); box.classList.remove("is-full", "is-hit"); put(k === 3 ? 0 : 1, k, 1);
+          return;
+        }
+        go(k);
+      });
+    });
+    if (!live || !("IntersectionObserver" in window)) return;
+    new IntersectionObserver(function (en) {
+      en.forEach(function (e) { seen = e.isIntersecting && e.intersectionRatio >= 0.4; });
+      if (seen) wake();
+    }, { threshold: [0, 0.4] }).observe(box);
+    /* the mouse and the keyboard focus hold the loop each on its own: leaving one never frees the other */
+    box.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hov = true; });
+    box.addEventListener("pointerleave", function () { hov = false; wake(); });
+    box.addEventListener("focusin", function (e) { foc = !!(e.target.matches && e.target.matches(":focus-visible")); if (!foc) wake(); });
+    box.addEventListener("focusout", function (e) { if (!box.contains(e.relatedTarget)) { foc = false; wake(); } });
+  }
+
   /* ---------- details on demand: the + is only the visible handle. A click anywhere on a row,
      a card or a fee box opens (or closes) its small print; links and text selection still work.
      No GSAP needed: started with the diagram, before the GSAP guard. ---------- */
@@ -772,7 +1009,7 @@
       var sel = window.getSelection ? String(window.getSelection()) : "";
       return !sel;
     };
-    document.querySelectorAll(".card, .fee").forEach(function (box) {
+    document.querySelectorAll(".card").forEach(function (box) {
       var more = box.querySelector("details.more");
       if (!more) return;
       box.classList.add("is-tap");

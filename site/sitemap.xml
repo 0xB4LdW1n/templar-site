@@ -17,6 +17,22 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://templar.red/docs/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://templar.red/docs/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://templar.red/en/docs/"/>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://templar.red/en/docs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://templar.red/en/docs/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://templar.red/docs/"/>
+    <lastmod>2026-09-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://templar.red/wallet/</loc>
     <xhtml:link rel="alternate" hreflang="it" href="https://templar.red/wallet/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://templar.red/en/wallet/"/>

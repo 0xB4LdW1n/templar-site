@@ -110,6 +110,7 @@
     if (!svg) return function () {};
     var box = stage.getBoundingClientRect();
     svg.setAttribute("viewBox", "0 0 " + Math.round(box.width) + " " + Math.round(box.height));
+    var last = "";
     return function draw() {
       var r = stage.getBoundingClientRect();
       svg.setAttribute("viewBox", "0 0 " + Math.round(r.width) + " " + Math.round(r.height));
@@ -128,7 +129,7 @@
         out += '<path' + hot + ' d="M' + ax.toFixed(1) + " " + ay.toFixed(1) + " H" + mx.toFixed(1) + " V" + ly.toFixed(1) + " H" + lx.toFixed(1) + '"/>';
         out += '<circle cx="' + ax.toFixed(1) + '" cy="' + ay.toFixed(1) + '" r="3.5"/>';
       });
-      svg.innerHTML = out;
+      if (out !== last) { svg.innerHTML = out; last = out; }
     };
   }
 
@@ -241,7 +242,8 @@
       cur = k; elapsed = e;
       if (changed || !sec.classList.contains("at-" + (k + 1))) paintStatic(k);
       paintBeats(k, e); paintDots(k, e);
-      if (draw && (changed || performance.now() < drawUntil)) draw();
+      /* the lines follow the plates every frame while the scene plays: a label or a layer can move on any beat */
+      if (draw && (changed || wanted || performance.now() < drawUntil)) draw();
     }
     function jump(k) { show(k, 0); run(); }
     function stepBy(dir) {
@@ -533,23 +535,31 @@
     }, { rootMargin: "-38% 0px -57% 0px", threshold: 0 });
     secs.forEach(function (s) { io.observe(s); });
   }
-  /* the comparison on phones: the table becomes a strip of cards, one per question (the dots come from initSnaps) */
+  /* the comparison on phones: the table becomes a strip of eight cards, one per row; in each card the four wallets
+     stand one under the other (mark, name, note) and Templar keeps its «alpha · testnet» (the dots come from initSnaps) */
   (function () {
     if (!matchMedia("(max-width: 767px)").matches) return;
     var table = document.querySelector(".cm-t"), body = table && table.tBodies[0];
     if (!body || body.rows.length < 2) return;
-    var strip = document.createElement("div"); strip.className = "snap cm-strip";
-    strip.setAttribute("data-snap-label", IT ? "Domanda" : "Question");
+    var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    var alpha = table.querySelector("thead .is-us small");
+    var strip = el("div", "snap cm-strip");
+    strip.setAttribute("data-snap-label", IT ? "Riga" : "Row");
     Array.prototype.forEach.call(body.rows, function (row) {
-      var card = document.createElement("article"); card.className = "cm-card";
-      var h = document.createElement("h3"); h.textContent = row.querySelector("th").textContent.trim(); card.appendChild(h);
-      var ul = document.createElement("ul"); ul.setAttribute("role", "list");
+      var th = row.querySelector("th"), name = th.querySelector(".cm-f"), gloss = th.querySelector(".cm-q");
+      var card = el("article", "cm-card");
+      card.appendChild(el("h3", "", (name || th).textContent.trim()));
+      if (gloss) card.appendChild(el("p", "cm-q", gloss.textContent.trim()));
+      var ul = el("ul"); ul.setAttribute("role", "list");
       Array.prototype.forEach.call(row.querySelectorAll("td"), function (td) {
-        var li = document.createElement("li"); li.className = td.className;
-        var w = document.createElement("span"); w.className = "cm-w"; w.textContent = td.getAttribute("data-w") || "";
-        var g = document.createElement("span"); g.className = "cm-g"; g.setAttribute("aria-hidden", "true"); g.textContent = (td.querySelector(".cm-g") || td).textContent.trim();
-        var sr = td.querySelector(".sr-only"); if (sr) { var s2 = document.createElement("span"); s2.className = "sr-only"; s2.textContent = sr.textContent; li.appendChild(s2); }
-        li.appendChild(w); li.appendChild(g); ul.appendChild(li);
+        var li = el("li", td.className), m = el("span", "cm-m"), t = el("span"), w = el("span", "cm-w", td.getAttribute("data-w") || "");
+        m.setAttribute("aria-hidden", "true");
+        if (alpha && td.classList.contains("is-us")) w.appendChild(el("small", "cm-alpha", alpha.textContent.trim()));
+        t.appendChild(w);
+        var sr = td.querySelector(".sr-only"), n = td.querySelector(".cm-n");
+        if (sr) t.appendChild(el("span", "sr-only", sr.textContent));
+        if (n) t.appendChild(el("span", "cm-n", n.textContent.trim()));
+        li.appendChild(m); li.appendChild(t); ul.appendChild(li);
       });
       card.appendChild(ul); strip.appendChild(card);
     });

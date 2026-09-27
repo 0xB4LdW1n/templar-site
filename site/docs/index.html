@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Documentazione del protocollo · Templar Lend</title>
+<meta name="description" content="Come funziona Templar Lend, il mercato di prestiti tra persone sulla rete Liquid: maker, taker e Templar, il covenant che tiene il collaterale, le rate, le commissioni, la riservatezza, il confronto con gli altri prestiti con collaterale in bitcoin e cosa fa oggi l'alpha.">
+<link rel="canonical" href="https://templar.red/docs/">
+<link rel="alternate" hreflang="it" href="https://templar.red/docs/">
+<link rel="alternate" hreflang="en" href="https://templar.red/en/docs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Templar Lend">
+<meta property="og:title" content="Documentazione del protocollo · Templar Lend">
+<meta property="og:description" content="Chi presta, chi chiede, il covenant che tiene il collaterale e quanto costa. Il protocollo completo, e cosa fa già l'alpha sulla rete di prova.">
+<meta property="og:url" content="https://templar.red/docs/">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://templar.red/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2F5F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E0D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem('sp-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')</script><link rel="preload" href="../assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/JetBrainsMono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/docs.css">
+<link rel="stylesheet" href="../assets/css/pdocs.css">
+</head>
+<body class="docs">
+<a class="skip" href="#main">Vai al contenuto</a>
+
+<header class="nav nav-land" data-open="false">
+  <div class="wrap">
+    <a class="brand" href="../" aria-label="Templar Lend, la pagina del protocollo">
+      <img class="brand-mark" src="../assets/img/templar-cross.svg" alt="" width="26" height="26">
+      <span class="word">Templar Lend</span>
+    </a>
+    <span class="nav-here" aria-hidden="true"></span>
+    <nav class="nav-links" id="menu" aria-label="Sezioni">
+      <a class="nav-key" href="../#protocollo" data-n="001">Come funziona</a>
+      <a class="nav-lo" href="../#il-protocollo" data-n="002">Protocollo</a>
+      <a class="nav-key" href="../#perche" data-n="003">Confronto</a>
+      <a class="nav-key" href="../#costi" data-n="004">Costi</a>
+      <a class="nav-lo" href="../#sicurezza" data-n="005">Sicurezza</a>
+      <a class="only-menu" href="../#wallet" data-n="006">Firma</a>
+      <a class="only-menu" href="../#inizia" data-n="007">Inizia</a>
+      <a class="nav-key nav-docs" href="./" aria-current="page">Docs</a>
+      <a class="only-menu nav-out" href="./" aria-current="page">Docs del protocollo &#8594;</a>
+      <a class="only-menu nav-out" href="../wallet/">Templar Wallet &#8594;</a>
+      <div class="menu-tools only-menu">
+        <div class="seg seg-nav" aria-label="Lingua"><a href="./" aria-current="page" hreflang="it">IT</a><a href="../en/docs/" hreflang="en" lang="en">EN</a></div>
+        <button type="button" class="nav-theme" data-theme-toggle aria-label="Cambia tema"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"></path></svg></button>
+      </div>
+    </nav>
+    <div class="nav-ctl">
+      <div class="seg seg-nav" aria-label="Lingua">
+        <a href="./" aria-current="page" hreflang="it">IT</a>
+        <a href="../en/docs/" hreflang="en" lang="en">EN</a>
+      </div>
+      <button type="button" class="nav-theme" data-theme-toggle aria-label="Cambia tema">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"></path></svg>
+      </button>
+      <a class="nav-x" href="../wallet/">Templar Wallet<span aria-hidden="true">&#8594;</span></a>
+      <span class="cta cta-sm is-soon" aria-disabled="true"><span>Apri l'app</span><em>in arrivo</em></span>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO · what this page is, the state of the software, the three doors most readers need -->
+<section class="docs-hero" id="top" aria-labelledby="h-docs">
+  <div class="docs-wrap docs-hero-in">
+    <div class="docs-hero-text">
+      <h1 class="docs-title" id="h-docs">Documentazione del protocollo.</h1>
+      <p class="lede">Come funziona Templar Lend: chi presta, chi chiede, il contratto che tiene il collaterale e quanto costa.</p>
+      <p class="docs-tags"><span class="tag">Alpha</span><span class="tag tag-warn"><i class="dot"></i>Solo rete di prova</span></p>
+    </div>
+    <aside class="gh-panel" aria-labelledby="h-state">
+      <img class="gh-mark" src="../assets/img/templar-cross.svg" alt="" width="40" height="40">
+      <p class="label" id="h-state">Stato del software</p>
+      <p class="gh-note">Qui trovi il protocollo completo. L'alpha di oggi ne fa una parte, solo sulla rete di prova e con monete senza valore.</p>
+      <a class="gh-btn" href="#alpha"><span>Cosa fa l'alpha</span><span class="gh-arrow" aria-hidden="true">&#8594;</span></a>
+    </aside>
+    <div class="doc-cards docs-quick">
+      <a class="doc-card" href="#in-breve"><b>In breve</b><span>L'idea in cinque righe e l'esempio di Bob e Alice.</span></a>
+      <a class="doc-card" href="#confronto"><b>Confronto</b><span>Templar accanto agli altri prestiti con collaterale in bitcoin.</span></a>
+      <a class="doc-card" href="#commissioni"><b>Commissioni e ricavi</b><span>Chi paga cosa, e come guadagna Templar.</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="docs-wrap docs-layout">
+
+  <!-- the chapters, desktop: a sticky column; docs.js marks the one you are reading -->
+  <aside class="docs-side" aria-label="Capitoli">
+    <nav class="toc" aria-label="Capitoli della documentazione">
+      <p class="toc-g">L'idea</p>
+      <ol>
+        <li><a href="#in-breve"><i>01</i><span>In breve</span></a></li>
+        <li><a href="#flusso"><i>02</i><span>Il flusso, passo per passo</span></a></li>
+      </ol>
+      <p class="toc-g">Il contratto</p>
+      <ol>
+        <li><a href="#garanzia"><i>03</i><span>Il collaterale</span></a></li>
+        <li><a href="#covenant"><i>04</i><span>Il covenant</span></a></li>
+        <li><a href="#rate"><i>05</i><span>Le rate</span></a></li>
+      </ol>
+      <p class="toc-g">Soldi e dati</p>
+      <ol>
+        <li><a href="#commissioni"><i>06</i><span>Commissioni e ricavi</span></a></li>
+        <li><a href="#riservatezza"><i>07</i><span>Riservatezza</span></a></li>
+        <li><a href="#asset"><i>08</i><span>Asset e tokenizzazione</span></a></li>
+      </ol>
+      <p class="toc-g">Contesto</p>
+      <ol>
+        <li><a href="#confronto"><i>09</i><span>Confronto</span></a></li>
+        <li><a href="#sicurezza"><i>10</i><span>Sicurezza e rischi</span></a></li>
+        <li><a href="#alpha"><i>11</i><span>L'alpha di oggi</span></a></li>
+      </ol>
+      <p class="toc-g">Aiuto</p>
+      <ol>
+        <li><a href="#glossario"><i>12</i><span>Glossario</span></a></li>
+        <li><a href="#faq"><i>13</i><span>Domande frequenti</span></a></li>
+      </ol>
+    </nav>
+    <a class="side-gh" href="../wallet/docs/"><span>Docs del wallet</span><span class="gh-arrow" aria-hidden="true">&#8594;</span></a>
+  </aside>
+
+  <article class="docs-article">
+
+    <!-- the chapters, phones and tablets: a bar under the navbar that opens the same list -->
+    <details class="docs-toc">
+      <summary><span class="toc-k">Capitoli</span><span class="toc-now" data-toc-now></span><span class="toc-plus" aria-hidden="true"></span></summary>
+      <nav class="toc" aria-label="Capitoli della documentazione">
+        <p class="toc-g">L'idea</p>
+        <ol>
+          <li><a href="#in-breve"><i>01</i><span>In breve</span></a></li>
+          <li><a href="#flusso"><i>02</i><span>Il flusso, passo per passo</span></a></li>
+        </ol>
+        <p class="toc-g">Il contratto</p>
+        <ol>
+          <li><a href="#garanzia"><i>03</i><span>Il collaterale</span></a></li>
+          <li><a href="#covenant"><i>04</i><span>Il covenant</span></a></li>
+          <li><a href="#rate"><i>05</i><span>Le rate</span></a></li>
+        </ol>
+        <p class="toc-g">Soldi e dati</p>
+        <ol>
+          <li><a href="#commissioni"><i>06</i><span>Commissioni e ricavi</span></a></li>
+          <li><a href="#riservatezza"><i>07</i><span>Riservatezza</span></a></li>
+          <li><a href="#asset"><i>08</i><span>Asset e tokenizzazione</span></a></li>
+        </ol>
+        <p class="toc-g">Contesto</p>
+        <ol>
+          <li><a href="#confronto"><i>09</i><span>Confronto</span></a></li>
+          <li><a href="#sicurezza"><i>10</i><span>Sicurezza e rischi</span></a></li>
+          <li><a href="#alpha"><i>11</i><span>L'alpha di oggi</span></a></li>
+        </ol>
+        <p class="toc-g">Aiuto</p>
+        <ol>
+          <li><a href="#glossario"><i>12</i><span>Glossario</span></a></li>
+          <li><a href="#faq"><i>13</i><span>Domande frequenti</span></a></li>
+        </ol>
+      </nav>
+    </details>
+
+<!-- 01 · IN BREVE — the idea in five lines, the fixed example, the four rules -->
+<section class="doc" id="in-breve" aria-labelledby="h-in-breve">
+  <p class="doc-label">01 &mdash; <strong>L'idea</strong></p>
+  <h2 class="doc-h" id="h-in-breve">In breve.</h2>
+  <p class="doc-lede">Templar &egrave; un mercato di prestiti tra persone sulla rete Liquid. Il collaterale sta in un contratto che la rete fa rispettare, e nessuno tiene i fondi degli altri.</p>
+
+  <h3 class="doc-h3" id="in-breve-idea">L'idea in cinque righe</h3>
+  <ol class="doc-steps">
+    <li>Chi presta scrive una proposta con il suo tasso e la mette nell'orderbook di Templar.</li>
+    <li>Chi chiede sceglie una proposta, accetta il tasso e mette il collaterale, di solito bitcoin.</li>
+    <li>Ognuno firma la sua parte della stessa transazione. Templar unisce le firme e la invia alla rete Liquid.</li>
+    <li>Il collaterale entra in un covenant, uno script che accetta solo le transazioni scritte all'apertura.</li>
+    <li>Chi chiede paga e riprende il collaterale. Se non paga, dopo la scadenza il collaterale va a chi presta.</li>
+  </ol>
+
+  <h3 class="doc-h3" id="in-breve-esempio">L'esempio di questa pagina</h3>
+  <p>Tutti i capitoli usano gli stessi numeri.</p>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Voce</th><th>Nell'esempio</th></tr></thead>
+    <tbody>
+      <tr><td>Chi presta (maker)</td><td>Bob, che ha 40.000&nbsp;USDt e vuole farli rendere.</td></tr>
+      <tr><td>Chi chiede (taker)</td><td>Alice, che ha 1&nbsp;L&#8209;BTC, cio&egrave; bitcoin sulla rete Liquid, e le servono dollari per 30&nbsp;giorni senza vendere.</td></tr>
+      <tr><td>Prestito</td><td>40.000&nbsp;USDt.</td></tr>
+      <tr><td>Collaterale</td><td>1&nbsp;L&#8209;BTC, che nell'esempio vale 80.000&nbsp;USDt: il 200% del prestito.</td></tr>
+      <tr><td>Tasso</td><td>2,5% sull'intera durata: 1.000&nbsp;USDt di interessi.</td></tr>
+      <tr><td>Durata</td><td>43.200&nbsp;blocchi, circa 30&nbsp;giorni. Su Liquid esce circa un blocco al minuto.</td></tr>
+      <tr><td>Rate</td><td>4, una ogni 10.800&nbsp;blocchi (circa 7&nbsp;giorni e mezzo): 10.400, 10.300, 10.200 e 10.100&nbsp;USDt, 41.000 in tutto.</td></tr>
+      <tr><td>Se Alice non paga</td><td>Dopo la scadenza Bob prende il collaterale. Se Alice avesse pagato qualche rata, Bob prenderebbe solo la parte che copre il debito.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="in-breve-regole">Le regole di base</h3>
+  <ul class="doc-list">
+    <li>Nessun custode: il collaterale sta in un covenant su Liquid ed esce solo come scritto nel contratto.</li>
+    <li>Nessun oracolo: il prezzo non chiude il prestito. Contano la scadenza e le rate.</li>
+    <li>Collaterale dal 150% in su: almeno il 150% del prestito, e nessun massimo. Senza oracolo, &egrave; questo margine a proteggere chi presta.</li>
+    <li>Scadenza in blocchi: 43.200&nbsp;blocchi sono circa 30&nbsp;giorni, con una rata ogni 10.800.</li>
+    <li>Tasso fisso: lo scrive la proposta e non cambia con i giorni.</li>
+  </ul>
+  <div class="callout is-warn"><p><b>Alpha.</b> Questa pagina descrive il protocollo completo. L'alpha di oggi funziona solo sulla rete di prova e usa un contratto pi&ugrave; semplice: lo spiega il capitolo <a href="#alpha">L'alpha di oggi</a>.</p></div>
+</section>
+
+<!-- 02 · FLUSSO — roles, orderbook, proposal fields, signing, merge, broadcast; a three-lane diagram -->
+<section class="doc pd-wide" id="flusso" aria-labelledby="h-flusso">
+  <p class="doc-label">02 &mdash; <strong>L'idea</strong></p>
+  <h2 class="doc-h" id="h-flusso">Il flusso, passo per passo.</h2>
+  <p class="doc-lede">Tre ruoli, una proposta, due firme e una sola transazione che apre il contratto.</p>
+
+  <figure class="pd-flow" aria-labelledby="flow-cap">
+    <div class="pf-head" aria-hidden="true">
+      <p class="pf-lane"><b>Maker</b><i>Bob &middot; presta</i></p>
+      <p class="pf-lane"><img src="../assets/img/templar-cross.svg" alt="" width="22" height="22"><b>Templar</b><i>orderbook e unione</i></p>
+      <p class="pf-lane"><b>Taker</b><i>Alice &middot; chiede</i></p>
+    </div>
+    <div class="pf-body">
+      <div class="pf-rails" aria-hidden="true"><i></i><i></i><i></i></div>
+      <ol class="pf-steps">
+        <li class="pf-row">
+          <div class="pf-box" data-l="m"><span class="pf-who">Maker</span><p class="pf-k"><em>1</em><b>Proposta</b></p><span>Importo, tasso, durata in blocchi, collaterale, rate, commissioni.</span><span class="pf-to">&#8594; all'orderbook &middot; non si firma</span></div>
+          <div class="pf-box" data-l="t"><span class="pf-who">Templar</span><p class="pf-k"><b>Orderbook</b></p><span>Le proposte aperte, ordinate per tasso.</span></div>
+        </li>
+        <li class="pf-row">
+          <div class="pf-box" data-l="k"><span class="pf-who">Taker</span><p class="pf-k"><em>2</em><b>Accetta</b></p><span>Sceglie la proposta di Bob e accetta il tasso.</span><span class="pf-to">&#8592; a Templar</span></div>
+        </li>
+        <li class="pf-row">
+          <div class="pf-box" data-l="t"><span class="pf-who">Templar</span><p class="pf-k"><em>3</em><b>Prepara il contratto</b></p><span>Ingressi: gli USDt di Bob, il L&#8209;BTC di Alice. Uscite: USDt ad Alice, L&#8209;BTC nel covenant, commissioni.</span><span class="pf-to">&#8592; PSET a Bob e ad Alice &#8594;</span></div>
+        </li>
+        <li class="pf-row">
+          <div class="pf-box" data-l="m"><span class="pf-who">Maker</span><p class="pf-k"><em>4</em><b>Firma la sua parte</b></p><span>I suoi 40.000&nbsp;USDt.</span><span class="pf-to">&#8594; a Templar</span></div>
+          <div class="pf-box" data-l="k"><span class="pf-who">Taker</span><p class="pf-k"><em>4</em><b>Firma la sua parte</b></p><span>Il suo 1&nbsp;L&#8209;BTC.</span><span class="pf-to">&#8592; a Templar</span></div>
+        </li>
+        <li class="pf-row">
+          <div class="pf-box" data-l="t"><span class="pf-who">Templar</span><p class="pf-k"><em>5</em><b>Unisce e invia</b></p><span>Unisce le PSET, nasconde importi e asset, aggiunge la commissione di rete e trattiene la sua.</span><span class="pf-to">&#8595; alla rete Liquid</span></div>
+        </li>
+        <li class="pf-row">
+          <div class="pf-box is-all"><span class="pf-who">Rete Liquid</span><p class="pf-k"><em>6</em><b>Il contratto &egrave; aperto</b></p><span>Una sola transazione: gli USDt arrivano ad Alice mentre il L&#8209;BTC entra nel covenant. Circa un minuto, un blocco.</span></div>
+        </li>
+        <li class="pf-row">
+          <div class="pf-box is-all"><span class="pf-who">Covenant</span><p class="pf-k"><em>7</em><b>La vita del contratto</b></p><span>Rate o rimborso unico. La scadenza &egrave; un'altezza di blocco: 43.200&nbsp;blocchi dopo l'apertura.</span></div>
+        </li>
+        <li class="pf-row">
+          <div class="pf-box is-all"><span class="pf-who">Covenant</span><p class="pf-k"><em>8</em><b>La chiusura</b></p>
+            <ul class="pf-outs">
+              <li><b>Rimborsato</b>Il collaterale torna ad Alice.</li>
+              <li><b>Non rimborsato</b>Dopo la scadenza il collaterale va a Bob.</li>
+              <li><b>D'accordo</b>Qualunque esito firmato da tutti e due.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <figcaption id="flow-cap">Il flusso di un prestito: Bob presta 40.000&nbsp;USDt, Alice mette 1&nbsp;L&#8209;BTC, Templar prepara e unisce.</figcaption>
+  </figure>
+
+  <h3 class="doc-h3" id="flusso-ruoli">Chi fa cosa</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Ruolo</th><th>Chi &egrave;</th><th>Cosa fa</th></tr></thead>
+    <tbody>
+      <tr><td>Maker</td><td>Chi presta (Bob)</td><td>Scrive la proposta: cosa presta e quanto, il tasso, la durata in blocchi, il collaterale che chiede, le rate e le commissioni.</td></tr>
+      <tr><td>Taker</td><td>Chi chiede (Alice)</td><td>Sceglie una proposta nell'orderbook, accetta il tasso e mette il collaterale.</td></tr>
+      <tr><td>Templar</td><td>Il protocollo</td><td>Tiene l'orderbook, prepara le transazioni, unisce le firme, invia e segue il contratto fino alla chiusura. Non custodisce niente.</td></tr>
+      <tr><td>Rete Liquid</td><td>I firmatari della federazione</td><td>Mettono le transazioni nei blocchi, circa uno al minuto, e incassano le commissioni di rete.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Nell'alpha anche chi chiede pu&ograve; pubblicare una proposta, e in quel caso il maker &egrave; lui. Questa pagina segue il caso principale: il maker presta.</p>
+
+  <h3 class="doc-h3" id="flusso-orderbook">L'orderbook</h3>
+  <p>&Egrave; la lista delle proposte aperte, ordinate per tasso. Sta sul sito di Templar, fuori dalla rete: una proposta non si firma e non muove niente. Si firma solo dopo che qualcuno l'ha accettata.</p>
+
+  <h3 class="doc-h3" id="flusso-proposta">Cosa scrive la proposta</h3>
+  <ul class="doc-list">
+    <li>L'asset prestato e l'importo: 40.000&nbsp;USDt.</li>
+    <li>Il tasso, fisso per tutta la durata: 2,5%.</li>
+    <li>La durata in blocchi: 43.200.</li>
+    <li>Il collaterale richiesto, con asset e quantit&agrave;: 1&nbsp;L&#8209;BTC. Deve valere almeno il 150% del prestito.</li>
+    <li>Le rate: quante sono e cosa succede se una salta (vedi <a href="#rate">Le rate</a>).</li>
+    <li>La commissione di apertura per chi presta, che pu&ograve; essere zero.</li>
+    <li>La commissione di Templar: quanto vale e chi la paga.</li>
+  </ul>
+  <p>Chi accetta legge tutto prima di firmare, e dopo non cambia niente.</p>
+
+  <h3 class="doc-h3" id="flusso-firme">Ognuno firma la sua parte</h3>
+  <p>Templar prepara la transazione che apre il contratto e la manda ai due come PSET, il formato di Liquid per le transazioni da firmare. Bob firma i suoi USDt, Alice il suo L&#8209;BTC.</p>
+  <p>Nel disegno ognuno firma il proprio ingresso con <code>SIGHASH_ALL|ANYONECANPAY</code>. Questa firma copre tutte le uscite, quindi nessuno pu&ograve; cambiare importi o destinatari, e tra gli ingressi copre solo quello di chi firma. Cos&igrave; Templar pu&ograve; unire le due met&agrave; senza che Bob e Alice si mostrino le proprie monete.</p>
+  <p>Nell'alpha tutti e due firmano con <code>SIGHASH_ALL</code> la PSET completa preparata da Templar, che poi combina le firme e invia. In tutti e due i casi l'unione la fa Templar.</p>
+
+  <h3 class="doc-h3" id="flusso-invio">Templar unisce e invia</h3>
+  <p>Templar unisce le PSET firmate, nasconde importi e asset con le transazioni confidenziali, aggiunge la commissione di rete e invia la transazione a Liquid. Nella stessa transazione trattiene la sua commissione.</p>
+  <p>Una sola transazione apre il contratto: gli USDt arrivano ad Alice nello stesso momento in cui il L&#8209;BTC entra nel covenant. Nessuno dei due deve fidarsi che l'altro faccia la sua mossa dopo.</p>
+
+  <h3 class="doc-h3" id="flusso-chiusura">Fino alla chiusura</h3>
+  <p>Templar segue il contratto fino alla fine: le rate o il rimborso unico, la scadenza, la chiusura. Gli esiti possibili sono tre.</p>
+  <ul class="doc-list">
+    <li>Rimborsato: il collaterale torna tutto a chi chiede, nella stessa transazione dell'ultimo pagamento.</li>
+    <li>Non rimborsato: dopo la scadenza chi presta prende il collaterale, o solo la parte che copre il debito se alcune rate sono state pagate.</li>
+    <li>D'accordo: qualunque esito, se lo firmano tutti e due.</li>
+  </ul>
+</section>
+
+<!-- 03 · COLLATERALE -->
+<section class="doc" id="garanzia" aria-labelledby="h-garanzia">
+  <p class="doc-label">03 &mdash; <strong>Il contratto</strong></p>
+  <h2 class="doc-h" id="h-garanzia">Il collaterale.</h2>
+  <p class="doc-lede">&Egrave; quello che chi chiede mette a disposizione di chi presta. Durante il prestito non sta nel wallet di nessuno.</p>
+  <p>Di solito &egrave; L&#8209;BTC, cio&egrave; bitcoin sulla rete Liquid, 1:1 con i BTC tramite il peg. Pu&ograve; essere anche un altro asset emesso su Liquid: ne parla il capitolo <a href="#asset">Asset e tokenizzazione</a>.</p>
+  <p>Per tutta la durata del prestito sta nel covenant. Non passa da un wallet di Templar, e nemmeno da quello di chi presta.</p>
+
+  <h3 class="doc-h3" id="garanzia-prezzo">Nessun oracolo, nessuna liquidazione</h3>
+  <p>Il prezzo non entra nel contratto: se scende, il prestito continua e contano solo la scadenza e le rate. Il disegno da cui parte Templar esclude l'oracolo apposta, per non aggiungere un'altra parte di cui fidarsi.</p>
+  <p>Il prestito &egrave; senza rivalsa: se alla scadenza il collaterale vale meno del debito, chi presta prende il collaterale e non pu&ograve; chiedere altro.</p>
+
+  <h3 class="doc-h3" id="garanzia-quanto">Dal 150% in su</h3>
+  <p>Il collaterale vale almeno il 150% del prestito, e non c'&egrave; un massimo: la proposta ne chiede quanto vuole, e chi chiede sceglie se accettarla. Senza oracolo e senza liquidazione, &egrave; questo margine a proteggere chi presta: con il 150% il prezzo pu&ograve; scendere di un terzo prima che il collaterale valga meno del prestito. Nell'esempio vale il doppio, il 200%: 1&nbsp;L&#8209;BTC da 80.000&nbsp;USDt per 40.000 prestati.</p>
+
+  <h3 class="doc-h3" id="garanzia-crollo">Chi rischia se il prezzo crolla</h3>
+  <p>Il prestito continua, perch&eacute; non c'&egrave; oracolo. Bob ci perde solo se il collaterale arriva a valere meno del debito e Alice non paga. Alice pu&ograve; ancora pagare e riprendersi il collaterale, oppure non pagare e lasciarlo a Bob.</p>
+
+  <h3 class="doc-h3" id="garanzia-esiti">Come finisce</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Esito</th><th>Cosa succede al collaterale</th></tr></thead>
+    <tbody>
+      <tr><td>Rimborso completo</td><td>Torna tutto a chi chiede, nella stessa transazione del pagamento.</td></tr>
+      <tr><td>Scadenza senza rimborso</td><td>Chi presta lo prende.</td></tr>
+      <tr><td>Qualche rata pagata, poi pi&ugrave; niente</td><td>Chi presta prende la parte che copre il debito rimasto e la penale. Il resto torna a chi chiede.</td></tr>
+      <tr><td>Asset unico, con quantit&agrave; 1</td><td>Non si divide: se il prestito non &egrave; rimborsato, va tutto a chi presta.</td></tr>
+      <tr><td>Chiusura d'accordo</td><td>Qualunque esito firmato da tutti e due.</td></tr>
+    </tbody>
+  </table></div>
+  <p>La scadenza &egrave; un'altezza di blocco e non c'&egrave; proroga: dal primo blocco dopo la scadenza, chi presta pu&ograve; prendere il collaterale.</p>
+
+  <h3 class="doc-h3" id="garanzia-durante">A met&agrave; prestito</h3>
+  <p>Il collaterale non si aumenta e non si ritira mentre il prestito &egrave; aperto. Per cambiarlo si chiude il contratto d'accordo e se ne apre uno nuovo.</p>
+</section>
+
+<!-- 04 · COVENANT — plain words first, then the opcodes, the two paths, fees, control assets, limits -->
+<section class="doc" id="covenant" aria-labelledby="h-covenant">
+  <p class="doc-label">04 &mdash; <strong>Il contratto</strong></p>
+  <h2 class="doc-h" id="h-covenant">Il covenant.</h2>
+  <p class="doc-lede">Uno script sulla rete Liquid che accetta solo le transazioni scritte nel contratto.</p>
+  <p>&Egrave; come una cassaforte con dentro l'elenco delle sole uscite possibili: &laquo;rata pagata, nuova cassaforte con meno debito&raquo;, &laquo;tutto pagato, il collaterale torna ad Alice&raquo;, &laquo;scaduto, il collaterale va a Bob&raquo;. La rete rifiuta qualunque altra transazione. Le regole le controllano i nodi di Liquid, non Templar.</p>
+
+  <h3 class="doc-h3" id="covenant-come">Come funziona</h3>
+  <ol class="doc-steps">
+    <li><b>Si calcolano tutte le transazioni possibili.</b> Prima dell'apertura si prepara un modello per ogni stato del contratto. Delle uscite di ogni modello si prende l'hash SHA&#8209;256, e gli hash finiscono nello script.</li>
+    <li><b>Chi spende divide le uscite in due.</b> Nei dati della spesa (il witness) mette la parte vincolata, che deve avere quell'hash, e una parte libera: la commissione di rete ed eventualmente un indirizzo scelto al momento.</li>
+    <li><b><code>OP_CAT</code> ricompone il messaggio.</b> Lo script controlla l'hash della parte vincolata, poi la attacca a quella libera e ricostruisce il messaggio che la firma di una transazione copre.</li>
+    <li><b>Una firma, due controlli.</b> <code>OP_CHECKSIGFROMSTACKVERIFY</code> verifica una firma su quel messaggio ricostruito. Poi la stessa firma passa a <code>OP_CHECKSIG</code>, che la verifica sulla transazione vera. Se passa tutte e due le volte, la transazione vera &egrave; proprio il modello. La chiave usata &egrave; pubblica: qui la firma non autorizza nessuno, serve solo a confrontare.</li>
+    <li><b><code>OP_CHECKLOCKTIMEVERIFY</code> conta i blocchi.</b> Apre la strada di chi presta solo dopo una certa altezza di blocco, cio&egrave; dopo la scadenza.</li>
+  </ol>
+
+  <h3 class="doc-h3" id="covenant-strade">Due strade</h3>
+  <p>Il contratto si muove in due direzioni, una per parte.</p>
+  <ul class="doc-list">
+    <li>Chi chiede lo sposta di lato: paga una rata e il covenant ne apre uno nuovo con meno debito, oppure rimborsa tutto prima. Lo fa da solo.</li>
+    <li>Chi presta lo sposta in basso: finito un periodo senza rata, porta il contratto nello stato &laquo;in ritardo&raquo;, dove la rata dopo costa di pi&ugrave;. Alla fine pu&ograve; prendere il collaterale.</li>
+  </ul>
+  <p>Quando un periodo finisce, la rete non pu&ograve; annullare da sola lo stato vecchio. Per questo il passo in ritardo lo fa chi presta, e un blocco a tempo gli impedisce di farlo prima.</p>
+
+  <h3 class="doc-h3" id="covenant-rete">La commissione di rete si sceglie all'invio</h3>
+  <p>La commissione di rete sta nella parte libera delle uscite, quindi si decide quando la transazione parte. Nessuno deve stimarla settimane prima, e chi invia pu&ograve; alzarla se la rete &egrave; affollata.</p>
+
+  <h3 class="doc-h3" id="covenant-control">I control asset: posizioni trasferibili</h3>
+  <p>All'apertura ognuna delle due parti riceve un control asset: un asset unico, con quantit&agrave; 1, che serve per muovere il suo lato del contratto. Chi lo possiede comanda quel lato.</p>
+  <p>Una posizione si pu&ograve; quindi vendere senza toccare il collaterale. &Egrave; la base per un mercato secondario dei prestiti, che per ora resta un'idea per il futuro.</p>
+
+  <h3 class="doc-h3" id="covenant-prova">Si prova prima di firmare</h3>
+  <p>Tutte le transazioni del contratto si possono provare in anticipo, anche senza rete. Chi vuole controlla ogni stato prima di mettere la firma.</p>
+
+  <h3 class="doc-h3" id="covenant-limiti">I limiti</h3>
+  <ul class="doc-list">
+    <li>Poco spazio: ogni elemento dello script arriva al massimo a 520&nbsp;byte, quindi un covenant pu&ograve; nascondere poche uscite.</li>
+    <li>Pinning: se una transazione del contratto parte con una commissione troppo bassa, qualcuno pu&ograve; impedire di alzarla e tenerla ferma in attesa.</li>
+    <li>Una chiave condivisa: perch&eacute; gli hash tornino anche con gli importi nascosti, le parti condividono una chiave da cui nasce il mascheramento degli importi. A volte serve una piccola transazione in pi&ugrave; prima di pagare una rata.</li>
+    <li>Nessun prezzo: il covenant non guarda il mercato. Chi presta non ha margin call che lo protegga e sceglie lui quanto collaterale chiedere, dal 150% del prestito in su.</li>
+  </ul>
+  <div class="callout is-warn"><p><b>Nell'alpha.</b> Il contratto di oggi &egrave; a 2&nbsp;firme su&nbsp;2, con un ramo che apre la strada di chi presta dopo la scadenza (<code>OP_CHECKLOCKTIMEVERIFY</code>). Per rimborsare serve anche la firma di chi presta. Il covenant descritto qui &egrave; in sviluppo.</p></div>
+
+  <p class="doc-src"><span>Fonte: <i>Asset-Based Lending smart contract for Liquid Network</i>, Rugged Bytes, 2020</span><a class="gh" href="https://ruggedbytes.com/articles/ll/" rel="noopener">Leggi l'articolo</a></p>
+</section>
+
+<!-- 05 · RATE — parameters, formulas, the worked example -->
+<section class="doc pd-wide" id="rate" aria-labelledby="h-rate">
+  <p class="doc-label">05 &mdash; <strong>Il contratto</strong></p>
+  <h2 class="doc-h" id="h-rate">Le rate.</h2>
+  <p class="doc-lede">Il covenant &egrave; programmabile, quindi il rimborso si pu&ograve; dividere in quote. Ogni quota abbassa il debito.</p>
+  <p>Ogni rata pagata &egrave; una transazione che chiude il covenant e ne apre uno nuovo con meno debito. Chi chiede la paga da solo: il covenant accetta la rata solo se va a chi presta.</p>
+
+  <h3 class="doc-h3" id="rate-parametri">I parametri</h3>
+  <p>Chi presta li scrive nella proposta, tranne gli ultimi due, che cambiano mentre il contratto va avanti.</p>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Simbolo</th><th>Cosa vuol dire</th></tr></thead>
+    <tbody>
+      <tr><td><code>P</code></td><td>Il prestito: 40.000&nbsp;USDt nell'esempio.</td></tr>
+      <tr><td><code>C</code></td><td>Il collaterale: 1&nbsp;L&#8209;BTC.</td></tr>
+      <tr><td><code>N</code></td><td>Quante rate: 4.</td></tr>
+      <tr><td><code>M</code></td><td>Quante rate saltate di fila fanno perdere il collaterale.</td></tr>
+      <tr><td><code>R<sub>D</sub></code></td><td>Il tasso di ogni rata, sul debito che resta.</td></tr>
+      <tr><td><code>R<sub>E</sub></code></td><td>La maggiorazione per chi rimborsa tutto prima.</td></tr>
+      <tr><td><code>R<sub>C</sub></code></td><td>La penale sul collaterale, se il prestito non &egrave; rimborsato.</td></tr>
+      <tr><td><code>R<sub>L(1)</sub> &hellip; R<sub>L(M&minus;1)</sub></code></td><td>Le maggiorazioni per il ritardo: la prima con una rata saltata, la seconda con due di fila, e cos&igrave; via.</td></tr>
+      <tr><td><code>B</code></td><td>Il debito che resta.</td></tr>
+      <tr><td><code>m</code></td><td>Le rate saltate di fila in questo momento.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="rate-formule">Le formule</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Formula</th><th>Cosa calcola</th></tr></thead>
+    <tbody>
+      <tr><td><code>F<sub>P</sub> = P &divide; N</code></td><td>La quota di capitale di ogni rata.</td></tr>
+      <tr><td><code>D = min(F<sub>P</sub> &middot; (m + 1), B)</code></td><td>Il capitale da pagare adesso: una quota, pi&ugrave; quelle saltate.</td></tr>
+      <tr><td><code>L = min(F<sub>P</sub> &middot; m, B)</code></td><td>Il capitale in ritardo.</td></tr>
+      <tr><td><code>A<sub>reg</sub> = D + B &middot; R<sub>D</sub> + L &middot; R<sub>L(m)</sub></code></td><td>La rata: il capitale dovuto, gli interessi sul debito, la maggiorazione sul ritardo.</td></tr>
+      <tr><td><code>A<sub>early</sub> = B + B &middot; R<sub>D</sub> + (B &minus; D) &middot; R<sub>E</sub> + L &middot; R<sub>L(m)</sub></code></td><td>Il rimborso anticipato di tutto il debito.</td></tr>
+      <tr><td><code>A<sub>penalty</sub> = max(B, A<sub>reg</sub>) &middot; (1 + R<sub>C</sub>)</code></td><td>Quanto vale il debito se il prestito non &egrave; rimborsato, penale compresa.</td></tr>
+      <tr><td><code>C<sub>forfeit</sub> = max(C<sub>uncond</sub>, min(C, C &middot; A<sub>penalty</sub> &divide; P))</code></td><td>La parte di collaterale che va a chi presta. Il resto torna a chi chiede.</td></tr>
+    </tbody>
+  </table></div>
+  <p><code>C<sub>uncond</sub></code> &egrave; la parte di collaterale che, se il contratto la prevede, va comunque a chi presta quando il prestito non &egrave; rimborsato. Gli importi calcolati si arrotondano per difetto.</p>
+
+  <h3 class="doc-h3" id="rate-esempio">L'esempio: 40.000&nbsp;USDt in 4&nbsp;rate</h3>
+  <p>Con <code>N = M = 4</code> e <code>R<sub>D</sub></code> all'1% a periodo. Il 2,5% della proposta &egrave; il costo totale del prestito, 1.000&nbsp;USDt: diviso in quattro rate, fa l'1% del debito che resta a ogni periodo.</p>
+  <div class="dtable-wrap"><table class="dtable pd-num">
+    <thead><tr><th>Rata</th><th>Entro il blocco</th><th>Capitale</th><th>Interessi</th><th>Da pagare</th><th>Debito dopo</th></tr></thead>
+    <tbody>
+      <tr><td>Rata 1</td><td class="pd-n">10.800</td><td class="pd-n">10.000</td><td class="pd-n">400</td><td class="pd-n">10.400</td><td class="pd-n">30.000</td></tr>
+      <tr><td>Rata 2</td><td class="pd-n">21.600</td><td class="pd-n">10.000</td><td class="pd-n">300</td><td class="pd-n">10.300</td><td class="pd-n">20.000</td></tr>
+      <tr><td>Rata 3</td><td class="pd-n">32.400</td><td class="pd-n">10.000</td><td class="pd-n">200</td><td class="pd-n">10.200</td><td class="pd-n">10.000</td></tr>
+      <tr><td>Rata 4</td><td class="pd-n">43.200</td><td class="pd-n">10.000</td><td class="pd-n">100</td><td class="pd-n">10.100</td><td class="pd-n">0</td></tr>
+      <tr class="pd-total"><td>In tutto</td><td class="pd-n">&nbsp;</td><td class="pd-n">40.000</td><td class="pd-n">1.000</td><td class="pd-n">41.000</td><td class="pd-n">&nbsp;</td></tr>
+    </tbody>
+  </table></div>
+  <p>Importi in USDt. Con l'ultima rata il L&#8209;BTC torna ad Alice.</p>
+
+  <h3 class="doc-h3" id="rate-salta">Se una rata salta</h3>
+  <p>Alla fine del periodo chi presta sposta il contratto nello stato in ritardo, e la rata dopo costa di pi&ugrave;.</p>
+  <p>Per esempio Alice paga la prima rata e salta la seconda. Alla terza deve due quote di capitale, 20.000&nbsp;USDt, pi&ugrave; l'1% dei 30.000 che restano, pi&ugrave; la maggiorazione <code>R<sub>L(1)</sub></code> sui 10.000 in ritardo. Il valore di <code>R<sub>L(1)</sub></code> lo sceglie chi presta nella proposta.</p>
+  <p>Dopo <code>M</code> rate saltate di fila, o alla fine del contratto, chi presta prende la parte di collaterale che copre il debito rimasto pi&ugrave; la penale. Il resto torna a chi chiede.</p>
+
+  <h3 class="doc-h3" id="rate-prima">Pagare prima</h3>
+  <p>Chi chiede pu&ograve; rimborsare tutto prima della scadenza. Paga il debito che resta, gli interessi del periodo e la maggiorazione <code>R<sub>E</sub></code> sulla parte di capitale non ancora dovuta. Unire due rate vicine non fa risparmiare interessi.</p>
+  <div class="callout is-warn"><p><b>Nell'alpha.</b> Le rate le registra Templar nel suo database, e solo l'ultima sblocca il collaterale. Una rata saltata si segnala a mano. Le rate applicate dal covenant sono in sviluppo.</p></div>
+
+  <p class="doc-src"><span>Fonte: <i>Asset-Based Lending smart contract for Liquid Network</i>, Rugged Bytes, 2020, la variante con rimborsi parziali</span><a class="gh" href="https://ruggedbytes.com/articles/ll/" rel="noopener">Leggi l'articolo</a></p>
+</section>
+
+<!-- 06 · COMMISSIONI — the four costs, then the business model -->
+<section class="doc" id="commissioni" aria-labelledby="h-commissioni">
+  <p class="doc-label">06 &mdash; <strong>Soldi e dati</strong></p>
+  <h2 class="doc-h" id="h-commissioni">Commissioni e ricavi.</h2>
+  <p class="doc-lede">Ogni costo &egrave; scritto nella proposta: chi accetta lo legge prima di firmare, e dopo non cambia.</p>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Voce</th><th>Chi paga, chi riceve</th><th>Quando</th></tr></thead>
+    <tbody>
+      <tr><td>Interessi</td><td>Chi chiede a chi presta, in USDt.</td><td>A ogni rata, o al rimborso.</td></tr>
+      <tr><td>Commissione di apertura</td><td>Chi chiede a chi presta, nell'asset del collaterale (L&#8209;BTC).</td><td>All'apertura.</td></tr>
+      <tr><td>Commissione di Templar</td><td>Chi la paga lo scrive la proposta. La riceve Templar.</td><td>All'apertura, quando Templar unisce le firme.</td></tr>
+      <tr><td>Commissione di rete</td><td>Chi chiede, o chi presta se prende il collaterale. La ricevono i firmatari di Liquid.</td><td>A ogni transazione.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="commissioni-interessi">Interessi</h3>
+  <p>Il tasso lo scrive chi presta ed &egrave; fisso per tutta la durata: non &egrave; un tasso annuo e non cresce con i giorni. Nell'esempio, 40.000&nbsp;USDt al 2,5% per 30&nbsp;giorni fanno 1.000&nbsp;USDt. Con le rate si pagano sul debito che resta.</p>
+
+  <h3 class="doc-h3" id="commissioni-apertura">Commissione di apertura</h3>
+  <p>Va a chi presta nella stessa transazione che apre il prestito, fuori dal contratto, e resta sua anche se il rimborso arriva il giorno dopo. La decide chi pubblica la proposta, e pu&ograve; essere zero.</p>
+
+  <h3 class="doc-h3" id="commissioni-templar">Commissione di Templar</h3>
+  <p>Templar la trattiene nella transazione che apre il contratto, quando unisce le firme. Quanto vale e chi la paga lo scrive la proposta, e chi accetta li legge prima di firmare. Alle rate e al rimborso Templar non prende altro.</p>
+  <p>La percentuale non &egrave; ancora decisa.</p>
+  <div class="callout is-warn"><p><b>Nell'alpha.</b> Oggi la commissione di Templar &egrave; una quota degli interessi, pagata al rimborso e fissata a zero. Il passaggio all'apertura &egrave; in sviluppo.</p></div>
+
+  <h3 class="doc-h3" id="commissioni-rete">Commissioni di rete</h3>
+  <p>Costano pochi centesimi in L&#8209;BTC. Le paga chi chiede all'apertura e a ogni rata, e chi presta se prende il collaterale. Si scelgono al momento dell'invio.</p>
+
+  <h3 class="doc-h3" id="commissioni-modello">Come guadagna Templar</h3>
+  <p>Templar guadagna una commissione su ogni contratto che fa incontrare e unisce. Non presta soldi suoi e non tiene mai i fondi, quindi un prestito non rimborsato non gli costa niente e non gli rende niente. Il suo ricavo cresce con il numero di contratti.</p>
+  <p>In cambio della commissione, Templar:</p>
+  <ul class="doc-list">
+    <li>tiene l'orderbook, dove domanda e offerta si trovano;</li>
+    <li>prepara le transazioni da firmare per ogni stato del contratto;</li>
+    <li>unisce le firme e invia le transazioni alla rete;</li>
+    <li>segue il contratto fino alla chiusura.</li>
+  </ul>
+  <p>Chi presta guadagna gli interessi. Chi chiede ottiene dollari senza vendere.</p>
+</section>
+
+<!-- 07 · RISERVATEZZA -->
+<section class="doc" id="riservatezza" aria-labelledby="h-riservatezza">
+  <p class="doc-label">07 &mdash; <strong>Soldi e dati</strong></p>
+  <h2 class="doc-h" id="h-riservatezza">Riservatezza.</h2>
+  <p class="doc-lede">Su Liquid chi guarda la rete non vede gli importi, e nemmeno quale asset si muove.</p>
+  <p>Liquid usa le transazioni confidenziali: importi e asset restano nascosti a chi non ha le chiavi per vederli. Il contratto resta applicabile lo stesso, perch&eacute; le parti nascondono gli importi in modo prevedibile, con una chiave condivisa, e gli hash del covenant tornano.</p>
+
+  <h3 class="doc-h3" id="riservatezza-chi">Chi vede cosa</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Chi</th><th>Cosa vede</th></tr></thead>
+    <tbody>
+      <tr><td>Chi guarda la rete</td><td>Che c'&egrave; stata una transazione. Non gli importi e non gli asset.</td></tr>
+      <tr><td>Chi presta e chi chiede</td><td>Il loro contratto, per intero.</td></tr>
+      <tr><td>Templar</td><td>Importi e asset, perch&eacute; prepara e unisce le transazioni.</td></tr>
+      <tr><td>Chi usa il sito</td><td>Le proposte aperte nell'orderbook.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="riservatezza-documenti">Documenti</h3>
+  <p>Oggi l'app non chiede documenti e non serve aprire un account.</p>
+  <div class="callout is-warn"><p><b>Nell'alpha.</b> Con il wallet di prova tenuto dal sito, le condizioni del prestito finiscono in chiaro sulla rete. Con Templar Wallet no.</p></div>
+</section>
+
+<!-- 08 · ASSET — any Liquid pair, tokenization, caveats (no issuer names) -->
+<section class="doc" id="asset" aria-labelledby="h-asset">
+  <p class="doc-label">08 &mdash; <strong>Soldi e dati</strong></p>
+  <h2 class="doc-h" id="h-asset">Asset e tokenizzazione.</h2>
+  <p class="doc-lede">Il contratto funziona con qualsiasi coppia di asset emessi su Liquid: se ne presta uno, se ne mette un altro come collaterale.</p>
+  <p>Oggi l'app usa L&#8209;BTC come collaterale e USDt come prestito, tutti e due di prova.</p>
+
+  <h3 class="doc-h3" id="asset-tokenizzazione">Cosa vuol dire tokenizzare</h3>
+  <p>Su Liquid chiunque pu&ograve; emettere un asset: una stablecoin, un'obbligazione, quote o azioni di una societ&agrave;. Un asset emesso si muove come L&#8209;BTC, quindi pu&ograve; stare in un covenant come collaterale. Per esempio, azioni tokenizzate al posto di L&#8209;BTC.</p>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Tipo</th><th>Esempio</th><th>Come collaterale</th></tr></thead>
+    <tbody>
+      <tr><td>Bitcoin</td><td>L&#8209;BTC</td><td>Il caso di oggi.</td></tr>
+      <tr><td>Dollari digitali</td><td>USDt</td><td>Di solito &egrave; l'asset prestato.</td></tr>
+      <tr><td>Titoli tokenizzati</td><td>Azioni, obbligazioni</td><td>Possibili nel disegno, con le cautele qui sotto.</td></tr>
+      <tr><td>Oggetti unici</td><td>Un asset con quantit&agrave; 1</td><td>Non si divide: in caso di mancato rimborso va tutto a chi ha prestato.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="asset-cautele">Cautele</h3>
+  <ul class="doc-list">
+    <li>Molti titoli regolamentati su Liquid si trasferiscono solo con il permesso di chi li ha emessi. Bisogna ancora verificare se un covenant pu&ograve; tenerli.</li>
+    <li>Azioni e obbligazioni tokenizzate sono strumenti finanziari e seguono regole loro, diverse da quelle delle crypto.</li>
+    <li>Il covenant non guarda il prezzo: con un asset che oscilla molto, chi presta deve chiedere pi&ugrave; collaterale, ben oltre il 150%.</li>
+    <li>Il motore dell'alpha accetta gi&agrave; altri asset, l'interfaccia ancora no.</li>
+  </ul>
+  <p>Qui la tokenizzazione &egrave; una possibilit&agrave; del protocollo. Templar non emette titoli e non ne offre.</p>
+</section>
+
+<!-- 09 · CONFRONTO — categories only, no names; overview, then every cell's small print -->
+<section class="doc pd-wide" id="confronto" aria-labelledby="h-confronto">
+  <p class="doc-label">09 &mdash; <strong>Contesto</strong></p>
+  <h2 class="doc-h" id="h-confronto">Quattro tipi di prestito con collaterale in bitcoin.</h2>
+  <p class="doc-lede">Chi ha bitcoin e vuole dollari senza venderlo oggi pu&ograve; darlo in custodia a una banca o a un prestatore, trasformarlo in un token su un'altra blockchain, oppure bloccarlo in un multisig dove anche la piattaforma ha una chiave. In tutti e tre i casi, se il prezzo scende, il collaterale pu&ograve; essere venduto. Con Templar sta in un covenant sulla rete Liquid, e il prezzo non chiude il prestito.</p>
+
+  <h3 class="doc-h3" id="confronto-strade">Le quattro strade</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Strada</th><th>Com'&egrave; fatta</th></tr></thead>
+    <tbody>
+      <tr><td>Templar</td><td>Un contratto tra due persone, sulla rete Liquid.</td></tr>
+      <tr><td>Oracoli multisig</td><td>Un multisig sulla rete Bitcoin, con il prezzo fornito dalla piattaforma.</td></tr>
+      <tr><td>Altre blockchain</td><td>Bitcoin trasformato in token, dentro un pool di prestiti.</td></tr>
+      <tr><td>Banche</td><td>Banche e prestatori, con il collaterale in custodia.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Il confronto &egrave; per categorie: dentro ognuna le piattaforme cambiano nei dettagli.</p>
+
+  <h3 class="doc-h3" id="confronto-tabella">In una tabella</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Domanda</th><th class="pd-us">Templar</th><th>Oracoli multisig</th><th>Altre blockchain</th><th>Banche</th></tr></thead>
+    <tbody>
+      <tr><td>Bitcoin<span class="pd-q">che bitcoin, e dove sta il collaterale</span></td><td class="pd-us">L&#8209;BTC, in un covenant</td><td>BTC vero, in un multisig</td><td>Un token al posto del BTC</td><td>In custodia del prestatore</td></tr>
+      <tr><td>Stablecoin<span class="pd-q">in che moneta arriva il prestito</span></td><td class="pd-us">USDt su Liquid</td><td>Stablecoin su pi&ugrave; reti, o euro</td><td>Una stablecoin della stessa catena</td><td>Dollari o euro sul conto</td></tr>
+      <tr><td>Fiducia<span class="pd-q">di chi ci si deve fidare</span></td><td class="pd-us">Nessun custode, nessun oracolo</td><td>La piattaforma e il suo oracolo</td><td>Custode, oracolo e governance</td><td>Il prestatore e il suo custode</td></tr>
+      <tr><td>Privacy<span class="pd-q">chi vede il prestito</span></td><td class="pd-us">Importi nascosti sulla rete</td><td>Indirizzo pubblico</td><td>Tutto pubblico</td><td>Identit&agrave; verificata</td></tr>
+      <tr><td>Durata<span class="pd-q">quanto dura, e cosa lo chiude</span></td><td class="pd-us">Fissa in blocchi, senza margin call</td><td>Fissa, con margin call</td><td>Aperta, a tasso variabile</td><td>Da contratto, con margin call</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout is-warn"><p><b>La colonna Templar descrive il protocollo completo.</b> L'alpha di oggi usa un contratto a 2&nbsp;firme su&nbsp;2: lo spiega <a href="#alpha">L'alpha di oggi</a>.</p></div>
+
+  <h3 class="doc-h3" id="confronto-bitcoin">Bitcoin: che bitcoin, e dove sta il collaterale</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Strada</th><th>Il dettaglio</th></tr></thead>
+    <tbody>
+      <tr><td>Templar</td><td>Bitcoin sulla rete Liquid, 1:1 con i BTC che tiene la federazione di Liquid. Dal covenant esce solo con le transazioni scritte all'apertura: chi chiede pagando, chi presta dopo la scadenza. Templar mai.</td></tr>
+      <tr><td>Oracoli multisig</td><td>Sulla rete Bitcoin, un indirizzo per ogni prestito. Per muoverlo servono pi&ugrave; firme, e una delle chiavi &egrave; sempre della piattaforma.</td></tr>
+      <tr><td>Altre blockchain</td><td>Il BTC vero lo tiene un custode o un gruppo di firmatari. Il token resta nel contratto di prestito finch&eacute; il prezzo regge.</td></tr>
+      <tr><td>Banche</td><td>Lo tiene il prestatore, o un custode per lui, e a volte lo usa a sua volta come collaterale presso chi lo finanzia.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="confronto-stablecoin">Stablecoin: in che moneta arriva il prestito</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Strada</th><th>Il dettaglio</th></tr></thead>
+    <tbody>
+      <tr><td>Templar</td><td>I dollari digitali USDt, sulla rete Liquid. Il contratto funziona con qualsiasi asset emesso su Liquid.</td></tr>
+      <tr><td>Oracoli multisig</td><td>USDt e USDC su varie blockchain, Liquid compresa. Alcune piattaforme pagano anche in euro o dollari con un bonifico.</td></tr>
+      <tr><td>Altre blockchain</td><td>Il prestito &egrave; una stablecoin presa dal pool, per esempio USDC, sulla stessa blockchain del token.</td></tr>
+      <tr><td>Banche</td><td>Il prestito arriva sul conto corrente. Alcuni prestatori di crypto pagano anche in stablecoin.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="confronto-fiducia">Fiducia: di chi ci si deve fidare</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Strada</th><th>Il dettaglio</th></tr></thead>
+    <tbody>
+      <tr><td>Templar</td><td>Resta la fiducia nella federazione di Liquid, che tiene i BTC e firma i blocchi, nell'emittente della stablecoin e nel codice del covenant, che controllano i nodi. Templar tiene l'orderbook e unisce le firme, ma non ha una strada sua per muovere il collaterale.</td></tr>
+      <tr><td>Oracoli multisig</td><td>Il prezzo lo fornisce la piattaforma, da una media di exchange. Sotto una soglia liquida il collaterale con la sua chiave e una seconda firma.</td></tr>
+      <tr><td>Altre blockchain</td><td>Il custode del token, l'oracolo dei prezzi, il codice del pool e chi ne pu&ograve; cambiare i parametri.</td></tr>
+      <tr><td>Banche</td><td>La loro solidit&agrave; e l'uso che fanno del collaterale. Nel 2022 diversi prestatori di crypto sono falliti con dentro i fondi dei clienti.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="confronto-privacy">Privacy: chi vede il prestito</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Strada</th><th>Il dettaglio</th></tr></thead>
+    <tbody>
+      <tr><td>Templar</td><td>Con le transazioni confidenziali chi guarda la rete non vede importi n&eacute; asset. Templar, che prepara le transazioni, li vede. Oggi l'app non chiede documenti.</td></tr>
+      <tr><td>Oracoli multisig</td><td>Il multisig si vede sulla rete Bitcoin, con l'importo. I documenti dipendono dalla piattaforma: alcune non li chiedono, altre s&igrave;.</td></tr>
+      <tr><td>Altre blockchain</td><td>Collaterale, debito e soglia di liquidazione si vedono sulla catena. Il contratto non chiede documenti; l'exchange da cui si passa di solito s&igrave;.</td></tr>
+      <tr><td>Banche</td><td>Il prestatore chiede documenti e dati personali, e li conserva lui.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="confronto-durata">Durata: quanto dura, e cosa lo chiude</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Strada</th><th>Il dettaglio</th></tr></thead>
+    <tbody>
+      <tr><td>Templar</td><td>Per esempio 43.200&nbsp;blocchi, circa 30&nbsp;giorni, anche a rate e con tasso fisso. Lo chiudono la scadenza e le rate saltate, non il prezzo. Rimborsare prima si pu&ograve;, alle condizioni del contratto.</td></tr>
+      <tr><td>Oracoli multisig</td><td>Di solito da uno a 24&nbsp;mesi. Se il prezzo scende arrivano gli avvisi, e a una soglia il collaterale va a chi presta.</td></tr>
+      <tr><td>Altre blockchain</td><td>Nessuna scadenza, e il tasso segue il pool. Se il prezzo scende sotto una soglia, chiunque pu&ograve; liquidare il collaterale e chi chiede paga una penale.</td></tr>
+      <tr><td>Banche</td><td>Per esempio 12&nbsp;mesi. Se il prezzo scende il prestatore chiede altro collaterale, poi lo vende.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="confronto-note">Da leggere insieme alla tabella</h3>
+  <ul class="doc-list">
+    <li>L&#8209;BTC non &egrave; BTC sulla rete Bitcoin: dipende dalla federazione di Liquid, un punto di fiducia che un multisig su Bitcoin non ha.</li>
+    <li>Anche alcune piattaforme con il multisig pagano in USDt su Liquid. La differenza sta in dove resta il collaterale.</li>
+    <li>Gli importi nascosti valgono per chi guarda la rete. Templar, che prepara le transazioni, li vede.</li>
+    <li>Rimborsare prima pu&ograve; costare una maggiorazione, se la proposta la prevede.</li>
+    <li>Oggi, nell'alpha, per rimborsare serve anche la firma di chi presta.</li>
+  </ul>
+  <p class="doc-src"><span>Fonti: la documentazione pubblica di piattaforme di ogni categoria, letta il 27&nbsp;settembre 2026. Il confronto non fa nomi.</span></p>
+</section>
+
+<!-- 10 · SICUREZZA — who can move what, what the site sees, the two ways to sign, if the site closes, risks, code -->
+<section class="doc" id="sicurezza" aria-labelledby="h-sicurezza">
+  <p class="doc-label">10 &mdash; <strong>Contesto</strong></p>
+  <h2 class="doc-h" id="h-sicurezza">Chi controlla cosa.</h2>
+  <p class="doc-lede">Chi pu&ograve; muovere il collaterale, cosa vede il sito, come si firma, cosa succede se il sito chiude e quali rischi restano.</p>
+
+  <h3 class="doc-h3" id="sicurezza-bitcoin">Chi pu&ograve; muovere il collaterale</h3>
+  <p>Solo come dice il contratto: chi chiede pagando, chi presta dopo la scadenza. Il collaterale sta in un covenant sulla rete Liquid, che accetta solo le transazioni scritte all'apertura: le rate e il rimborso, che chi chiede paga da solo, e dopo la scadenza la strada di chi presta. Templar non ha una strada sua, e le regole le controllano i nodi di Liquid.</p>
+  <p>L'alpha di oggi usa un contratto pi&ugrave; semplice, a 2&nbsp;firme su&nbsp;2: lo spiega <a href="#alpha">L'alpha di oggi</a>.</p>
+
+  <h3 class="doc-h3" id="sicurezza-sito">Cosa vede il sito</h3>
+  <p>Templar prepara ogni transazione e, quando ci sono tutte le firme, le unisce e la invia alla rete. Con Templar Wallet collegato il sito non riceve mai la seed, cio&egrave; le parole di recupero, n&eacute; altre chiavi segrete: non pu&ograve; firmare al posto di nessuno.</p>
+  <div class="pd-pair">
+    <div class="callout is-ok"><p><b>Il wallet condivide</b></p>
+      <ul class="doc-list">
+        <li>Una copia del wallet in sola lettura (il &laquo;descriptor watch&#8209;only&raquo;): il sito vede indirizzi, saldi e movimenti.</li>
+        <li>La chiave pubblica per i contratti: Templar la usa per scrivere ogni contratto, e con quella non si pu&ograve; spendere niente.</li>
+      </ul>
+    </div>
+    <div class="callout"><p><b>Non condivide mai</b></p>
+      <ul class="doc-list">
+        <li>La seed e le chiavi private.</li>
+        <li>La password o il PIN del wallet.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="doc-h3" id="sicurezza-firma">Due modi di firmare</h3>
+  <p>L'app accetta Templar Wallet e, per fare esperimenti, un wallet di prova. Cambia chi tiene le chiavi.</p>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th><span class="sr-only">Voce</span></th><th>Templar Wallet</th><th>Wallet di prova</th></tr></thead>
+    <tbody>
+      <tr><td>Chiavi</td><td>Sul tuo computer. Il sito ne riceve una copia in sola lettura.</td><td>Le tiene il sito: porti le 12 o 24 parole di un wallet di prova, oppure l'app ne crea uno.</td></tr>
+      <tr><td>Firma</td><td>La richiesta arriva come link <code>templar://</code> o come QR. Il wallet ricontrolla importi e indirizzi, poi firmi tu.</td><td>La fa il sito al posto tuo.</td></tr>
+      <tr><td>Rete</td><td>Oggi la rete di prova. &Egrave; il wallet pensato per l'uso vero.</td><td>Solo la rete di prova, con monete senza valore.</td></tr>
+      <tr><td>Dove</td><td>macOS, Windows e Linux. Su Android la firma arriver&agrave; pi&ugrave; avanti.</td><td>Nel browser, senza installare niente.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Una richiesta di firma resta valida 15&nbsp;minuti: se scade, non si muove niente. Con il wallet di prova le condizioni del prestito finiscono in chiaro sulla rete.</p>
+  <p>Come si collega Templar Wallet lo spiega la <a href="../wallet/docs/#protocollo">documentazione del wallet</a>.</p>
+
+  <h3 class="doc-h3" id="sicurezza-chiude">Se il sito chiude</h3>
+  <p>Il covenant sta sulla rete Liquid, fuori dai server di Templar, e le transazioni previste sono scritte all'apertura: chi chiede pu&ograve; ancora pagare, e dopo la scadenza chi presta pu&ograve; ancora prendere il collaterale.</p>
+  <p>Nell'alpha di oggi per&ograve; queste transazioni le prepara il sito. Ogni prestito ha un file di recupero pensato per farne a meno, e nessun wallet lo sa ancora leggere.</p>
+
+  <h3 class="doc-h3" id="sicurezza-rischi">I rischi</h3>
+  <ul class="doc-list">
+    <li>Chi chiede pu&ograve; perdere tutto il collaterale se non rimborsa in tempo.</li>
+    <li>Nell'alpha la pu&ograve; perdere anche se chi presta non firma il rimborso prima della scadenza.</li>
+    <li>Chi presta pu&ograve; ritrovarsi un collaterale che vale meno del prestito, perch&eacute; il prezzo non chiude il contratto.</li>
+    <li>L&#8209;BTC dipende dalla federazione di Liquid, e i dollari digitali da chi li emette.</li>
+    <li>Il software non &egrave; stato verificato da terzi e pu&ograve; contenere errori.</li>
+  </ul>
+
+  <h3 class="doc-h3" id="sicurezza-codice">Il codice</h3>
+  <p>Il codice di Templar Wallet, compresa la sua parte del collegamento con il sito, &egrave; open source con licenza MIT: <a href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener">lo trovi su GitHub</a>. Il codice del protocollo e del sito non &egrave; ancora pubblico.</p>
+</section>
+
+<!-- 11 · ALPHA — design vs alpha (protocollo.md §10), in plain words -->
+<section class="doc" id="alpha" aria-labelledby="h-alpha">
+  <p class="doc-label">11 &mdash; <strong>Contesto</strong></p>
+  <h2 class="doc-h" id="h-alpha">L'alpha di oggi.</h2>
+  <p class="doc-lede">Questa documentazione racconta il protocollo completo. Qui trovi quello che l'alpha fa gi&agrave;, e quello che manca.</p>
+  <div class="callout is-warn"><p><b>Alpha.</b> Templar funziona solo sulla rete di prova, con monete senza valore. Chi lo usa lo fa sotto la propria responsabilit&agrave;.</p></div>
+
+  <h3 class="doc-h3" id="alpha-oggi">Cosa funziona oggi</h3>
+  <ul class="doc-list">
+    <li>Le proposte nell'orderbook, con un tasso fisso sulla durata. Pu&ograve; pubblicare sia chi presta sia chi chiede.</li>
+    <li>Un contratto a 2&nbsp;firme su&nbsp;2 con la scadenza in blocchi: dopo la scadenza chi presta pu&ograve; prendere il collaterale.</li>
+    <li>Templar unisce le firme, nasconde importi e asset e invia la transazione.</li>
+    <li>L&#8209;BTC e USDt di prova.</li>
+    <li>La firma con Templar Wallet sul computer, oppure con un wallet di prova tenuto dal sito.</li>
+  </ul>
+
+  <h3 class="doc-h3" id="alpha-tabella">Disegno e alpha, pezzo per pezzo</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Pezzo</th><th>Il disegno</th><th>L'alpha oggi</th></tr></thead>
+    <tbody>
+      <tr><td>Rete</td><td>Liquid.</td><td>Solo rete di prova (testnet e regtest). La rete principale non &egrave; supportata.</td></tr>
+      <tr><td>Contratto sul collaterale</td><td>Un covenant con <code>OP_CHECKSIGFROMSTACK</code> e <code>OP_CAT</code>.</td><td>2&nbsp;firme su&nbsp;2, pi&ugrave; la strada di chi presta dopo la scadenza.</td></tr>
+      <tr><td>Rimborso</td><td>Chi chiede paga da solo, e il covenant obbliga il pagamento a chi presta.</td><td>Serve anche la firma di chi presta.</td></tr>
+      <tr><td>Rate</td><td>Applicate dal covenant.</td><td>Registrate nel database di Templar. Solo l'ultima sblocca il collaterale, e una rata saltata si segnala a mano.</td></tr>
+      <tr><td>Collaterale minimo</td><td>Almeno il 150% del prestito, senza massimo.</td><td>Non ancora controllato: vale quello che scrive la proposta, e chi accetta lo verifica da s&eacute;.</td></tr>
+      <tr><td>Chi pubblica</td><td>Chi presta.</td><td>Tutti e due: una proposta di prestito o una richiesta.</td></tr>
+      <tr><td>Tasso</td><td>Nella proposta.</td><td>S&igrave;, fisso sulla durata.</td></tr>
+      <tr><td>Unione delle firme e invio</td><td>Templar.</td><td>S&igrave;.</td></tr>
+      <tr><td>Riservatezza</td><td>Importi e asset nascosti.</td><td>S&igrave;, Templar nasconde gli importi. Con il wallet di prova le condizioni del prestito si leggono sulla rete.</td></tr>
+      <tr><td>Commissione di Templar</td><td>All'apertura.</td><td>Una quota degli interessi al rimborso, oggi zero.</td></tr>
+      <tr><td>Asset</td><td>Qualsiasi asset di Liquid.</td><td>Il motore s&igrave;. L'interfaccia solo L&#8209;BTC e USDt di prova.</td></tr>
+      <tr><td>Posizioni trasferibili</td><td>Con i control asset.</td><td>I token vengono emessi, ma non si trasferiscono e non sono legati allo script.</td></tr>
+      <tr><td>Firma</td><td>Il wallet di chi usa l'app.</td><td>Templar Wallet sul computer, oppure un wallet di prova tenuto dal sito.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="alpha-sviluppo">In sviluppo</h3>
+  <ul class="doc-list">
+    <li>Il covenant (<code>OP_CHECKSIGFROMSTACK</code> e <code>OP_CAT</code>) al posto delle 2&nbsp;firme su&nbsp;2.</li>
+    <li>Le rate applicate dal covenant.</li>
+    <li>Il controllo del collaterale minimo, il 150% del prestito.</li>
+    <li>Altri asset di Liquid come collaterale.</li>
+    <li>La commissione di Templar all'apertura.</li>
+    <li>Le posizioni trasferibili con i control asset.</li>
+  </ul>
+</section>
+
+<!-- 12 · GLOSSARIO — grouped by theme, same order in both languages -->
+<section class="doc" id="glossario" aria-labelledby="h-glossario">
+  <p class="doc-label">12 &mdash; <strong>Aiuto</strong></p>
+  <h2 class="doc-h" id="h-glossario">Glossario.</h2>
+  <p class="doc-lede">Le parole di questa pagina, spiegate in breve.</p>
+
+  <h3 class="doc-h3" id="glossario-rete">La rete e le monete</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Parola</th><th>Cosa vuol dire</th></tr></thead>
+    <tbody>
+      <tr><td>Liquid</td><td>Una rete costruita accanto a Bitcoin, con un blocco circa ogni minuto, asset emessi e transazioni confidenziali.</td></tr>
+      <tr><td>Federazione</td><td>Il gruppo di firmatari che tiene i BTC del peg e firma i blocchi di Liquid.</td></tr>
+      <tr><td>Peg</td><td>Il cambio 1:1 tra BTC e L&#8209;BTC. Su Liquid si entra e se ne esce con il peg o con un servizio di scambio.</td></tr>
+      <tr><td>L&#8209;BTC</td><td>Bitcoin sulla rete Liquid, 1:1 con i BTC tenuti dalla federazione.</td></tr>
+      <tr><td>Stablecoin</td><td>Una moneta digitale che segue il valore di una valuta, di solito il dollaro.</td></tr>
+      <tr><td>USDt</td><td>Dollari digitali, la stablecoin di Tether, qui sulla rete Liquid.</td></tr>
+      <tr><td>Asset</td><td>Qualsiasi cosa emessa su Liquid: L&#8209;BTC, una stablecoin, un titolo, un oggetto unico.</td></tr>
+      <tr><td>Tokenizzazione</td><td>Emettere su una rete un asset che rappresenta qualcos'altro, per esempio un'azione o un'obbligazione.</td></tr>
+      <tr><td>Blocco</td><td>Un gruppo di transazioni che la rete registra insieme. Su Liquid ne esce uno circa ogni minuto: 43.200&nbsp;blocchi sono circa 30&nbsp;giorni.</td></tr>
+      <tr><td>Transazioni confidenziali</td><td>Transazioni in cui chi guarda la rete non vede importi n&eacute; asset.</td></tr>
+      <tr><td>Commissione di rete</td><td>Il costo di una transazione, pochi centesimi in L&#8209;BTC, che va ai firmatari di Liquid.</td></tr>
+      <tr><td>Rete di prova</td><td>Una copia della rete con monete senza valore, per provare (testnet, regtest).</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="glossario-contratto">Il contratto</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Parola</th><th>Cosa vuol dire</th></tr></thead>
+    <tbody>
+      <tr><td>Covenant</td><td>Uno script che accetta solo certe transazioni: quelle scritte nel contratto.</td></tr>
+      <tr><td>PSET</td><td>Una transazione di Liquid ancora da firmare, che passa da una persona all'altra. &Egrave; la versione Liquid della PSBT di Bitcoin.</td></tr>
+      <tr><td>SIGHASH</td><td>La parte di una firma che dice cosa copre. Con <code>SIGHASH_ALL|ANYONECANPAY</code> copre tutte le uscite e, tra gli ingressi, solo quello di chi firma.</td></tr>
+      <tr><td>Multisig</td><td>Un indirizzo che per spendere chiede pi&ugrave; firme, per esempio 2 su 2.</td></tr>
+      <tr><td>CLTV</td><td><code>OP_CHECKLOCKTIMEVERIFY</code>: chiude una strada fino a una certa altezza di blocco.</td></tr>
+      <tr><td>OP_CAT e OP_CHECKSIGFROMSTACK</td><td>I due comandi dello script che rendono possibile il covenant: il primo unisce due dati, il secondo verifica una firma su un messaggio qualsiasi.</td></tr>
+      <tr><td>Control asset</td><td>Un asset unico, con quantit&agrave; 1, che comanda un lato del contratto. Chi lo possiede pu&ograve; muovere quel lato.</td></tr>
+      <tr><td>Oracolo</td><td>Un servizio che porta un dato esterno, come un prezzo, dentro un contratto. Templar non ne usa.</td></tr>
+      <tr><td>Collaterale</td><td>Quello che chi chiede blocca nel covenant a copertura del prestito, di solito L&#8209;BTC.</td></tr>
+      <tr><td>Sovracollateralizzazione</td><td>Un collaterale che vale pi&ugrave; del prestito. In Templar almeno il 150%, senza massimo: senza oracolo, &egrave; il margine che protegge chi presta.</td></tr>
+      <tr><td>Margin call</td><td>La richiesta di aggiungere collaterale quando il prezzo scende. In Templar non c'&egrave;.</td></tr>
+      <tr><td>Liquidazione</td><td>La vendita forzata del collaterale sotto una soglia di prezzo. In Templar non c'&egrave;.</td></tr>
+      <tr><td>Senza rivalsa</td><td>Se il prestito non &egrave; rimborsato, chi presta prende il collaterale e non pu&ograve; chiedere altro. I prestiti di Templar sono cos&igrave;.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="glossario-mercato">Il mercato e il wallet</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Parola</th><th>Cosa vuol dire</th></tr></thead>
+    <tbody>
+      <tr><td>Orderbook</td><td>La lista delle proposte aperte, ordinate per tasso.</td></tr>
+      <tr><td>Proposta</td><td>Le condizioni di un prestito scritte da chi pubblica: importo, tasso, durata, collaterale, rate, commissioni.</td></tr>
+      <tr><td>Maker</td><td>Chi pubblica la proposta. In questa pagina &egrave; chi presta.</td></tr>
+      <tr><td>Taker</td><td>Chi accetta una proposta. In questa pagina &egrave; chi chiede.</td></tr>
+      <tr><td>Seed</td><td>Le 12 o 24 parole di recupero di un wallet. Non si danno a nessuno.</td></tr>
+      <tr><td>Watch&#8209;only</td><td>Una copia del wallet in sola lettura: mostra indirizzi e saldi, e non pu&ograve; spendere.</td></tr>
+      <tr><td><code>templar://</code></td><td>Il link con cui il sito manda a Templar Wallet una richiesta di firma. Vale 15&nbsp;minuti.</td></tr>
+      <tr><td>Alpha</td><td>Una prima versione, incompleta, da usare per provare.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 13 · FAQ — questions from users and from investors; each opens in place -->
+<section class="doc" id="faq" aria-labelledby="h-faq">
+  <p class="doc-label">13 &mdash; <strong>Aiuto</strong></p>
+  <h2 class="doc-h" id="h-faq">Domande frequenti.</h2>
+  <p class="doc-lede">Per chi vuole usare Templar e per chi lo sta valutando.</p>
+  <div class="pd-faq">
+    <details id="faq-oggi"><summary><span>Posso usarlo oggi?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>Non con soldi veri. L'alpha funziona solo sulla rete di prova e l'app &egrave; in arrivo. Templar Wallet invece puoi gi&agrave; installarlo sul computer e provarlo con le monete di prova, senza registrarti: <a href="../wallet/">la pagina del wallet</a>.</p></div>
+    </details>
+    <details id="faq-prezzo"><summary><span>Cosa succede se il prezzo crolla?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>Il prestito continua, perch&eacute; non c'&egrave; oracolo e nessuno vende il collaterale. Chi presta ci perde solo se il collaterale arriva a valere meno del debito e chi chiede non paga. Per questo il collaterale vale almeno il 150% del prestito.</p></div>
+    </details>
+    <details id="faq-collaterale"><summary><span>Quanto collaterale serve?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>Almeno il 150% del prestito, e non c'&egrave; un massimo: la proposta ne chiede quanto vuole, e chi chiede sceglie se accettarla. Nell'esempio Bob chiede il 200%: 1&nbsp;L&#8209;BTC da 80.000&nbsp;USDt per 40.000 prestati. Nell'alpha il minimo non &egrave; ancora controllato: lo spiega <a href="#alpha-tabella">L'alpha di oggi</a>.</p></div>
+    </details>
+    <details id="faq-templar"><summary><span>Templar pu&ograve; prendere il mio collaterale?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>Nel disegno no: il covenant accetta solo le transazioni scritte all'apertura, e nessuna porta il collaterale a Templar. Nell'alpha il contratto &egrave; a 2&nbsp;firme su&nbsp;2 tra chi chiede e chi presta. Se per&ograve; usi il wallet di prova, le chiavi le tiene il sito.</p></div>
+    </details>
+    <details id="faq-prima"><summary><span>Posso rimborsare prima della scadenza?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>S&igrave;. Paghi il debito che resta, gli interessi del periodo e, se la proposta la prevede, una maggiorazione sulla parte non ancora dovuta. Il calcolo &egrave; nel capitolo <a href="#rate-prima">Le rate</a>.</p></div>
+    </details>
+    <details id="faq-rata"><summary><span>E se salto una rata?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>La rata dopo costa di pi&ugrave;: dentro ci sono anche la quota saltata e una maggiorazione per il ritardo. Dopo il numero di rate saltate di fila che la proposta prevede, chi presta prende la parte di collaterale che copre il debito e la penale, e il resto torna a te.</p></div>
+    </details>
+    <details id="faq-aggiungi"><summary><span>Posso aggiungere collaterale, o ritirarne una parte?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>No, non mentre il prestito &egrave; aperto. Per cambiarlo chiudete il contratto d'accordo e ne aprite uno nuovo.</p></div>
+    </details>
+    <details id="faq-tasso"><summary><span>Chi decide il tasso?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>Chi presta, nella proposta. L'orderbook mette le proposte in ordine di tasso e chi chiede sceglie quella che gli va. Il tasso &egrave; fisso per tutta la durata e non &egrave; annuo: il 2,5% dell'esempio vale per i 30&nbsp;giorni.</p></div>
+    </details>
+    <details id="faq-lbtc"><summary><span>L&#8209;BTC &egrave; bitcoin vero?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>&Egrave; bitcoin sulla rete Liquid, 1:1 con BTC tenuti dalla federazione di Liquid. Si passa da BTC a L&#8209;BTC e ritorno con il peg o con un servizio di scambio. Rispetto al BTC sulla rete Bitcoin c'&egrave; un punto di fiducia in pi&ugrave;: la federazione.</p></div>
+    </details>
+    <details id="faq-liquid"><summary><span>Perch&eacute; Liquid?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>Perch&eacute; ha quello che serve al contratto: i comandi per i covenant (<code>OP_CAT</code> e <code>OP_CHECKSIGFROMSTACK</code>), gli asset emessi come USDt e le transazioni confidenziali. E un blocco circa ogni minuto, quindi le scadenze si contano in blocchi con buona precisione.</p></div>
+    </details>
+    <details id="faq-chiude"><summary><span>Cosa succede ai prestiti se Templar chiude?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>Nel disegno il covenant resta sulla rete Liquid con le sue transazioni gi&agrave; scritte: chi chiede pu&ograve; pagare, chi presta pu&ograve; prendere il collaterale dopo la scadenza. Nell'alpha le transazioni le prepara ancora il sito, e il file di recupero di ogni prestito non lo legge ancora nessun wallet.</p></div>
+    </details>
+    <details id="faq-ricavi"><summary><span>Come guadagna Templar, e quanto?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>Con una commissione all'apertura di ogni contratto che fa incontrare e unisce. Quanto vale e chi la paga lo scrive la proposta. La percentuale non &egrave; ancora decisa. Templar non presta soldi suoi e non tiene i fondi: il dettaglio &egrave; in <a href="#commissioni-modello">Come guadagna Templar</a>.</p></div>
+    </details>
+    <details id="faq-licenza"><summary><span>Serve una licenza?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>Non &egrave; ancora deciso quali regole si applichino. Finch&eacute; un legale non lo chiarisce, Templar resta sulla rete di prova. Questa pagina descrive un protocollo in sviluppo: non &egrave; un'offerta di servizi finanziari n&eacute; un invito a investire.</p></div>
+    </details>
+  </div>
+</section>
+
+  </article>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand foot-anim">
+      <a class="brand" href="../">
+        <img class="brand-mark" src="../assets/img/templar-cross.svg" alt="" width="26" height="26">
+        <span class="word">Templar Lend</span>
+      </a>
+      <p class="disclaimer">Templar Lend &egrave; un software in sviluppo, pensato per ora solo per la rete di prova; chi lo usa lo fa sotto la propria responsabilit&agrave;. Un prestito comporta rischi reali: chi chiede pu&ograve; perdere tutto il collaterale se non rimborsa in tempo, o, nell'alpha di oggi, se chi presta non firma il rimborso prima della scadenza, e chi presta pu&ograve; ritrovarsi un collaterale che vale meno del prestito. Il software non &egrave; stato verificato da terzi e pu&ograve; contenere errori. Questa pagina descrive un protocollo in sviluppo e non &egrave; un'offerta di servizi finanziari n&eacute; un invito a investire.</p>
+      <p class="foot-copy">&copy; 2026 Templar Lend. Tutti i diritti riservati.</p>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col foot-anim"><h3>Protocollo</h3><ul><li><a href="../">Il sito del protocollo</a></li><li><a href="../#protocollo">Come funziona</a></li><li><a href="./" aria-current="page">Documentazione</a></li><li><span class="foot-soon">L'app <em>in arrivo</em></span></li></ul></div>
+      <div class="foot-col foot-anim"><h3>Wallet</h3><ul><li><a href="../wallet/">Templar Wallet</a></li><li><a href="../wallet/docs/">Documentazione del wallet</a></li><li><a href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener">Codice su GitHub</a></li></ul></div>
+      <div class="foot-col foot-anim"><h3>Contatto</h3><ul><li><a href="mailto:contact.templar@protonmail.com">contact.templar@protonmail.com</a></li><li><a href="../en/docs/" hreflang="en" lang="en">English</a></li></ul></div>
+    </div>
+  </div>
+  <div class="foot-bottom"><p class="foot-small">Bitcoin &middot; Liquid &middot; USDt &middot; solo rete di prova &middot; Font: Archivo, JetBrains Mono (OFL)</p></div>
+</footer>
+
+<script src="../assets/js/wallet.js"></script><script src="../assets/js/docs.js"></script></body>
+</html>

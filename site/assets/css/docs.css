@@ -305,6 +305,13 @@ pre.code code { font: inherit; padding: 0; border: 0; background: none; color: i
   .docs-toc .toc a { padding-block: 7px; }
 }
 
+/* phones: style.css clips html horizontally under 768px, and with that the body's overflow-x: hidden stops passing
+   to the viewport: the body becomes a scroll box of its own and the chapters bar (position: sticky) no longer pins.
+   clip keeps the same guard without making a scroll box (the wallet docs and the protocol docs both load this file) */
+@media (max-width: 767px) {
+  body.docs { overflow-x: clip; }
+}
+
 @media (max-width: 720px) {
   .doc-cards.docs-quick { grid-template-columns: minmax(0, 1fr); }
   .gh-panel { grid-template-columns: auto minmax(0, 1fr); }

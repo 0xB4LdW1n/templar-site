@@ -31,7 +31,7 @@ concurrency:
 
 env:
   # `soon` = the holding page, `site` = the whole site. See the header.
-  PUBLISH_DIR: soon
+  PUBLISH_DIR: site
 
 jobs:
   deploy:
@@ -58,7 +58,8 @@ jobs:
           test -d "$PUBLISH_DIR" || { echo "no such folder: $PUBLISH_DIR"; exit 1; }
           if [ "$PUBLISH_DIR" = "site" ]; then
             pages="index.html en/index.html wallet/index.html en/wallet/index.html \
-                   wallet/docs/index.html en/wallet/docs/index.html 404.html CNAME \
+                   wallet/docs/index.html en/wallet/docs/index.html \
+                   docs/index.html en/docs/index.html 404.html CNAME \
                    robots.txt sitemap.xml .nojekyll"
           else
             pages="index.html 404.html CNAME robots.txt .nojekyll"

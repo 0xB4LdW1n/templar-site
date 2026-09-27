@@ -22,7 +22,15 @@ the next copy.
 ## How it goes online
 
 A push to `main` runs `.github/workflows/pages.yml`: it checks that every page and every local
-reference exists, then uploads one folder to GitHub Pages. No build step here, no dependencies.
+reference exists, then uploads one folder to GitHub Pages and, once its account variable and token are
+set, to Cloudflare Pages (project `templar-site`). No build step here, no dependencies.
+
+**Security headers** (Content-Security-Policy, HSTS, X-Frame-Options, …) are in each folder's `_headers`,
+which only Cloudflare Pages reads: GitHub Pages cannot send headers at all, which is why templar.red moves to
+Cloudflare. `site/_headers` comes from the monorepo build (`tools/security-headers.mjs` hashes every inline
+script, so a script the build did not produce cannot run); `soon/_headers` was made by running that script on
+`soon/` — run it again if the holding page ever gets an inline script. `site/.well-known/security.txt` tells
+researchers where to report a vulnerability; the build refuses it once its `Expires` date has passed.
 
 **The site is open:** `PUBLISH_DIR` in that workflow is `site`, so the whole site is on the server.
 To close it again behind the holding page in `soon/` (its font, its mark and a `robots.txt` that asks

@@ -1,4 +1,5 @@
-# Publishes a folder of this repository to GitHub Pages, on every push to main.
+# Publishes a folder of this repository on every push to main: to GitHub Pages
+# and, once it is set up, to Cloudflare Pages.
 #
 # PUBLISH_DIR below decides WHAT goes online, and it is the only switch:
 #
@@ -13,7 +14,23 @@
 # in the repository's Pages settings (and in a CNAME file in both folders);
 # .nojekyll keeps Pages from touching the files.
 #
-# Third-party actions are pinned to a commit SHA (the comment names the tag).
+# WHERE it goes (repository Settings → Secrets and variables → Actions):
+#
+#   GitHub Pages      on unless the variable GH_PAGES is `off`. It cannot
+#                     send security headers; each folder's _headers is ignored
+#                     there (served as a plain file).
+#   Cloudflare Pages  on once the variable CLOUDFLARE_ACCOUNT_ID and the secret
+#                     CLOUDFLARE_API_TOKEN (permission: Cloudflare Pages, Edit)
+#                     exist. Project `templar-site`. It sends the headers in
+#                     _headers (CSP, HSTS, …), written by the site's build
+#                     (SquidProtocol/LendingPage/tools/security-headers.mjs).
+#
+# Moving templar.red: both run side by side (Cloudflare on
+# templar-site.pages.dev) until DNS points at Cloudflare; then set GH_PAGES
+# to `off` and turn Pages off in the repository settings.
+#
+# Third-party actions are pinned to a commit SHA (the comment names the tag),
+# wrangler to an exact version.
 name: pages
 
 on:
@@ -21,7 +38,7 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# The deploy job needs to write the Pages deployment; nothing else does.
+# The GitHub Pages job needs to write the Pages deployment; nothing else does.
 permissions:
   contents: read
 
@@ -34,17 +51,10 @@ env:
   PUBLISH_DIR: site
 
 jobs:
-  deploy:
-    name: Build and deploy
+  check:
+    name: Check the pages
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -60,9 +70,10 @@ jobs:
             pages="index.html en/index.html wallet/index.html en/wallet/index.html \
                    wallet/docs/index.html en/wallet/docs/index.html \
                    docs/index.html en/docs/index.html 404.html CNAME \
-                   robots.txt sitemap.xml .nojekyll"
+                   robots.txt sitemap.xml .nojekyll _headers \
+                   .well-known/security.txt"
           else
-            pages="index.html 404.html CNAME robots.txt .nojekyll"
+            pages="index.html 404.html CNAME robots.txt .nojekyll _headers"
           fi
           for f in $pages; do
             test -e "$PUBLISH_DIR/$f" || { echo "missing: $PUBLISH_DIR/$f"; exit 1; }
@@ -84,9 +95,47 @@ jobs:
           print(f"{root}: every local reference resolves")
           PY
 
+  github-pages:
+    name: Deploy to GitHub Pages
+    needs: check
+    if: vars.GH_PAGES != 'off'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: ${{ env.PUBLISH_DIR }}
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  cloudflare:
+    name: Deploy to Cloudflare Pages
+    needs: check
+    if: vars.CLOUDFLARE_ACCOUNT_ID != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Direct upload of the folder, _headers included. The project must exist
+      # already (created once, see the header): wrangler cannot ask in CI.
+      - name: Upload ${{ env.PUBLISH_DIR }}
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: >-
+          npx --yes wrangler@4.142.0 pages deploy "$PUBLISH_DIR"
+          --project-name=templar-site --branch=main
+          --commit-hash="$GITHUB_SHA" --commit-message="$(git log -1 --format=%s)"

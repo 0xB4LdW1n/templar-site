@@ -4,7 +4,7 @@
     <loc>https://templar.red/</loc>
     <xhtml:link rel="alternate" hreflang="it" href="https://templar.red/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://templar.red/en/"/>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -12,9 +12,25 @@
     <loc>https://templar.red/en/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://templar.red/en/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://templar.red/"/>
-    <lastmod>2026-09-25</lastmod>
+    <lastmod>2026-11-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://templar.red/lend/</loc>
+    <xhtml:link rel="alternate" hreflang="it" href="https://templar.red/lend/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://templar.red/en/lend/"/>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://templar.red/en/lend/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://templar.red/en/lend/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://templar.red/lend/"/>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://templar.red/docs/</loc>
@@ -29,22 +45,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://templar.red/en/docs/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://templar.red/docs/"/>
     <lastmod>2026-09-27</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://templar.red/wallet/</loc>
-    <xhtml:link rel="alternate" hreflang="it" href="https://templar.red/wallet/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://templar.red/en/wallet/"/>
-    <lastmod>2026-09-25</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://templar.red/en/wallet/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://templar.red/en/wallet/"/>
-    <xhtml:link rel="alternate" hreflang="it" href="https://templar.red/wallet/"/>
-    <lastmod>2026-09-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

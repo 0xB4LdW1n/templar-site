@@ -1,0 +1,6 @@
+# Found a security problem in Templar Wallet, Templar Lend or this site? Write to us before
+# publishing it; we answer in English or Italian.
+Contact: mailto:contact.templar@protonmail.com
+Expires: 2027-09-01T00:00:00.000Z
+Preferred-Languages: en, it
+Canonical: https://templar.red/.well-known/security.txt

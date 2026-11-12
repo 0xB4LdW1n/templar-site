@@ -1,0 +1,84 @@
+---
+// English temporary page. The complete lending landing remains available at
+// /en/lend/preview/ while Templar Wallet occupies the main site route.
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Templar Lend · Coming soon</title>
+<meta name="description" content="Templar Lend is in development. In the meantime, explore Templar Wallet, the open-source wallet for Bitcoin and Liquid.">
+<link rel="canonical" href="https://templar.red/en/lend/">
+<link rel="alternate" hreflang="it" href="https://templar.red/lend/">
+<link rel="alternate" hreflang="en" href="https://templar.red/en/lend/">
+<link rel="alternate" hreflang="x-default" href="https://templar.red/lend/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Templar">
+<meta property="og:title" content="Templar Lend · Coming soon">
+<meta property="og:description" content="Collateralised lending on Liquid. Beta in preparation.">
+<meta property="og:url" content="https://templar.red/en/lend/">
+<meta property="og:image" content="https://templar.red/assets/img/og-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2F5F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E0D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/JetBrainsMono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<script is:inline>try{var t=localStorage.getItem('sp-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<style is:inline>
+  .soon-nav{height:var(--nav-h);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent)}
+  .soon-nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+  .soon-tools{display:flex;align-items:center;gap:var(--s2);font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+  .soon-tools a{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r)}
+  .soon-main{min-height:calc(100svh - var(--nav-h));display:grid;place-items:center;padding:var(--s8) var(--gutter)}
+  .soon-card{width:min(880px,100%);border:1px solid var(--line-strong);background:var(--bg);position:relative;padding:clamp(32px,7vw,88px)}
+  .soon-card::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
+  .soon-kicker{font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--crimson-ink);margin-bottom:var(--s3)}
+  .soon-title{max-width:720px;font-size:clamp(48px,9vw,104px);line-height:.88;letter-spacing:-.055em;color:var(--ink-strong)}
+  .soon-title span{color:var(--primary)}
+  .soon-copy{max-width:620px;margin-top:var(--s4);font-size:clamp(18px,2.5vw,24px);line-height:1.35;color:var(--muted)}
+  .soon-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+  .soon-actions .btn{min-height:48px;display:inline-flex;align-items:center}
+  .soon-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1);margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid var(--line)}
+  .soon-meta div{padding:var(--s2);background:var(--surface)}
+  .soon-meta b{display:block;font:700 12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+  .soon-meta span{display:block;margin-top:8px;color:var(--muted);font-size:14px}
+  .soon-note{margin-top:var(--s3);color:var(--muted);font:500 12px/1.5 var(--mono)}
+  @media(max-width:680px){.soon-main{padding-block:var(--s4)}.soon-card{padding:48px 24px 32px}.soon-meta{grid-template-columns:1fr}.soon-tools a:first-child{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="soon-nav">
+  <div class="wrap">
+    <a class="brand" href="/en/" aria-label="Templar Wallet, home">
+      <img class="brand-mark" src="/assets/img/templar-cross.svg" alt="" width="26" height="26">
+      <span class="word">Templar</span>
+    </a>
+    <nav class="soon-tools" aria-label="Navigation">
+      <a href="/en/wallet/docs/">Wallet docs</a>
+      <a href="/lend/" hreflang="it" lang="it">IT</a>
+    </nav>
+  </div>
+</header>
+<main class="soon-main" id="main">
+  <article class="soon-card">
+    <p class="soon-kicker">Templar Lend / Liquid lending</p>
+    <h1 class="soon-title">Lending.<br><span>Coming soon.</span></h1>
+    <p class="soon-copy">We are preparing the Templar Lend beta: peer-to-peer loans, bitcoin collateral and covenants on Liquid.</p>
+    <div class="soon-actions">
+      <a class="cta" href="/en/"><span>Explore Templar Wallet</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
+      <a class="btn" href="/en/lend/preview/">Protocol preview</a>
+    </div>
+    <div class="soon-meta" aria-label="Project status">
+      <div><b>Wallet</b><span>Available now</span></div>
+      <div><b>Lend</b><span>Beta in preparation</span></div>
+      <div><b>Network</b><span>Liquid, testing before launch</span></div>
+    </div>
+    <p class="soon-note">The preview describes a protocol in development. Do not use real funds.</p>
+  </article>
+</main>
+</body>
+</html>

@@ -1,0 +1,66 @@
+/* Tailwind v4 + shadcn/ui for the React islands only.
+   The pages keep their own stylesheet (public/assets/css/style.css, loaded by each page): it owns the reset,
+   the fonts and the tokens (--bg, --ink, --muted, --line, --primary…), and it switches light/dark through
+   data-theme on <html> or the system setting. So:
+   - no Preflight: style.css is the reset, Tailwind's would restyle every page;
+   - utilities are generated only for classes found in src/components (source(none) + @source), so a page
+     element whose class happens to be `grid` or `hidden` is left alone;
+   - the shadcn colour names point at the site's tokens (@theme inline), never redefine them: the site already
+     uses --muted for grey TEXT, so `bg-muted` maps to --surface-2 and `text-muted-foreground` to --muted.
+     If `npx shadcn add` ever writes a `:root { --muted: … }` block here, delete it. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "../components";
+
+/* `dark:` follows the site: data-theme="dark", or the system when the visitor has not chosen light. */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme="light"]) *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--ink);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--ink);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--on-primary);
+  --color-secondary: var(--surface-2);
+  --color-secondary-foreground: var(--ink);
+  --color-muted: var(--surface-2);
+  --color-muted-foreground: var(--muted);
+  --color-accent: var(--surface-2);
+  --color-accent-foreground: var(--ink);
+  --color-destructive: var(--crimson);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--primary);
+
+  --font-sans: var(--display);
+  --font-mono: var(--mono);
+
+  /* the site has one radius (4px); shadcn's scale is built around it */
+  --radius: 4px;
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* shadcn's default border colour, scoped to what Tailwind draws (Preflight would set it on every element) */
+@layer base {
+  :where(astro-island) *,
+  :where(astro-island) ::before,
+  :where(astro-island) ::after {
+    border-color: var(--color-border);
+  }
+}

@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Protocol documentation · Templar Lend</title>
+<meta name="description" content="How Templar Lend works, the peer-to-peer lending market on the Liquid network: maker, taker and Templar, the covenant that holds the collateral, installments, fees, privacy, how it compares with other bitcoin-backed loans, and what the alpha does today.">
+<link rel="canonical" href="https://templar.red/en/docs/">
+<link rel="alternate" hreflang="it" href="https://templar.red/docs/">
+<link rel="alternate" hreflang="en" href="https://templar.red/en/docs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Templar Lend">
+<meta property="og:title" content="Protocol documentation · Templar Lend">
+<meta property="og:description" content="Who lends, who borrows, the covenant that holds the collateral and what it costs. The full protocol, and what the alpha already does on the test network.">
+<meta property="og:url" content="https://templar.red/en/docs/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://templar.red/assets/img/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F2F5F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0E0D" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<script is:inline>try{var t=localStorage.getItem('sp-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')</script>
+<link rel="preload" href="../../assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/JetBrainsMono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="stylesheet" href="../../assets/css/docs.css">
+<link rel="stylesheet" href="../../assets/css/pdocs.css">
+</head>
+<body class="docs">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav nav-land" data-open="false">
+  <div class="wrap">
+    <a class="brand" href="/en/lend/" aria-label="Templar Lend, the protocol page">
+      <img class="brand-mark" src="../../assets/img/templar-cross.svg" alt="" width="26" height="26">
+      <span class="word">Templar Lend</span>
+    </a>
+    <span class="nav-here" aria-hidden="true"></span>
+    <nav class="nav-links" id="menu" aria-label="Sections">
+      <a class="nav-key" href="/en/lend/preview/#protocollo" data-n="001">How it works</a>
+      <a class="nav-lo" href="../#il-protocollo" data-n="002">Protocol</a>
+      <a class="nav-key" href="../#perche" data-n="003">Comparison</a>
+      <a class="nav-key" href="../#costi" data-n="004">Costs</a>
+      <a class="nav-lo" href="../#sicurezza" data-n="005">Security</a>
+      <a class="only-menu" href="../#wallet" data-n="006">Signing</a>
+      <a class="only-menu" href="../#inizia" data-n="007">Start</a>
+      <a class="nav-key nav-docs" href="./" aria-current="page">Docs</a>
+      <a class="only-menu nav-out" href="./" aria-current="page">Protocol docs &#8594;</a>
+      <a class="only-menu nav-out" href="/en/">Templar Wallet &#8594;</a>
+      <div class="menu-tools only-menu">
+        <div class="seg seg-nav" aria-label="Language"><a href="../../docs/" hreflang="it" lang="it">IT</a><a href="./" aria-current="page" hreflang="en">EN</a></div>
+        <button type="button" class="nav-theme" data-theme-toggle aria-label="Switch theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg></button>
+      </div>
+    </nav>
+    <div class="nav-ctl">
+      <div class="seg seg-nav" aria-label="Language">
+        <a href="../../docs/" hreflang="it" lang="it">IT</a>
+        <a href="./" aria-current="page" hreflang="en">EN</a>
+      </div>
+      <button type="button" class="nav-theme" data-theme-toggle aria-label="Switch theme">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg>
+      </button>
+      <a class="nav-x" href="/en/">Templar Wallet<span aria-hidden="true">&#8594;</span></a>
+      <span class="cta cta-sm is-soon" aria-disabled="true"><span>Open the app</span><em>coming soon</em></span>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO · what this page is, the state of the software, the three doors most readers need -->
+<section class="docs-hero" id="top" aria-labelledby="h-docs">
+  <div class="docs-wrap docs-hero-in">
+    <div class="docs-hero-text">
+      <h1 class="docs-title" id="h-docs">Protocol documentation.</h1>
+      <p class="lede">How Templar Lend works: who lends, who borrows, the contract that holds the collateral and what it costs.</p>
+      <p class="docs-tags"><span class="tag">Alpha</span><span class="tag tag-warn"><i class="dot"></i>Test network only</span></p>
+    </div>
+    <aside class="gh-panel" aria-labelledby="h-state">
+      <img class="gh-mark" src="../../assets/img/templar-cross.svg" alt="" width="40" height="40">
+      <p class="label" id="h-state">Software status</p>
+      <p class="gh-note">This page describes the full protocol. Today's alpha does part of it, on the test network only and with coins that have no value.</p>
+      <a class="gh-btn" href="#alpha"><span>What the alpha does</span><span class="gh-arrow" aria-hidden="true">&#8594;</span></a>
+    </aside>
+    <div class="doc-cards docs-quick">
+      <a class="doc-card" href="#in-breve"><b>In short</b><span>The idea in five lines, and the Bob and Alice example.</span></a>
+      <a class="doc-card" href="#confronto"><b>Comparison</b><span>Templar next to the other ways to borrow against bitcoin.</span></a>
+      <a class="doc-card" href="#commissioni"><b>Fees and revenue</b><span>Who pays what, and how Templar earns.</span></a>
+    </div>
+  </div>
+</section>
+
+<div class="docs-wrap docs-layout">
+
+  <!-- the chapters, desktop: a sticky column; docs.js marks the one you are reading -->
+  <aside class="docs-side" aria-label="Chapters">
+    <nav class="toc" aria-label="Documentation chapters">
+      <p class="toc-g">The idea</p>
+      <ol>
+        <li><a href="#in-breve"><i>01</i><span>In short</span></a></li>
+        <li><a href="#flusso"><i>02</i><span>The flow, step by step</span></a></li>
+      </ol>
+      <p class="toc-g">The contract</p>
+      <ol>
+        <li><a href="#garanzia"><i>03</i><span>The collateral</span></a></li>
+        <li><a href="#covenant"><i>04</i><span>The covenant</span></a></li>
+        <li><a href="#rate"><i>05</i><span>Installments</span></a></li>
+      </ol>
+      <p class="toc-g">Money and data</p>
+      <ol>
+        <li><a href="#commissioni"><i>06</i><span>Fees and revenue</span></a></li>
+        <li><a href="#riservatezza"><i>07</i><span>Privacy</span></a></li>
+        <li><a href="#asset"><i>08</i><span>Assets and tokenization</span></a></li>
+      </ol>
+      <p class="toc-g">Context</p>
+      <ol>
+        <li><a href="#confronto"><i>09</i><span>Comparison</span></a></li>
+        <li><a href="#sicurezza"><i>10</i><span>Security and risks</span></a></li>
+        <li><a href="#alpha"><i>11</i><span>Today's alpha</span></a></li>
+      </ol>
+      <p class="toc-g">Help</p>
+      <ol>
+        <li><a href="#glossario"><i>12</i><span>Glossary</span></a></li>
+        <li><a href="#faq"><i>13</i><span>FAQ</span></a></li>
+      </ol>
+    </nav>
+    <a class="side-gh" href="/en/wallet/docs/"><span>Wallet docs</span><span class="gh-arrow" aria-hidden="true">&#8594;</span></a>
+  </aside>
+
+  <article class="docs-article">
+
+    <!-- the chapters, phones and tablets: a bar under the navbar that opens the same list -->
+    <details class="docs-toc">
+      <summary><span class="toc-k">Chapters</span><span class="toc-now" data-toc-now></span><span class="toc-plus" aria-hidden="true"></span></summary>
+      <nav class="toc" aria-label="Documentation chapters">
+        <p class="toc-g">The idea</p>
+        <ol>
+          <li><a href="#in-breve"><i>01</i><span>In short</span></a></li>
+          <li><a href="#flusso"><i>02</i><span>The flow, step by step</span></a></li>
+        </ol>
+        <p class="toc-g">The contract</p>
+        <ol>
+          <li><a href="#garanzia"><i>03</i><span>The collateral</span></a></li>
+          <li><a href="#covenant"><i>04</i><span>The covenant</span></a></li>
+          <li><a href="#rate"><i>05</i><span>Installments</span></a></li>
+        </ol>
+        <p class="toc-g">Money and data</p>
+        <ol>
+          <li><a href="#commissioni"><i>06</i><span>Fees and revenue</span></a></li>
+          <li><a href="#riservatezza"><i>07</i><span>Privacy</span></a></li>
+          <li><a href="#asset"><i>08</i><span>Assets and tokenization</span></a></li>
+        </ol>
+        <p class="toc-g">Context</p>
+        <ol>
+          <li><a href="#confronto"><i>09</i><span>Comparison</span></a></li>
+          <li><a href="#sicurezza"><i>10</i><span>Security and risks</span></a></li>
+          <li><a href="#alpha"><i>11</i><span>Today's alpha</span></a></li>
+        </ol>
+        <p class="toc-g">Help</p>
+        <ol>
+          <li><a href="#glossario"><i>12</i><span>Glossary</span></a></li>
+          <li><a href="#faq"><i>13</i><span>FAQ</span></a></li>
+        </ol>
+      </nav>
+    </details>
+
+<!-- 01 · IN BREVE — the idea in five lines, the fixed example, the four rules -->
+<section class="doc" id="in-breve" aria-labelledby="h-in-breve">
+  <p class="doc-label">01 &mdash; <strong>The idea</strong></p>
+  <h2 class="doc-h" id="h-in-breve">In short.</h2>
+  <p class="doc-lede">Templar is a market for loans between people on the Liquid network. The collateral sits in a contract the network enforces, and nobody holds anyone else's funds.</p>
+
+  <h3 class="doc-h3" id="in-breve-idea">The idea in five lines</h3>
+  <ol class="doc-steps">
+    <li>The lender writes a proposal with their rate and puts it in Templar's orderbook.</li>
+    <li>The borrower picks a proposal, accepts the rate and puts up collateral, usually bitcoin.</li>
+    <li>Each side signs its own part of the same transaction. Templar joins the signatures and sends it to the Liquid network.</li>
+    <li>The collateral goes into a covenant, a script that accepts only the transactions written at opening.</li>
+    <li>The borrower pays and gets the collateral back. If they don't pay, after the deadline the collateral goes to the lender.</li>
+  </ol>
+
+  <h3 class="doc-h3" id="in-breve-esempio">The example on this page</h3>
+  <p>Every chapter uses the same numbers.</p>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Item</th><th>In the example</th></tr></thead>
+    <tbody>
+      <tr><td>The lender (maker)</td><td>Bob, who has 40,000&nbsp;USDt and wants to put them to work.</td></tr>
+      <tr><td>The borrower (taker)</td><td>Alice, who has 1&nbsp;L&#8209;BTC, that is bitcoin on the Liquid network, and needs dollars for 30&nbsp;days without selling.</td></tr>
+      <tr><td>Loan</td><td>40,000&nbsp;USDt.</td></tr>
+      <tr><td>Collateral</td><td>1&nbsp;L&#8209;BTC, worth 80,000&nbsp;USDt in the example: 200% of the loan.</td></tr>
+      <tr><td>Rate</td><td>2.5% for the whole term: 1,000&nbsp;USDt of interest.</td></tr>
+      <tr><td>Term</td><td>43,200&nbsp;blocks, about 30&nbsp;days. Liquid adds about one block a minute.</td></tr>
+      <tr><td>Installments</td><td>4, one every 10,800&nbsp;blocks (about 7.5&nbsp;days): 10,400, 10,300, 10,200 and 10,100&nbsp;USDt, 41,000 in all.</td></tr>
+      <tr><td>If Alice doesn't pay</td><td>After the deadline Bob takes the collateral. Had Alice paid some installments, Bob would take only the part that covers the debt.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="in-breve-regole">The ground rules</h3>
+  <ul class="doc-list">
+    <li>No custodian: the collateral sits in a covenant on Liquid and leaves only as the contract says.</li>
+    <li>No oracle: the price doesn't close the loan. The deadline and the installments do.</li>
+    <li>Collateral from 150% up: at least 150% of the loan, with no maximum. With no oracle, that margin is what protects the lender.</li>
+    <li>Deadline in blocks: 43,200&nbsp;blocks are about 30&nbsp;days, with an installment every 10,800.</li>
+    <li>Fixed rate: the proposal sets it, and it doesn't change with the days.</li>
+  </ul>
+  <div class="callout is-warn"><p><b>Alpha.</b> This page describes the full protocol. Today's alpha runs on the test network only and uses a simpler contract: the chapter <a href="#alpha">Today's alpha</a> explains it.</p></div>
+</section>
+
+<!-- 02 · FLUSSO — roles, orderbook, proposal fields, signing, merge, broadcast; a three-lane diagram -->
+<section class="doc pd-wide" id="flusso" aria-labelledby="h-flusso">
+  <p class="doc-label">02 &mdash; <strong>The idea</strong></p>
+  <h2 class="doc-h" id="h-flusso">The flow, step by step.</h2>
+  <p class="doc-lede">Three roles, one proposal, two signatures and a single transaction that opens the contract.</p>
+
+  <figure class="pd-flow" aria-labelledby="flow-cap">
+    <div class="pf-head" aria-hidden="true">
+      <p class="pf-lane"><b>Maker</b><i>Bob &middot; lends</i></p>
+      <p class="pf-lane"><img src="../../assets/img/templar-cross.svg" alt="" width="22" height="22"><b>Templar</b><i>orderbook and merge</i></p>
+      <p class="pf-lane"><b>Taker</b><i>Alice &middot; borrows</i></p>
+    </div>
+    <div class="pf-body">
+      <div class="pf-rails" aria-hidden="true"><i></i><i></i><i></i></div>
+      <ol class="pf-steps">
+        <li class="pf-row">
+          <div class="pf-box" data-l="m"><span class="pf-who">Maker</span><p class="pf-k"><em>1</em><b>Proposal</b></p><span>Amount, rate, term in blocks, collateral, installments, fees.</span><span class="pf-to">&#8594; to the orderbook &middot; not signed</span></div>
+          <div class="pf-box" data-l="t"><span class="pf-who">Templar</span><p class="pf-k"><b>Orderbook</b></p><span>The open proposals, sorted by rate.</span></div>
+        </li>
+        <li class="pf-row">
+          <div class="pf-box" data-l="k"><span class="pf-who">Taker</span><p class="pf-k"><em>2</em><b>Accepts</b></p><span>Picks Bob's proposal and accepts the rate.</span><span class="pf-to">&#8592; to Templar</span></div>
+        </li>
+        <li class="pf-row">
+          <div class="pf-box" data-l="t"><span class="pf-who">Templar</span><p class="pf-k"><em>3</em><b>Prepares the contract</b></p><span>Inputs: Bob's USDt, Alice's L&#8209;BTC. Outputs: USDt to Alice, L&#8209;BTC into the covenant, fees.</span><span class="pf-to">&#8592; PSET to Bob and to Alice &#8594;</span></div>
+        </li>
+        <li class="pf-row">
+          <div class="pf-box" data-l="m"><span class="pf-who">Maker</span><p class="pf-k"><em>4</em><b>Signs his part</b></p><span>His 40,000&nbsp;USDt.</span><span class="pf-to">&#8594; to Templar</span></div>
+          <div class="pf-box" data-l="k"><span class="pf-who">Taker</span><p class="pf-k"><em>4</em><b>Signs her part</b></p><span>Her 1&nbsp;L&#8209;BTC.</span><span class="pf-to">&#8592; to Templar</span></div>
+        </li>
+        <li class="pf-row">
+          <div class="pf-box" data-l="t"><span class="pf-who">Templar</span><p class="pf-k"><em>5</em><b>Joins and sends</b></p><span>Joins the PSETs, hides amounts and assets, adds the network fee and keeps its own.</span><span class="pf-to">&#8595; to the Liquid network</span></div>
+        </li>
+        <li class="pf-row">
+          <div class="pf-box is-all"><span class="pf-who">Liquid network</span><p class="pf-k"><em>6</em><b>The contract is open</b></p><span>One transaction: the USDt reach Alice as the L&#8209;BTC goes into the covenant. About a minute, one block.</span></div>
+        </li>
+        <li class="pf-row">
+          <div class="pf-box is-all"><span class="pf-who">Covenant</span><p class="pf-k"><em>7</em><b>The life of the contract</b></p><span>Installments or a single repayment. The deadline is a block height: 43,200&nbsp;blocks after opening.</span></div>
+        </li>
+        <li class="pf-row">
+          <div class="pf-box is-all"><span class="pf-who">Covenant</span><p class="pf-k"><em>8</em><b>The close</b></p>
+            <ul class="pf-outs">
+              <li><b>Repaid</b>The collateral goes back to Alice.</li>
+              <li><b>Not repaid</b>After the deadline the collateral goes to Bob.</li>
+              <li><b>By agreement</b>Any outcome both of them sign.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <figcaption id="flow-cap">The flow of one loan: Bob lends 40,000&nbsp;USDt, Alice puts up 1&nbsp;L&#8209;BTC, Templar prepares and joins.</figcaption>
+  </figure>
+
+  <h3 class="doc-h3" id="flusso-ruoli">Who does what</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Role</th><th>Who</th><th>What they do</th></tr></thead>
+    <tbody>
+      <tr><td>Maker</td><td>The lender (Bob)</td><td>Writes the proposal: what they lend and how much, the rate, the term in blocks, the collateral they ask for, the installments and the fees.</td></tr>
+      <tr><td>Taker</td><td>The borrower (Alice)</td><td>Picks a proposal in the orderbook, accepts the rate and puts up the collateral.</td></tr>
+      <tr><td>Templar</td><td>The protocol</td><td>Keeps the orderbook, prepares the transactions, joins the signatures, sends and follows the contract until it closes. It holds nothing.</td></tr>
+      <tr><td>Liquid network</td><td>The federation's signers</td><td>Put transactions into blocks, about one a minute, and collect the network fees.</td></tr>
+    </tbody>
+  </table></div>
+  <p>In the alpha the borrower can also publish a proposal, and then the borrower is the maker. This page follows the main case: the maker lends.</p>
+
+  <h3 class="doc-h3" id="flusso-orderbook">The orderbook</h3>
+  <p>It is the list of open proposals, sorted by rate. It lives on Templar's site, off the network: a proposal is not signed and moves nothing. Signing comes only after someone has accepted it.</p>
+
+  <h3 class="doc-h3" id="flusso-proposta">What the proposal says</h3>
+  <ul class="doc-list">
+    <li>The asset lent and the amount: 40,000&nbsp;USDt.</li>
+    <li>The rate, fixed for the whole term: 2.5%.</li>
+    <li>The term in blocks: 43,200.</li>
+    <li>The collateral asked for, with asset and quantity: 1&nbsp;L&#8209;BTC. It must be worth at least 150% of the loan.</li>
+    <li>The installments: how many, and what happens if one is missed (see <a href="#rate">Installments</a>).</li>
+    <li>The opening fee for the lender, which can be zero.</li>
+    <li>Templar's fee: how much it is and who pays it.</li>
+  </ul>
+  <p>Whoever accepts reads all of it before signing, and afterwards nothing changes.</p>
+
+  <h3 class="doc-h3" id="flusso-firme">Each side signs its own part</h3>
+  <p>Templar prepares the transaction that opens the contract and sends it to both as a PSET, Liquid's format for transactions waiting to be signed. Bob signs his USDt, Alice her L&#8209;BTC.</p>
+  <p>In the design each side signs its own input with <code>SIGHASH_ALL|ANYONECANPAY</code>. That signature covers all the outputs, so nobody can change amounts or recipients, and among the inputs it covers only the signer's own. So Templar can join the two halves without Bob and Alice showing each other their coins.</p>
+  <p>In the alpha both sign, with <code>SIGHASH_ALL</code>, the complete PSET that Templar prepared; Templar then combines the signatures and sends. Either way, Templar does the joining.</p>
+
+  <h3 class="doc-h3" id="flusso-invio">Templar joins and sends</h3>
+  <p>Templar joins the signed PSETs, hides amounts and assets with confidential transactions, adds the network fee and sends the transaction to Liquid. It keeps its fee in that same transaction.</p>
+  <p>A single transaction opens the contract: the USDt reach Alice at the same moment the L&#8209;BTC goes into the covenant. Neither side has to trust the other to make its move afterwards.</p>
+
+  <h3 class="doc-h3" id="flusso-chiusura">Until the close</h3>
+  <p>Templar follows the contract to the end: the installments or the single repayment, the deadline, the close. There are three possible outcomes.</p>
+  <ul class="doc-list">
+    <li>Repaid: all the collateral goes back to the borrower, in the same transaction as the last payment.</li>
+    <li>Not repaid: after the deadline the lender takes the collateral, or only the part that covers the debt if some installments were paid.</li>
+    <li>By agreement: any outcome, if both sign it.</li>
+  </ul>
+</section>
+
+<!-- 03 · COLLATERAL -->
+<section class="doc" id="garanzia" aria-labelledby="h-garanzia">
+  <p class="doc-label">03 &mdash; <strong>The contract</strong></p>
+  <h2 class="doc-h" id="h-garanzia">The collateral.</h2>
+  <p class="doc-lede">It is what the borrower puts at the lender's disposal. During the loan it sits in nobody's wallet.</p>
+  <p>Usually it is L&#8209;BTC, that is bitcoin on the Liquid network, 1:1 with BTC through the peg. It can also be another asset issued on Liquid: the chapter <a href="#asset">Assets and tokenization</a> covers that.</p>
+  <p>For the whole term of the loan it sits in the covenant. It never passes through a Templar wallet, nor through the lender's.</p>
+
+  <h3 class="doc-h3" id="garanzia-prezzo">No oracle, no liquidation</h3>
+  <p>The price is not part of the contract: if it drops, the loan goes on and only the deadline and the installments count. The design Templar starts from leaves the oracle out on purpose, so as not to add one more party to trust.</p>
+  <p>The loan is non-recourse: if at the deadline the collateral is worth less than the debt, the lender takes the collateral and can't ask for more.</p>
+
+  <h3 class="doc-h3" id="garanzia-quanto">From 150% up</h3>
+  <p>The collateral is worth at least 150% of the loan, and there is no maximum: the proposal asks for as much as it likes, and the borrower chooses whether to accept it. With no oracle and no liquidation, this margin is what protects the lender: at 150% the price can fall by a third before the collateral is worth less than the loan. In the example it is worth twice as much, 200%: 1&nbsp;L&#8209;BTC at 80,000&nbsp;USDt for 40,000 lent.</p>
+
+  <h3 class="doc-h3" id="garanzia-crollo">Who loses if the price crashes</h3>
+  <p>The loan carries on, because there is no oracle. Bob only loses if the collateral ends up worth less than the debt and Alice doesn't pay. Alice can still pay and get her collateral back, or not pay and leave it to Bob.</p>
+
+  <h3 class="doc-h3" id="garanzia-esiti">How it ends</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Outcome</th><th>What happens to the collateral</th></tr></thead>
+    <tbody>
+      <tr><td>Repaid in full</td><td>All of it goes back to the borrower, in the same transaction as the payment.</td></tr>
+      <tr><td>Deadline passed, not repaid</td><td>The lender takes it.</td></tr>
+      <tr><td>Some installments paid, then nothing</td><td>The lender takes the part that covers the remaining debt plus the penalty. The rest goes back to the borrower.</td></tr>
+      <tr><td>A unique asset, quantity 1</td><td>It can't be split: if the loan is not repaid, all of it goes to the lender.</td></tr>
+      <tr><td>Closed by agreement</td><td>Any outcome both sign.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The deadline is a block height and there is no extension: from the first block after it, the lender can take the collateral.</p>
+
+  <h3 class="doc-h3" id="garanzia-durante">Halfway through</h3>
+  <p>Collateral can't be added or withdrawn while the loan is open. To change it, the two sides close the contract by agreement and open a new one.</p>
+</section>
+
+<!-- 04 · COVENANT — plain words first, then the opcodes, the two paths, fees, control assets, limits -->
+<section class="doc" id="covenant" aria-labelledby="h-covenant">
+  <p class="doc-label">04 &mdash; <strong>The contract</strong></p>
+  <h2 class="doc-h" id="h-covenant">The covenant.</h2>
+  <p class="doc-lede">A script on the Liquid network that accepts only the transactions written in the contract.</p>
+  <p>Think of a safe with the list of its only possible exits written inside: &ldquo;installment paid, a new safe with less debt&rdquo;, &ldquo;all paid, the collateral goes back to Alice&rdquo;, &ldquo;deadline passed, the collateral goes to Bob&rdquo;. The network rejects any other transaction. Liquid's nodes check the rules, not Templar.</p>
+
+  <h3 class="doc-h3" id="covenant-come">How it works</h3>
+  <ol class="doc-steps">
+    <li><b>Every possible transaction is worked out.</b> Before opening, a template is prepared for each state of the contract. The outputs of each template are hashed with SHA&#8209;256, and the hashes go into the script.</li>
+    <li><b>The spender splits the outputs in two.</b> In the spending data (the witness) they put the fixed part, which must match that hash, and a free part: the network fee and possibly an address chosen at the time.</li>
+    <li><b><code>OP_CAT</code> rebuilds the message.</b> The script checks the hash of the fixed part, then joins it to the free part and rebuilds the message that a transaction's signature covers.</li>
+    <li><b>One signature, two checks.</b> <code>OP_CHECKSIGFROMSTACKVERIFY</code> checks a signature on that rebuilt message. Then the same signature goes to <code>OP_CHECKSIG</code>, which checks it against the real transaction. If it passes both times, the real transaction is exactly the template. The key used is public: here the signature authorizes nobody, it only serves to compare.</li>
+    <li><b><code>OP_CHECKLOCKTIMEVERIFY</code> counts the blocks.</b> It opens the lender's path only after a given block height, that is after the deadline.</li>
+  </ol>
+
+  <h3 class="doc-h3" id="covenant-strade">Two paths</h3>
+  <p>The contract moves in two directions, one for each side.</p>
+  <ul class="doc-list">
+    <li>The borrower moves it sideways: pays an installment and the covenant opens a new one with less debt, or repays everything early. The borrower does it alone.</li>
+    <li>The lender moves it down: when a period ends without an installment, the lender takes the contract to the &ldquo;late&rdquo; state, where the next installment costs more. At the end the lender can take the collateral.</li>
+  </ul>
+  <p>When a period ends, the network can't cancel the old state by itself. That's why the lender makes the late step, and a timelock stops the lender from making it early.</p>
+
+  <h3 class="doc-h3" id="covenant-rete">The network fee is chosen at sending</h3>
+  <p>The network fee sits in the free part of the outputs, so it is set when the transaction goes out. Nobody has to guess it weeks ahead, and the sender can raise it if the network is busy.</p>
+
+  <h3 class="doc-h3" id="covenant-control">Control assets: transferable positions</h3>
+  <p>At opening each side receives a control asset: a unique asset, quantity 1, needed to move its side of the contract. Whoever holds it controls that side.</p>
+  <p>A position can therefore be sold without touching the collateral. That is the basis for a secondary market in loans, which for now remains an idea for the future.</p>
+
+  <h3 class="doc-h3" id="covenant-prova">Tested before signing</h3>
+  <p>Every transaction of the contract can be tested in advance, even offline. Anyone who wants to can check every state before signing.</p>
+
+  <h3 class="doc-h3" id="covenant-limiti">The limits</h3>
+  <ul class="doc-list">
+    <li>Little room: each script element can hold at most 520&nbsp;bytes, so a covenant can hide only a few outputs.</li>
+    <li>Pinning: if a contract transaction goes out with too low a fee, someone can stop it from being raised and keep it stuck waiting.</li>
+    <li>A shared key: for the hashes to match with amounts hidden, the two sides share a key that the masking of amounts comes from. Sometimes a small extra transaction is needed before paying an installment.</li>
+    <li>No price: the covenant doesn't watch the market. The lender has no margin call to protect them and chooses how much collateral to ask for, from 150% of the loan up.</li>
+  </ul>
+  <div class="callout is-warn"><p><b>In the alpha.</b> Today's contract is a 2&#8209;of&#8209;2, with a branch that opens the lender's path after the deadline (<code>OP_CHECKLOCKTIMEVERIFY</code>). Repaying also needs the lender's signature. The covenant described here is in progress.</p></div>
+
+  <p class="doc-src"><span>Source: <i>Asset-Based Lending smart contract for Liquid Network</i>, Rugged Bytes, 2020</span><a class="gh" href="https://ruggedbytes.com/articles/ll/" rel="noopener">Read the article</a></p>
+</section>
+
+<!-- 05 · RATE — parameters, formulas, the worked example -->
+<section class="doc pd-wide" id="rate" aria-labelledby="h-rate">
+  <p class="doc-label">05 &mdash; <strong>The contract</strong></p>
+  <h2 class="doc-h" id="h-rate">Installments.</h2>
+  <p class="doc-lede">The covenant is programmable, so repayment can be split into parts. Each part lowers the debt.</p>
+  <p>Each installment paid is a transaction that closes the covenant and opens a new one with less debt. The borrower pays it alone: the covenant accepts an installment only if it goes to the lender.</p>
+
+  <h3 class="doc-h3" id="rate-parametri">The parameters</h3>
+  <p>The lender writes them in the proposal, except the last two, which change as the contract goes on.</p>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Symbol</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td><code>P</code></td><td>The loan: 40,000&nbsp;USDt in the example.</td></tr>
+      <tr><td><code>C</code></td><td>The collateral: 1&nbsp;L&#8209;BTC.</td></tr>
+      <tr><td><code>N</code></td><td>How many installments: 4.</td></tr>
+      <tr><td><code>M</code></td><td>How many installments missed in a row make the borrower lose the collateral.</td></tr>
+      <tr><td><code>R<sub>D</sub></code></td><td>The rate of each installment, on the debt still open.</td></tr>
+      <tr><td><code>R<sub>E</sub></code></td><td>The surcharge for repaying everything early.</td></tr>
+      <tr><td><code>R<sub>C</sub></code></td><td>The penalty on the collateral, if the loan is not repaid.</td></tr>
+      <tr><td><code>R<sub>L(1)</sub> &hellip; R<sub>L(M&minus;1)</sub></code></td><td>The surcharges for lateness: the first with one missed installment, the second with two in a row, and so on.</td></tr>
+      <tr><td><code>B</code></td><td>The debt still open.</td></tr>
+      <tr><td><code>m</code></td><td>The installments missed in a row right now.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="rate-formule">The formulas</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Formula</th><th>What it computes</th></tr></thead>
+    <tbody>
+      <tr><td><code>F<sub>P</sub> = P &divide; N</code></td><td>The principal part of each installment.</td></tr>
+      <tr><td><code>D = min(F<sub>P</sub> &middot; (m + 1), B)</code></td><td>The principal due now: one part, plus the missed ones.</td></tr>
+      <tr><td><code>L = min(F<sub>P</sub> &middot; m, B)</code></td><td>The principal that is late.</td></tr>
+      <tr><td><code>A<sub>reg</sub> = D + B &middot; R<sub>D</sub> + L &middot; R<sub>L(m)</sub></code></td><td>The installment: the principal due, the interest on the debt, the surcharge on what is late.</td></tr>
+      <tr><td><code>A<sub>early</sub> = B + B &middot; R<sub>D</sub> + (B &minus; D) &middot; R<sub>E</sub> + L &middot; R<sub>L(m)</sub></code></td><td>The early repayment of the whole debt.</td></tr>
+      <tr><td><code>A<sub>penalty</sub> = max(B, A<sub>reg</sub>) &middot; (1 + R<sub>C</sub>)</code></td><td>What the debt is worth if the loan is not repaid, penalty included.</td></tr>
+      <tr><td><code>C<sub>forfeit</sub> = max(C<sub>uncond</sub>, min(C, C &middot; A<sub>penalty</sub> &divide; P))</code></td><td>The part of the collateral that goes to the lender. The rest goes back to the borrower.</td></tr>
+    </tbody>
+  </table></div>
+  <p><code>C<sub>uncond</sub></code> is the part of the collateral that, if the contract provides for it, goes to the lender in any case when the loan is not repaid. Computed amounts are rounded down.</p>
+
+  <h3 class="doc-h3" id="rate-esempio">The example: 40,000&nbsp;USDt in 4&nbsp;installments</h3>
+  <p>With <code>N = M = 4</code> and <code>R<sub>D</sub></code> at 1% per period. The proposal's 2.5% is the total cost of the loan, 1,000&nbsp;USDt: split over four installments, it comes to 1% of the debt still open in each period.</p>
+  <div class="dtable-wrap"><table class="dtable pd-num">
+    <thead><tr><th>Installment</th><th>By block</th><th>Principal</th><th>Interest</th><th>To pay</th><th>Debt after</th></tr></thead>
+    <tbody>
+      <tr><td>Installment 1</td><td class="pd-n">10,800</td><td class="pd-n">10,000</td><td class="pd-n">400</td><td class="pd-n">10,400</td><td class="pd-n">30,000</td></tr>
+      <tr><td>Installment 2</td><td class="pd-n">21,600</td><td class="pd-n">10,000</td><td class="pd-n">300</td><td class="pd-n">10,300</td><td class="pd-n">20,000</td></tr>
+      <tr><td>Installment 3</td><td class="pd-n">32,400</td><td class="pd-n">10,000</td><td class="pd-n">200</td><td class="pd-n">10,200</td><td class="pd-n">10,000</td></tr>
+      <tr><td>Installment 4</td><td class="pd-n">43,200</td><td class="pd-n">10,000</td><td class="pd-n">100</td><td class="pd-n">10,100</td><td class="pd-n">0</td></tr>
+      <tr class="pd-total"><td>In all</td><td class="pd-n">&nbsp;</td><td class="pd-n">40,000</td><td class="pd-n">1,000</td><td class="pd-n">41,000</td><td class="pd-n">&nbsp;</td></tr>
+    </tbody>
+  </table></div>
+  <p>Amounts in USDt. With the last installment the L&#8209;BTC goes back to Alice.</p>
+
+  <h3 class="doc-h3" id="rate-salta">If an installment is missed</h3>
+  <p>At the end of the period the lender moves the contract to the late state, and the next installment costs more.</p>
+  <p>Say Alice pays the first installment and misses the second. At the third she owes two parts of principal, 20,000&nbsp;USDt, plus 1% of the 30,000 still open, plus the surcharge <code>R<sub>L(1)</sub></code> on the 10,000 that are late. The lender chooses the value of <code>R<sub>L(1)</sub></code> in the proposal.</p>
+  <p>After <code>M</code> installments missed in a row, or at the end of the contract, the lender takes the part of the collateral that covers the remaining debt plus the penalty. The rest goes back to the borrower.</p>
+
+  <h3 class="doc-h3" id="rate-prima">Paying early</h3>
+  <p>The borrower can repay everything before the deadline. They pay the debt still open, the interest for the period and the surcharge <code>R<sub>E</sub></code> on the principal not yet due. Merging two nearby installments doesn't save interest.</p>
+  <div class="callout is-warn"><p><b>In the alpha.</b> Templar records the installments in its database, and only the last one unlocks the collateral. A missed installment is flagged by hand. Installments enforced by the covenant are in progress.</p></div>
+
+  <p class="doc-src"><span>Source: <i>Asset-Based Lending smart contract for Liquid Network</i>, Rugged Bytes, 2020, the variant with partial repayments</span><a class="gh" href="https://ruggedbytes.com/articles/ll/" rel="noopener">Read the article</a></p>
+</section>
+
+<!-- 06 · COMMISSIONI — the four costs, then the business model -->
+<section class="doc" id="commissioni" aria-labelledby="h-commissioni">
+  <p class="doc-label">06 &mdash; <strong>Money and data</strong></p>
+  <h2 class="doc-h" id="h-commissioni">Fees and revenue.</h2>
+  <p class="doc-lede">Every cost is written in the proposal: whoever accepts reads it before signing, and afterwards it doesn't change.</p>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Item</th><th>Who pays, who receives</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td>Interest</td><td>The borrower to the lender, in USDt.</td><td>At each installment, or at repayment.</td></tr>
+      <tr><td>Opening fee</td><td>The borrower to the lender, in the collateral asset (L&#8209;BTC).</td><td>At opening.</td></tr>
+      <tr><td>Templar's fee</td><td>The proposal says who pays it. Templar receives it.</td><td>At opening, when Templar joins the signatures.</td></tr>
+      <tr><td>Network fee</td><td>The borrower, or the lender if they take the collateral. Liquid's signers receive it.</td><td>At every transaction.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="commissioni-interessi">Interest</h3>
+  <p>The lender sets the rate, and it is fixed for the whole term: it is not an annual rate and doesn't grow with the days. In the example, 40,000&nbsp;USDt at 2.5% for 30&nbsp;days comes to 1,000&nbsp;USDt. With installments it is paid on the debt still open.</p>
+
+  <h3 class="doc-h3" id="commissioni-apertura">Opening fee</h3>
+  <p>It goes to the lender in the same transaction that opens the loan, outside the contract, and stays with them even if repayment comes the next day. Whoever publishes the proposal sets it, and it can be zero.</p>
+
+  <h3 class="doc-h3" id="commissioni-templar">Templar's fee</h3>
+  <p>Templar takes it in the transaction that opens the contract, when it joins the signatures. The proposal states how much it is and who pays it, and whoever accepts reads both before signing. Templar takes nothing more on installments or repayment.</p>
+  <p>The percentage has not been set yet.</p>
+  <div class="callout is-warn"><p><b>In the alpha.</b> Today Templar's fee is a share of the interest, paid at repayment and set to zero. Moving it to the opening is in progress.</p></div>
+
+  <h3 class="doc-h3" id="commissioni-rete">Network fees</h3>
+  <p>They cost a few cents in L&#8209;BTC. The borrower pays them at opening and at each installment, and the lender if they take the collateral. They are chosen when the transaction is sent.</p>
+
+  <h3 class="doc-h3" id="commissioni-modello">How Templar earns</h3>
+  <p>Templar earns a fee on each contract it matches and joins. It lends none of its own money and never holds the funds, so an unpaid loan costs it nothing and earns it nothing. Its revenue grows with the number of contracts.</p>
+  <p>In return for the fee, Templar:</p>
+  <ul class="doc-list">
+    <li>keeps the orderbook, where supply and demand meet;</li>
+    <li>prepares the transactions to sign for each state of the contract;</li>
+    <li>joins the signatures and sends the transactions to the network;</li>
+    <li>follows the contract until it closes.</li>
+  </ul>
+  <p>The lender earns the interest. The borrower gets dollars without selling.</p>
+</section>
+
+<!-- 07 · RISERVATEZZA -->
+<section class="doc" id="riservatezza" aria-labelledby="h-riservatezza">
+  <p class="doc-label">07 &mdash; <strong>Money and data</strong></p>
+  <h2 class="doc-h" id="h-riservatezza">Privacy.</h2>
+  <p class="doc-lede">On Liquid, anyone watching the network sees neither the amounts nor which asset is moving.</p>
+  <p>Liquid uses confidential transactions: amounts and assets stay hidden from anyone without the keys to see them. The contract can still be enforced, because the two sides hide the amounts in a predictable way, with a shared key, and the covenant's hashes still match.</p>
+
+  <h3 class="doc-h3" id="riservatezza-chi">Who sees what</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Who</th><th>What they see</th></tr></thead>
+    <tbody>
+      <tr><td>Anyone watching the network</td><td>That a transaction happened. Not the amounts, not the assets.</td></tr>
+      <tr><td>The lender and the borrower</td><td>Their contract, in full.</td></tr>
+      <tr><td>Templar</td><td>Amounts and assets, because it prepares and joins the transactions.</td></tr>
+      <tr><td>Anyone using the site</td><td>The open proposals in the orderbook.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="riservatezza-documenti">Documents</h3>
+  <p>Today the app asks for no documents, and there is no account to open.</p>
+  <div class="callout is-warn"><p><b>In the alpha.</b> With the test wallet held by the site, the loan terms end up readable on the network. With Templar Wallet they don't.</p></div>
+</section>
+
+<!-- 08 · ASSET — any Liquid pair, tokenization, caveats (no issuer names) -->
+<section class="doc" id="asset" aria-labelledby="h-asset">
+  <p class="doc-label">08 &mdash; <strong>Money and data</strong></p>
+  <h2 class="doc-h" id="h-asset">Assets and tokenization.</h2>
+  <p class="doc-lede">The contract works with any pair of assets issued on Liquid: one is lent, another goes in as collateral.</p>
+  <p>Today the app uses L&#8209;BTC as collateral and USDt as the loan, both on the test network.</p>
+
+  <h3 class="doc-h3" id="asset-tokenizzazione">What tokenizing means</h3>
+  <p>On Liquid anyone can issue an asset: a stablecoin, a bond, units or shares of a company. An issued asset moves like L&#8209;BTC, so it can sit in a covenant as collateral. For example, tokenized shares instead of L&#8209;BTC.</p>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Kind</th><th>Example</th><th>As collateral</th></tr></thead>
+    <tbody>
+      <tr><td>Bitcoin</td><td>L&#8209;BTC</td><td>Today's case.</td></tr>
+      <tr><td>Digital dollars</td><td>USDt</td><td>Usually the asset that is lent.</td></tr>
+      <tr><td>Tokenized securities</td><td>Shares, bonds</td><td>Possible in the design, with the caveats below.</td></tr>
+      <tr><td>Unique items</td><td>An asset with quantity 1</td><td>It can't be split: if the loan is not repaid, all of it goes to the lender.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="asset-cautele">Caveats</h3>
+  <ul class="doc-list">
+    <li>Many regulated securities on Liquid can move only with their issuer's permission. Whether a covenant can hold them still has to be checked.</li>
+    <li>Tokenized shares and bonds are financial instruments and follow their own rules, different from those for crypto.</li>
+    <li>The covenant doesn't watch the price: with an asset that swings a lot, the lender has to ask for more collateral, well above 150%.</li>
+    <li>The alpha's engine already accepts other assets; the interface doesn't yet.</li>
+  </ul>
+  <p>Here tokenization is something the protocol makes possible. Templar does not issue securities and does not offer any.</p>
+</section>
+
+<!-- 09 · CONFRONTO — categories only, no names; overview, then every cell's small print -->
+<section class="doc pd-wide" id="confronto" aria-labelledby="h-confronto">
+  <p class="doc-label">09 &mdash; <strong>Context</strong></p>
+  <h2 class="doc-h" id="h-confronto">Four ways to borrow against bitcoin.</h2>
+  <p class="doc-lede">If you hold bitcoin and want dollars without selling it, today you can leave it in the custody of a bank or a lender, turn it into a token on another blockchain, or lock it in a multisig where the platform also holds a key. In all three cases, if the price drops, the collateral can be sold. With Templar it sits in a covenant on the Liquid network, and the price does not close the loan.</p>
+
+  <h3 class="doc-h3" id="confronto-strade">The four ways</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Way</th><th>How it works</th></tr></thead>
+    <tbody>
+      <tr><td>Templar</td><td>A contract between two people, on the Liquid network.</td></tr>
+      <tr><td>Multisig oracles</td><td>A multisig on the Bitcoin network, with the price supplied by the platform.</td></tr>
+      <tr><td>Other blockchains</td><td>Bitcoin turned into a token, inside a lending pool.</td></tr>
+      <tr><td>Banks</td><td>Banks and lenders, with the collateral in custody.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The comparison is by category: within each one, platforms differ in the details.</p>
+
+  <h3 class="doc-h3" id="confronto-tabella">In one table</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Question</th><th class="pd-us">Templar</th><th>Multisig oracles</th><th>Other blockchains</th><th>Banks</th></tr></thead>
+    <tbody>
+      <tr><td>Bitcoin<span class="pd-q">which bitcoin, and where the collateral sits</span></td><td class="pd-us">L&#8209;BTC, in a covenant</td><td>Real BTC, in a multisig</td><td>A token instead of BTC</td><td>In the lender's custody</td></tr>
+      <tr><td>Stablecoin<span class="pd-q">what the loan is paid in</span></td><td class="pd-us">USDt on Liquid</td><td>Stablecoins on several networks, or euros</td><td>A stablecoin on the same chain</td><td>Dollars or euros in the account</td></tr>
+      <tr><td>Trust<span class="pd-q">who you have to trust</span></td><td class="pd-us">No custodian, no oracle</td><td>The platform and its oracle</td><td>Custodian, oracle and governance</td><td>The lender and its custodian</td></tr>
+      <tr><td>Privacy<span class="pd-q">who can see the loan</span></td><td class="pd-us">Amounts hidden on the network</td><td>Public address</td><td>All public</td><td>Verified identity</td></tr>
+      <tr><td>Term<span class="pd-q">how long it runs, and what ends it</span></td><td class="pd-us">Fixed in blocks, no margin call</td><td>Fixed, with margin calls</td><td>Open-ended, variable rate</td><td>By contract, with margin calls</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout is-warn"><p><b>The Templar column describes the full protocol.</b> Today's alpha uses a 2&#8209;of&#8209;2 contract: <a href="#alpha">Today's alpha</a> explains it.</p></div>
+
+  <h3 class="doc-h3" id="confronto-bitcoin">Bitcoin: which bitcoin, and where the collateral sits</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Way</th><th>The detail</th></tr></thead>
+    <tbody>
+      <tr><td>Templar</td><td>Bitcoin on the Liquid network, 1:1 with the BTC held by the Liquid federation. It leaves the covenant only through the transactions written at opening: the borrower by paying, the lender after the deadline. Never Templar.</td></tr>
+      <tr><td>Multisig oracles</td><td>On the Bitcoin network, one address per loan. Moving it takes several signatures, and one of the keys always belongs to the platform.</td></tr>
+      <tr><td>Other blockchains</td><td>A custodian or a group of signers holds the real BTC. The token stays in the lending contract as long as the price holds.</td></tr>
+      <tr><td>Banks</td><td>The lender holds it, or a custodian does on its behalf, and sometimes uses it in turn as collateral with whoever funds the lender.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="confronto-stablecoin">Stablecoin: what the loan is paid in</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Way</th><th>The detail</th></tr></thead>
+    <tbody>
+      <tr><td>Templar</td><td>USDt digital dollars, on the Liquid network. The contract works with any asset issued on Liquid.</td></tr>
+      <tr><td>Multisig oracles</td><td>USDt and USDC on various blockchains, Liquid included. Some platforms also pay in euros or dollars by bank transfer.</td></tr>
+      <tr><td>Other blockchains</td><td>The loan is a stablecoin taken from the pool, USDC for example, on the same blockchain as the token.</td></tr>
+      <tr><td>Banks</td><td>The loan lands in a bank account. Some crypto lenders also pay in stablecoins.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="confronto-fiducia">Trust: who you have to trust</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Way</th><th>The detail</th></tr></thead>
+    <tbody>
+      <tr><td>Templar</td><td>What remains is trust in the Liquid federation, which holds the BTC and signs the blocks, in the stablecoin's issuer and in the covenant's code, which the nodes check. Templar keeps the orderbook and joins the signatures, but has no path of its own to move the collateral.</td></tr>
+      <tr><td>Multisig oracles</td><td>The platform supplies the price, from an average of exchanges. Below a threshold it liquidates the collateral with its key and a second signature.</td></tr>
+      <tr><td>Other blockchains</td><td>The token's custodian, the price oracle, the pool's code and whoever can change its parameters.</td></tr>
+      <tr><td>Banks</td><td>Their soundness, and what they do with the collateral. In 2022 several crypto lenders went bankrupt holding their clients' funds.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="confronto-privacy">Privacy: who can see the loan</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Way</th><th>The detail</th></tr></thead>
+    <tbody>
+      <tr><td>Templar</td><td>With confidential transactions, anyone watching the network sees neither amounts nor assets. Templar, which prepares the transactions, does see them. Today the app asks for no documents.</td></tr>
+      <tr><td>Multisig oracles</td><td>The multisig is visible on the Bitcoin network, amount included. Documents depend on the platform: some ask for none, others do.</td></tr>
+      <tr><td>Other blockchains</td><td>Collateral, debt and liquidation threshold are visible on the chain. The contract asks for no documents; the exchange you go through usually does.</td></tr>
+      <tr><td>Banks</td><td>The lender asks for documents and personal data, and keeps them.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="confronto-durata">Term: how long it runs, and what ends it</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Way</th><th>The detail</th></tr></thead>
+    <tbody>
+      <tr><td>Templar</td><td>For example 43,200&nbsp;blocks, about 30&nbsp;days, installments too, at a fixed rate. The deadline and missed installments end it, not the price. Early repayment is possible, on the contract's terms.</td></tr>
+      <tr><td>Multisig oracles</td><td>Usually one to 24&nbsp;months. If the price drops, warnings arrive, and at a threshold the collateral goes to the lender.</td></tr>
+      <tr><td>Other blockchains</td><td>No deadline, and the rate follows the pool. If the price falls below a threshold, anyone can liquidate the collateral and the borrower pays a penalty.</td></tr>
+      <tr><td>Banks</td><td>For example 12&nbsp;months. If the price drops, the lender asks for more collateral, then sells it.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="confronto-note">To read alongside the table</h3>
+  <ul class="doc-list">
+    <li>L&#8209;BTC is not BTC on the Bitcoin network: it depends on the Liquid federation, a point of trust that a multisig on Bitcoin doesn't have.</li>
+    <li>Some multisig platforms also pay out in USDt on Liquid. The difference is where the collateral stays.</li>
+    <li>Hidden amounts apply to anyone watching the network. Templar, which prepares the transactions, sees them.</li>
+    <li>Repaying early can cost a surcharge, if the proposal sets one.</li>
+    <li>Today, in the alpha, repaying also needs the lender's signature.</li>
+  </ul>
+  <p class="doc-src"><span>Sources: the public documentation of platforms in each category, read on 27&nbsp;September 2026. The comparison names no one.</span></p>
+</section>
+
+<!-- 10 · SICUREZZA — who can move what, what the site sees, the two ways to sign, if the site closes, risks, code -->
+<section class="doc" id="sicurezza" aria-labelledby="h-sicurezza">
+  <p class="doc-label">10 &mdash; <strong>Context</strong></p>
+  <h2 class="doc-h" id="h-sicurezza">Who controls what.</h2>
+  <p class="doc-lede">Who can move the collateral, what the site sees, how signing works, what happens if the site shuts down and which risks remain.</p>
+
+  <h3 class="doc-h3" id="sicurezza-bitcoin">Who can move the collateral</h3>
+  <p>Only as the contract says: the borrower by paying, the lender after the deadline. The collateral sits in a covenant on the Liquid network, which accepts only the transactions written at opening: the installments and the repayment, which the borrower pays alone, and after the deadline the lender's path. Templar has no path of its own, and Liquid's nodes check the rules.</p>
+  <p>Today's alpha uses a simpler 2&#8209;of&#8209;2 contract: <a href="#alpha">Today's alpha</a> explains it.</p>
+
+  <h3 class="doc-h3" id="sicurezza-sito">What the site sees</h3>
+  <p>Templar prepares every transaction and, once all the signatures are in, joins them and sends it to the network. With Templar Wallet connected the site never gets the seed (the recovery words) or any other secret key: it cannot sign for anyone.</p>
+  <div class="pd-pair">
+    <div class="callout is-ok"><p><b>The wallet shares</b></p>
+      <ul class="doc-list">
+        <li>A read-only copy of the wallet (the &ldquo;watch&#8209;only descriptor&rdquo;): the site sees addresses, balances and transactions.</li>
+        <li>The public key for contracts: Templar uses it to write each contract, and nothing can be spent with it.</li>
+      </ul>
+    </div>
+    <div class="callout"><p><b>Never shares</b></p>
+      <ul class="doc-list">
+        <li>The seed or the private keys.</li>
+        <li>The wallet's password or PIN.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="doc-h3" id="sicurezza-firma">Two ways to sign</h3>
+  <p>The app accepts Templar Wallet and, for trying things out, a test wallet. What changes is who holds the keys.</p>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th><span class="sr-only">Item</span></th><th>Templar Wallet</th><th>Test wallet</th></tr></thead>
+    <tbody>
+      <tr><td>Keys</td><td>On your computer. The site gets a read-only copy.</td><td>The site holds them: you bring the 12 or 24 words of a test wallet, or the app creates one.</td></tr>
+      <tr><td>Signing</td><td>The request arrives as a <code>templar://</code> link or as a QR code. The wallet checks amounts and addresses again, then you sign.</td><td>The site signs for you.</td></tr>
+      <tr><td>Network</td><td>The test network today. It is the wallet meant for real use.</td><td>Test network only, with coins that have no value.</td></tr>
+      <tr><td>Where</td><td>macOS, Windows and Linux. Signing on Android comes later.</td><td>In the browser, nothing to install.</td></tr>
+    </tbody>
+  </table></div>
+  <p>A signing request stays valid for 15&nbsp;minutes: if it expires, nothing moves. With the test wallet the loan terms end up readable on the network.</p>
+  <p>How to connect Templar Wallet is in the <a href="/en/wallet/docs/#protocollo">wallet documentation</a>.</p>
+
+  <h3 class="doc-h3" id="sicurezza-chiude">If the site shuts down</h3>
+  <p>The covenant lives on the Liquid network, outside Templar's servers, and the planned transactions are written at opening: the borrower can still pay, and after the deadline the lender can still take the collateral.</p>
+  <p>In today's alpha, though, the site prepares those transactions. Every loan has a recovery file meant to do without it, and no wallet can read it yet.</p>
+
+  <h3 class="doc-h3" id="sicurezza-rischi">The risks</h3>
+  <ul class="doc-list">
+    <li>The borrower can lose all the collateral by not repaying in time.</li>
+    <li>In the alpha the borrower can also lose it if the lender doesn't sign the repayment before the deadline.</li>
+    <li>The lender can end up with collateral worth less than the loan, because the price doesn't close the contract.</li>
+    <li>L&#8209;BTC depends on the Liquid federation, and digital dollars on whoever issues them.</li>
+    <li>The software has not been audited and may contain bugs.</li>
+  </ul>
+
+  <h3 class="doc-h3" id="sicurezza-codice">The code</h3>
+  <p>Templar Wallet's code, including its side of the link with the site, is open source under the MIT licence: <a href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener">it's on GitHub</a>. The protocol and site code is not public yet.</p>
+</section>
+
+<!-- 11 · ALPHA — design vs alpha (protocollo.md §10), in plain words -->
+<section class="doc" id="alpha" aria-labelledby="h-alpha">
+  <p class="doc-label">11 &mdash; <strong>Context</strong></p>
+  <h2 class="doc-h" id="h-alpha">Today's alpha.</h2>
+  <p class="doc-lede">This documentation describes the full protocol. Here is what the alpha already does, and what is missing.</p>
+  <div class="callout is-warn"><p><b>Alpha.</b> Templar runs on the test network only, with coins that have no value. Anyone who uses it does so at their own risk.</p></div>
+
+  <h3 class="doc-h3" id="alpha-oggi">What works today</h3>
+  <ul class="doc-list">
+    <li>Proposals in the orderbook, with a rate fixed for the term. Both lenders and borrowers can publish.</li>
+    <li>A 2&#8209;of&#8209;2 contract with the deadline in blocks: after the deadline the lender can take the collateral.</li>
+    <li>Templar joins the signatures, hides amounts and assets and sends the transaction.</li>
+    <li>Test L&#8209;BTC and USDt.</li>
+    <li>Signing with Templar Wallet on a computer, or with a test wallet held by the site.</li>
+  </ul>
+
+  <h3 class="doc-h3" id="alpha-tabella">Design and alpha, piece by piece</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Piece</th><th>The design</th><th>The alpha today</th></tr></thead>
+    <tbody>
+      <tr><td>Network</td><td>Liquid.</td><td>Test network only (testnet and regtest). The main network is not supported.</td></tr>
+      <tr><td>Contract on the collateral</td><td>A covenant with <code>OP_CHECKSIGFROMSTACK</code> and <code>OP_CAT</code>.</td><td>2&#8209;of&#8209;2, plus the lender's path after the deadline.</td></tr>
+      <tr><td>Repayment</td><td>The borrower pays alone, and the covenant forces the payment to the lender.</td><td>It also needs the lender's signature.</td></tr>
+      <tr><td>Installments</td><td>Enforced by the covenant.</td><td>Recorded in Templar's database. Only the last one unlocks the collateral, and a missed installment is flagged by hand.</td></tr>
+      <tr><td>Minimum collateral</td><td>At least 150% of the loan, no maximum.</td><td>Not checked yet: what counts is what the proposal says, and whoever accepts checks it themselves.</td></tr>
+      <tr><td>Who publishes</td><td>The lender.</td><td>Both: a loan offer or a loan request.</td></tr>
+      <tr><td>Rate</td><td>In the proposal.</td><td>Yes, fixed for the term.</td></tr>
+      <tr><td>Joining signatures and sending</td><td>Templar.</td><td>Yes.</td></tr>
+      <tr><td>Privacy</td><td>Amounts and assets hidden.</td><td>Yes, Templar hides the amounts. With the test wallet the loan terms can be read on the network.</td></tr>
+      <tr><td>Templar's fee</td><td>At opening.</td><td>A share of the interest at repayment, zero today.</td></tr>
+      <tr><td>Assets</td><td>Any Liquid asset.</td><td>The engine, yes. The interface, only test L&#8209;BTC and USDt.</td></tr>
+      <tr><td>Transferable positions</td><td>With control assets.</td><td>The tokens are issued, but they can't be transferred and aren't tied to the script.</td></tr>
+      <tr><td>Signing</td><td>The user's own wallet.</td><td>Templar Wallet on a computer, or a test wallet held by the site.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="alpha-sviluppo">In progress</h3>
+  <ul class="doc-list">
+    <li>The covenant (<code>OP_CHECKSIGFROMSTACK</code> and <code>OP_CAT</code>) in place of the 2&#8209;of&#8209;2.</li>
+    <li>Installments enforced by the covenant.</li>
+    <li>The check on the minimum collateral, 150% of the loan.</li>
+    <li>Other Liquid assets as collateral.</li>
+    <li>Templar's fee at opening.</li>
+    <li>Transferable positions with control assets.</li>
+  </ul>
+</section>
+
+<!-- 12 · GLOSSARIO — grouped by theme, same order in both languages -->
+<section class="doc" id="glossario" aria-labelledby="h-glossario">
+  <p class="doc-label">12 &mdash; <strong>Help</strong></p>
+  <h2 class="doc-h" id="h-glossario">Glossary.</h2>
+  <p class="doc-lede">The words on this page, briefly explained.</p>
+
+  <h3 class="doc-h3" id="glossario-rete">The network and the coins</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Word</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Liquid</td><td>A network built alongside Bitcoin, with a block about every minute, issued assets and confidential transactions.</td></tr>
+      <tr><td>Federation</td><td>The group of signers that holds the pegged BTC and signs Liquid's blocks.</td></tr>
+      <tr><td>Peg</td><td>The 1:1 exchange between BTC and L&#8209;BTC. You enter and leave Liquid through the peg or through a swap service.</td></tr>
+      <tr><td>L&#8209;BTC</td><td>Bitcoin on the Liquid network, 1:1 with the BTC held by the federation.</td></tr>
+      <tr><td>Stablecoin</td><td>A digital coin that tracks the value of a currency, usually the dollar.</td></tr>
+      <tr><td>USDt</td><td>Digital dollars, Tether's stablecoin, here on the Liquid network.</td></tr>
+      <tr><td>Asset</td><td>Anything issued on Liquid: L&#8209;BTC, a stablecoin, a security, a unique item.</td></tr>
+      <tr><td>Tokenization</td><td>Issuing an asset on a network that stands for something else, a share or a bond for example.</td></tr>
+      <tr><td>Block</td><td>A group of transactions the network records together. Liquid adds one about every minute: 43,200&nbsp;blocks are about 30&nbsp;days.</td></tr>
+      <tr><td>Confidential transactions</td><td>Transactions where anyone watching the network sees neither amounts nor assets.</td></tr>
+      <tr><td>Network fee</td><td>The cost of a transaction, a few cents in L&#8209;BTC, paid to Liquid's signers.</td></tr>
+      <tr><td>Test network</td><td>A copy of the network with coins that have no value, for trying things out (testnet, regtest).</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="glossario-contratto">The contract</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Word</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Covenant</td><td>A script that accepts only certain transactions: the ones written in the contract.</td></tr>
+      <tr><td>PSET</td><td>A Liquid transaction still waiting for signatures, passed from one person to another. It is the Liquid version of Bitcoin's PSBT.</td></tr>
+      <tr><td>SIGHASH</td><td>The part of a signature that says what it covers. With <code>SIGHASH_ALL|ANYONECANPAY</code> it covers all the outputs and, among the inputs, only the signer's own.</td></tr>
+      <tr><td>Multisig</td><td>An address that needs several signatures to spend, 2 of 2 for example.</td></tr>
+      <tr><td>CLTV</td><td><code>OP_CHECKLOCKTIMEVERIFY</code>: keeps a path closed until a given block height.</td></tr>
+      <tr><td>OP_CAT and OP_CHECKSIGFROMSTACK</td><td>The two script commands that make the covenant possible: the first joins two pieces of data, the second checks a signature on any message.</td></tr>
+      <tr><td>Control asset</td><td>A unique asset, quantity 1, that controls one side of the contract. Whoever holds it can move that side.</td></tr>
+      <tr><td>Oracle</td><td>A service that brings outside data, such as a price, into a contract. Templar uses none.</td></tr>
+      <tr><td>Collateral</td><td>What the borrower locks in the covenant to cover the loan, usually L&#8209;BTC.</td></tr>
+      <tr><td>Over&#8209;collateralization</td><td>Collateral worth more than the loan. In Templar at least 150%, with no maximum: with no oracle, the margin is what protects the lender.</td></tr>
+      <tr><td>Margin call</td><td>A demand for more collateral when the price drops. Templar has none.</td></tr>
+      <tr><td>Liquidation</td><td>The forced sale of the collateral below a price threshold. Templar has none.</td></tr>
+      <tr><td>Non-recourse</td><td>If the loan is not repaid, the lender takes the collateral and can't ask for more. Templar's loans work this way.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3 class="doc-h3" id="glossario-mercato">The market and the wallet</h3>
+  <div class="dtable-wrap"><table class="dtable">
+    <thead><tr><th>Word</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td>Orderbook</td><td>The list of open proposals, sorted by rate.</td></tr>
+      <tr><td>Proposal</td><td>The terms of a loan written by whoever publishes it: amount, rate, term, collateral, installments, fees.</td></tr>
+      <tr><td>Maker</td><td>Whoever publishes the proposal. On this page, the lender.</td></tr>
+      <tr><td>Taker</td><td>Whoever accepts a proposal. On this page, the borrower.</td></tr>
+      <tr><td>Seed</td><td>A wallet's 12 or 24 recovery words. You never give them to anyone.</td></tr>
+      <tr><td>Watch&#8209;only</td><td>A read-only copy of the wallet: it shows addresses and balances, and can't spend.</td></tr>
+      <tr><td><code>templar://</code></td><td>The link the site uses to send Templar Wallet a signing request. It is valid for 15&nbsp;minutes.</td></tr>
+      <tr><td>Alpha</td><td>An early, incomplete version, for trying out.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 13 · FAQ — questions from users and from investors; each opens in place -->
+<section class="doc" id="faq" aria-labelledby="h-faq">
+  <p class="doc-label">13 &mdash; <strong>Help</strong></p>
+  <h2 class="doc-h" id="h-faq">Frequently asked questions.</h2>
+  <p class="doc-lede">For people who want to use Templar and for people evaluating it.</p>
+  <div class="pd-faq">
+    <details id="faq-oggi"><summary><span>Can I use it today?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>Not with real money. The alpha runs on the test network only, and the app is coming soon. Templar Wallet, on the other hand, you can already install on your computer and try with test coins, without signing up: <a href="/en/">the wallet page</a>.</p></div>
+    </details>
+    <details id="faq-prezzo"><summary><span>What happens if the price crashes?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>The loan carries on, because there is no oracle and nobody sells the collateral. The lender only loses if the collateral ends up worth less than the debt and the borrower doesn't pay. That's why the collateral is worth at least 150% of the loan.</p></div>
+    </details>
+    <details id="faq-collaterale"><summary><span>How much collateral is needed?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>At least 150% of the loan, and there is no maximum: the proposal asks for as much as it likes, and the borrower chooses whether to accept it. In the example Bob asks for 200%: 1&nbsp;L&#8209;BTC at 80,000&nbsp;USDt for 40,000 lent. In the alpha the minimum isn't checked yet: see <a href="#alpha-tabella">Today's alpha</a>.</p></div>
+    </details>
+    <details id="faq-templar"><summary><span>Can Templar take my collateral?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>In the design, no: the covenant accepts only the transactions written at opening, and none of them sends the collateral to Templar. In the alpha the contract is a 2&#8209;of&#8209;2 between the borrower and the lender. If you use the test wallet, though, the site holds the keys.</p></div>
+    </details>
+    <details id="faq-prima"><summary><span>Can I repay before the deadline?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>Yes. You pay the debt still open, the interest for the period and, if the proposal sets one, a surcharge on the part not yet due. The calculation is in the chapter <a href="#rate-prima">Installments</a>.</p></div>
+    </details>
+    <details id="faq-rata"><summary><span>What if I miss an installment?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>The next one costs more: it includes the missed part and a surcharge for lateness. After the number of installments missed in a row that the proposal sets, the lender takes the part of the collateral that covers the debt plus the penalty, and the rest comes back to you.</p></div>
+    </details>
+    <details id="faq-aggiungi"><summary><span>Can I add collateral, or take some out?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>No, not while the loan is open. To change it, you and the lender close the contract by agreement and open a new one.</p></div>
+    </details>
+    <details id="faq-tasso"><summary><span>Who sets the rate?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>The lender, in the proposal. The orderbook sorts proposals by rate and the borrower picks the one that suits them. The rate is fixed for the whole term and is not annual: the 2.5% in the example covers the 30&nbsp;days.</p></div>
+    </details>
+    <details id="faq-lbtc"><summary><span>Is L&#8209;BTC real bitcoin?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>It is bitcoin on the Liquid network, 1:1 with BTC held by the Liquid federation. You go from BTC to L&#8209;BTC and back through the peg or a swap service. Compared with BTC on the Bitcoin network there is one more point of trust: the federation.</p></div>
+    </details>
+    <details id="faq-liquid"><summary><span>Why Liquid?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>Because it has what the contract needs: the commands for covenants (<code>OP_CAT</code> and <code>OP_CHECKSIGFROMSTACK</code>), issued assets like USDt and confidential transactions. And a block about every minute, so deadlines can be counted in blocks quite precisely.</p></div>
+    </details>
+    <details id="faq-chiude"><summary><span>What happens to the loans if Templar shuts down?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>In the design the covenant stays on the Liquid network with its transactions already written: the borrower can pay, the lender can take the collateral after the deadline. In the alpha the site still prepares the transactions, and no wallet can read each loan's recovery file yet.</p></div>
+    </details>
+    <details id="faq-ricavi"><summary><span>How does Templar earn, and how much?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>With a fee at the opening of each contract it matches and joins. The proposal states how much it is and who pays it. The percentage has not been set yet. Templar lends none of its own money and doesn't hold the funds: the details are in <a href="#commissioni-modello">How Templar earns</a>.</p></div>
+    </details>
+    <details id="faq-licenza"><summary><span>Does it need a licence?</span><i class="pd-plus" aria-hidden="true"></i></summary>
+      <div class="pd-a"><p>Which rules apply has not been settled yet. Until a lawyer clears it up, Templar stays on the test network. This page describes a protocol in development: it is not an offer of financial services or an invitation to invest.</p></div>
+    </details>
+  </div>
+</section>
+
+  </article>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand foot-anim">
+      <a class="brand" href="/en/lend/">
+        <img class="brand-mark" src="../../assets/img/templar-cross.svg" alt="" width="26" height="26">
+        <span class="word">Templar Lend</span>
+      </a>
+      <p class="disclaimer">Templar Lend is software in development, for now meant for the test network only; anyone who uses it does so at their own risk. A loan carries real risks: the borrower can lose all the collateral by missing the deadline, or, in today's alpha, if the lender won't sign the repayment before it, and the lender can end up with collateral worth less than the loan. The software has not been audited and may contain bugs. This page describes a protocol in development and is not an offer of financial services or an invitation to invest.</p>
+      <p class="foot-copy">&copy; 2026 Templar Lend. All rights reserved.</p>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col foot-anim"><h3>Protocol</h3><ul><li><a href="/en/lend/">The protocol site</a></li><li><a href="/en/lend/preview/#protocollo">How it works</a></li><li><a href="./" aria-current="page">Documentation</a></li><li><span class="foot-soon">The app <em>coming soon</em></span></li></ul></div>
+      <div class="foot-col foot-anim"><h3>Wallet</h3><ul><li><a href="/en/">Templar Wallet</a></li><li><a href="/en/wallet/docs/">Wallet documentation</a></li><li><a href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener">Code on GitHub</a></li></ul></div>
+      <div class="foot-col foot-anim"><h3>Contact</h3><ul><li><a href="mailto:contact.templar@protonmail.com">contact.templar@protonmail.com</a></li><li><a href="../../docs/" hreflang="it" lang="it">Italiano</a></li></ul></div>
+    </div>
+  </div>
+  <div class="foot-bottom"><p class="foot-small">Bitcoin &middot; Liquid &middot; USDt &middot; test network only &middot; Fonts: Archivo, JetBrains Mono (OFL)</p></div>
+</footer>
+
+<script is:inline src="../../assets/js/wallet.js"></script>
+<script is:inline src="../../assets/js/docs.js"></script>
+</body>
+</html>

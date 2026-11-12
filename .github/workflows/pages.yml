@@ -1,36 +1,39 @@
-# Publishes a folder of this repository on every push to main: to GitHub Pages
-# and, once it is set up, to Cloudflare Pages.
+# Builds the site from its Astro source and publishes it on every push to main:
+# to GitHub Pages and, once it is set up, to Cloudflare Pages.
 #
 # PUBLISH_DIR below decides WHAT goes online, and it is the only switch:
 #
-#   soon   the holding page alone (what is online today). The real pages stay
-#          in this repository and never reach the server, so no URL can reach
-#          them: there is nothing to guess.
-#   site   the whole site: protocol, wallet, documentation, IT and EN.
+#   soon   the holding page alone, the folder soon/ uploaded as it is. The real
+#          pages are not built, so no URL can reach them: there is nothing to
+#          guess.
+#   site   the whole site (protocol, wallet, documentation, IT and EN), built
+#          here from src/ and public/ with `npm ci && npm run build`; what goes
+#          online is that build's dist/. The committed site/ folder is the
+#          output of the same build made by hand before this step existed: it
+#          is no longer published and only stays until it is removed.
 #
-# To open the site, set PUBLISH_DIR to `site` and push. To close it again, set
-# it back to `soon`. There is no build step either way: the folder is plain
-# HTML, CSS, JS, fonts and images, uploaded as it is. The custom domain lives
-# in the repository's Pages settings (and in a CNAME file in both folders);
+# To close the site behind the holding page, set PUBLISH_DIR to `soon` and
+# push. To open it again, set it back to `site`. The custom domain lives in the
+# repository's Pages settings (and in a CNAME file in public/ and soon/);
 # .nojekyll keeps Pages from touching the files.
 #
 # WHERE it goes (repository Settings → Secrets and variables → Actions):
 #
 #   GitHub Pages      on unless the variable GH_PAGES is `off`. It cannot
-#                     send security headers; each folder's _headers is ignored
+#                     send security headers; the _headers file is ignored
 #                     there (served as a plain file).
 #   Cloudflare Pages  on once the variable CLOUDFLARE_ACCOUNT_ID and the secret
 #                     CLOUDFLARE_API_TOKEN (permission: Cloudflare Pages, Edit)
 #                     exist. Project `templar-site`. It sends the headers in
-#                     _headers (CSP, HSTS, …), written by the site's build
-#                     (SquidProtocol/LendingPage/tools/security-headers.mjs).
+#                     _headers (CSP, HSTS, …), written by the build
+#                     (tools/security-headers.mjs; soon/_headers by hand).
 #
 # Moving templar.red: both run side by side (Cloudflare on
 # templar-site.pages.dev) until DNS points at Cloudflare; then set GH_PAGES
 # to `off` and turn Pages off in the repository settings.
 #
 # Third-party actions are pinned to a commit SHA (the comment names the tag),
-# wrangler to an exact version.
+# wrangler to an exact version, the npm dependencies by package-lock.json.
 name: pages
 
 on:
@@ -51,21 +54,43 @@ env:
   PUBLISH_DIR: site
 
 jobs:
-  check:
-    name: Check the pages
+  build:
+    name: Build and check the pages
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        if: env.PUBLISH_DIR == 'site'
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      # astro build, then tools/security-headers.mjs writes dist/_headers.
+      - name: Build the site
+        if: env.PUBLISH_DIR == 'site'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Choose the folder to publish
+        run: |
+          set -eu
+          case "$PUBLISH_DIR" in
+            site) echo "OUT=dist" >> "$GITHUB_ENV" ;;
+            soon) echo "OUT=soon" >> "$GITHUB_ENV" ;;
+            *) echo "PUBLISH_DIR must be site or soon, not: $PUBLISH_DIR"; exit 1 ;;
+          esac
 
       # A missing file is a broken page in production: check the entry points
       # and every asset the HTML asks for before anything is published.
       - name: Check the pages and their assets
         run: |
           set -eu
-          test -d "$PUBLISH_DIR" || { echo "no such folder: $PUBLISH_DIR"; exit 1; }
+          test -d "$OUT" || { echo "no such folder: $OUT"; exit 1; }
           if [ "$PUBLISH_DIR" = "site" ]; then
             pages="index.html en/index.html wallet/index.html en/wallet/index.html \
                    wallet/docs/index.html en/wallet/docs/index.html \
@@ -76,9 +101,9 @@ jobs:
             pages="index.html 404.html CNAME robots.txt .nojekyll _headers"
           fi
           for f in $pages; do
-            test -e "$PUBLISH_DIR/$f" || { echo "missing: $PUBLISH_DIR/$f"; exit 1; }
+            test -e "$OUT/$f" || { echo "missing: $OUT/$f"; exit 1; }
           done
-          python3 - "$PUBLISH_DIR" <<'PY'
+          python3 - "$OUT" <<'PY'
           import pathlib, re, sys
           root = pathlib.Path(sys.argv[1])
           missing = []
@@ -95,9 +120,18 @@ jobs:
           print(f"{root}: every local reference resolves")
           PY
 
+      # Hidden files must travel too: .nojekyll and .well-known/security.txt.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pages
+          path: ${{ env.OUT }}
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 7
+
   github-pages:
     name: Deploy to GitHub Pages
-    needs: check
+    needs: build
     if: vars.GH_PAGES != 'off'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -109,33 +143,39 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          persist-credentials: false
+          name: pages
+          path: out
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: ${{ env.PUBLISH_DIR }}
+          path: out
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
 
   cloudflare:
     name: Deploy to Cloudflare Pages
-    needs: check
+    needs: build
     if: vars.CLOUDFLARE_ACCOUNT_ID != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      # The checkout only gives wrangler the commit message.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pages
+          path: out
       # Direct upload of the folder, _headers included. The project must exist
       # already (created once, see the header): wrangler cannot ask in CI.
-      - name: Upload ${{ env.PUBLISH_DIR }}
+      - name: Upload the ${{ env.PUBLISH_DIR }} pages
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: >-
-          npx --yes wrangler@4.142.0 pages deploy "$PUBLISH_DIR"
+          npx --yes wrangler@4.142.0 pages deploy out
           --project-name=templar-site --branch=main
           --commit-hash="$GITHUB_SHA" --commit-message="$(git log -1 --format=%s)"

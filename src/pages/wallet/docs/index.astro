@@ -534,7 +534,7 @@ update-desktop-database ~/.local/share/applications</code></pre>
 
   <h3 class="doc-h3" id="sicurezza-security">La sezione Security</h3>
   <p>Su computer è <em>Settings &rarr; Security</em>. Sul telefono le stesse voci stanno in <em>Settings &rarr; Vault &amp; backup</em>.</p>
-  <figure class="doc-fig"><picture><source srcset="../../assets/img/wallet/settings-security.webp" type="image/webp"><img src="../../assets/img/wallet/settings-security.jpg" alt="Settings, sezione Security su computer: Encrypt wallet storage con il pulsante Set passphrase, Touch ID unlock, Auto-lock, Recovery phrase backup" width="1280" height="800" loading="lazy" decoding="async"></picture><figcaption><em>Settings &rarr; Security</em> su un Mac, da una build precedente: manca ancora la voce <em>Squid Protocol</em>. L'archivio non è cifrato, per questo compare <b>Set passphrase</b>.</figcaption></figure>
+  <figure class="doc-fig"><picture><source srcset="../../assets/img/wallet/settings-security.webp" type="image/webp"><img src="../../assets/img/wallet/settings-security.jpg" alt="Settings, sezione Security su computer: Encrypt wallet storage con il pulsante Set passphrase, Touch ID unlock, Auto-lock, Recovery phrase backup" width="1280" height="800" loading="lazy" decoding="async"></picture><figcaption><em>Settings &rarr; Security</em> su un Mac, da una build precedente: manca ancora la voce <em>Templar Protocol</em>. L'archivio non è cifrato, per questo compare <b>Set passphrase</b>.</figcaption></figure>
   <div class="dtable-wrap"><table class="dtable">
     <thead><tr><th>Voce</th><th>A cosa serve</th></tr></thead>
     <tbody>
@@ -548,11 +548,11 @@ update-desktop-database ~/.local/share/applications</code></pre>
   </table></div>
 
   <h3 class="doc-h3" id="sicurezza-sezioni">Le sezioni di Settings</h3>
-  <p>Su computer: <em>Network &amp; Sync</em>, <em>Squid Protocol</em>, <em>Security</em>, <em>Appearance</em>, <em>About</em>.</p>
-  <p>Sul telefono un solo elenco: <em>Wallet info · Biometric unlock · Auto-lock · Vault &amp; backup · Lock now · Theme &amp; units · Reduce effects · Nodes &amp; explorers · Squid Protocol · Auto-sync · About</em>.</p>
+  <p>Su computer: <em>Network &amp; Sync</em>, <em>Templar Protocol</em>, <em>Security</em>, <em>Appearance</em>, <em>About</em>.</p>
+  <p>Sul telefono un solo elenco: <em>Wallet info · Biometric unlock · Auto-lock · Vault &amp; backup · Lock now · Theme &amp; units · Reduce effects · Nodes &amp; explorers · Templar Protocol · Auto-sync · About</em>.</p>
   <ul class="doc-list">
     <li><b>Network &amp; Sync.</b> Sincronizzazione all'avvio. Rete Liquid <b>Testnet</b>. <b>Regtest</b> serve solo a chi sviluppa con un nodo locale. Il server Bitcoin è fisso, gli explorer si possono cambiare. Tor è annunciato, non ancora pronto.</li>
-    <li><b>Squid Protocol.</b> Siti collegati e richieste di firma: vedi <a href="#protocollo">Templar Lend</a>.</li>
+    <li><b>Templar Protocol.</b> Siti collegati e richieste di firma: vedi <a href="#protocollo">Templar Lend</a>.</li>
     <li><b>Appearance.</b> Nome e colore del wallet, valuta, BTC o sats, tema <em>Dark</em>, <em>Light</em> o <em>System</em>. In un multisig c'è <em>Cosigner labels</em>: nomi e colori delle chiavi, salvati solo su questo dispositivo. <em>Language</em> non ha ancora effetto: l'app è solo in inglese.</li>
     <li><b>About.</b> Mostra per errore <code>v0.1.0-alpha.1</code>: la versione vera è la <code>0.1.0-alpha.15</code>. <em>Source code</em> porta al repository GitHub.</li>
   </ul>
@@ -779,14 +779,14 @@ xdg-mime default dev.templarwallet.templar_wallet.desktop x-scheme-handler/templ
   <p>In fondo alla colonna trovi commissione, rete e firme già raccolte. Sotto le due colonne, il riquadro <b>Request</b> mostra il <b>Request id</b>.</p>
   <div class="callout is-warn"><p><b>Attenzione.</b> Se le due colonne descrivono cose diverse, premi <b>Cancel</b> e segnalalo. Se nessun input porta una tua chiave, il pulsante resta spento: la richiesta è per un altro wallet.</p></div>
 
-  <h3 class="doc-h3" id="protocollo-impostazioni">Settings › Squid Protocol</h3>
+  <h3 class="doc-h3" id="protocollo-impostazioni">Settings › Templar Protocol</h3>
   <p>Ci arrivi anche con un tocco dal pannello Liquid della Dashboard.</p>
   <ul class="doc-list">
     <li><b>Status</b>: la rete per cui il wallet è pronto, e <b>Change network</b>.</li>
     <li><b>Open a request</b>: incolla un link <code>templar://</code> o, dove c'è la fotocamera, inquadrane il QR. È la via di riserva quando il sito non apre Templar.</li>
     <li><b>Connected sites</b>: chi vede un tuo wallet in sola lettura, e cosa ha ricevuto.</li>
     <li><b>Signing history</b>: le ultime 50 richieste, con l'esito. <b>Clear history</b> la svuota.</li>
-    <li><b>Preferred wallet for Squid requests</b>: il wallet che risponde alle richieste e viene proposto per primo. Password e spunta servono comunque.</li>
+    <li><b>Preferred wallet for Templar Protocol requests</b>: il wallet che risponde alle richieste e viene proposto per primo. Password e spunta servono comunque.</li>
     <li><b>How it works</b>: il riassunto in tre passi.</li>
   </ul>
   <div class="callout"><p><b>Nota.</b> <b>Forget</b> cancella il sito solo da questo dispositivo. Il sito vede il wallet finché non lo rimuovi dal sito stesso. Questi dati restano qui e non contengono transazioni, importi o chiavi.</p></div>
@@ -794,7 +794,7 @@ xdg-mime default dev.templarwallet.templar_wallet.desktop x-scheme-handler/templ
   <h3 class="doc-h3" id="protocollo-link">Se il link non apre il wallet</h3>
   <ol class="doc-steps">
     <li><b>Copia il link.</b> Sul sito, tasto destro sul pulsante e copia l'indirizzo del link.</li>
-    <li><b>Incollalo in Templar.</b> In <b>Settings › Squid Protocol › Open a request</b>, poi premi <b>Open</b>.</li>
+    <li><b>Incollalo in Templar.</b> In <b>Settings › Templar Protocol › Open a request</b>, poi premi <b>Open</b>.</li>
   </ol>
   <p>Perché Templar si apra da solo: su Windows reinstalla con l'installer, su Linux esegui i comandi di <a href="#protocollo-prima">Prima di iniziare</a>.</p>
 
@@ -1060,15 +1060,15 @@ flutter run -d macos</code></pre>
 
   <h3 class="doc-h3" id="sorgente-demo">Demo locale del protocollo</h3>
   <p>Facoltativa. Gira su regtest, una catena privata sul tuo computer. Nel repository del protocollo lancia:</p>
-  <pre class="code"><code>cargo run -p squid-ops -- up
+  <pre class="code"><code>cargo run -p templar-lend-ops -- up
 set -a; . data/regtest/regtest.env; set +a
-cargo run -p squid-lend-server</code></pre>
+cargo run -p templar-lend-server</code></pre>
   <p>La prima volta <code>up</code> scarica <code>elementsd</code>.</p>
   <ol class="doc-steps">
     <li><b>Apri il sito.</b> Risponde su <code>http://127.0.0.1:8087</code>.</li>
     <li><b>Passa Templar su regtest.</b> Vai in <b>Settings &rsaquo; Network &amp; Sync &rsaquo; Liquid network</b>, scegli <b>Regtest</b> e premi <b>Apply</b>. Il wallet aperto si chiude: riaprilo e sincronizza.</li>
-    <li><b>Ricevi monete di prova.</b> Sempre nel repository del protocollo: <code>cargo run -p squid-ops -- fund &lt;indirizzo&gt; 1.0</code>, con un indirizzo Liquid regtest di Templar.</li>
-    <li><b>Collega il wallet.</b> Sul sito premi <b>Collega Templar Wallet</b>. Se il link non apre l'app, incollalo in <b>Settings &rsaquo; Squid Protocol &rsaquo; Open a request</b>. Il resto funziona come in <a href="#protocollo">Collegare Templar Lend</a>.</li>
+    <li><b>Ricevi monete di prova.</b> Sempre nel repository del protocollo: <code>cargo run -p templar-lend-ops -- fund &lt;indirizzo&gt; 1.0</code>, con un indirizzo Liquid regtest di Templar.</li>
+    <li><b>Collega il wallet.</b> Sul sito premi <b>Collega Templar Wallet</b>. Se il link non apre l'app, incollalo in <b>Settings &rsaquo; Templar Protocol &rsaquo; Open a request</b>. Il resto funziona come in <a href="#protocollo">Collegare Templar Lend</a>.</li>
   </ol>
 
   <p class="doc-src"><span>Fonti: <code>README.md</code>, <code>docs/build/</code>, <code>docs/guides/PROTOCOL_CONNECTOR.md</code></span><a class="gh" href="https://github.com/0xB4LdW1n/TemplarWallet/blob/main/README.md" rel="noopener" data-path="README.md"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Leggi su GitHub</a></p>

@@ -1,7 +1,7 @@
 // Writes <dir>/_headers: the HTTP security headers Cloudflare Pages sends with every file of the site
 // (GitHub Pages cannot send any; the file is inert there). Runs after every build:
 //   npm run build                                          (astro build, then this on dist/)
-//   node tools/security-headers.mjs ../../templar-site/soon    (the holding page, by hand)
+//   node tools/security-headers.mjs soon                   (the holding page, by hand)
 // The Content-Security-Policy allows no inline script except the ones in the built pages: each inline
 // <script> is hashed here, so a changed script gets its new hash on the next build and nothing else can
 // run. Inline styles stay allowed (58 style="" attributes per landing, GSAP and React set styles).
@@ -58,7 +58,7 @@ if (existsSync(sec)) {
 
 if (errors.length) { console.error("security-headers:\n  " + errors.join("\n  ")); process.exit(1); }
 
-writeFileSync(join(dir, "_headers"), `# Written by tools/security-headers.mjs (SquidProtocol/LendingPage) on every build: edit that, not this.
+writeFileSync(join(dir, "_headers"), `# Written by tools/security-headers.mjs (templar-site) on every build: edit that, not this.
 /*
   Content-Security-Policy: ${csp}
   Strict-Transport-Security: max-age=63072000; includeSubDomains

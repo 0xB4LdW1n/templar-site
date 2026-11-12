@@ -9,7 +9,7 @@ SVG paths on a 24 x 24 box, fill=currentColor. Ids stay the same: markup and JS 
     venv/bin/python tools/uicons.py path/to/package [--sheet out.svg]
 
 Licence: Flaticon free licence, attribution required (footer line "Icone: UIcons di Flaticon").
-The squid glyph is ours and is left alone.
+Symbols not listed in ICONS (our own marks, the Simple Icons brand marks) are left alone.
 """
 import glob, os, re, sys
 from fontTools.ttLib import TTFont

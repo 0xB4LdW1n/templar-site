@@ -1,5 +1,5 @@
 ---
-// Closing mark for Templar Lend: two Templar knights in crimson line art face each other. The one on the left
+// The mark of Templar Lend: two Templar knights, line art in the text colour, face each other; their crosses are red. The one on the left
 // (who lends) holds the sword on his open palm, lifts his forearm and slides it hilt first toward the one on the
 // right (who borrows), whose forearm swings up from his side until his open palm is under the grip. As the grip
 // lands, the Templar cross between their helms draws in and fills from its foot, and so do the crosses on their
@@ -132,18 +132,20 @@ const gurl = `url(#${gid})`;
 <style>
   .tc-wrap { container-type: inline-size; width: 100%; }
   /* stroke widths are viewBox units: thicker as the mark gets smaller, so lines stay legible at 320px */
-  .tc { --tc-w: 2.6; --tc-f: 1.5; display: block; width: 100%; height: auto; overflow: hidden; color: var(--crimson, #C1121F); }
+  .tc { --tc-w: 2.6; --tc-f: 1.5; display: block; width: 100%; height: auto; overflow: hidden; color: var(--ink-strong, #1F1B16); }
   @container (max-width: 620px) { .tc { --tc-w: 3.1; --tc-f: 1.8; } }
   @container (max-width: 440px) { .tc { --tc-w: 4; --tc-f: 2.3; } .tc .tc-dt { display: none; } }
 
   .tc .tc-ln, .tc .tc-gd {
     fill: none; stroke-linecap: round; stroke-linejoin: round;
     stroke-dasharray: 1 2; stroke-dashoffset: 0;
-    animation: tc-draw .75s cubic-bezier(.5, 0, .3, 1) both;
+    animation: tc-draw .75s var(--ease, cubic-bezier(.22, 1, .36, 1)) both;
   }
   .tc .tc-ln { stroke: currentColor; stroke-width: var(--tc-w); }
   .tc .tc-fine, .tc .tc-gd { stroke-width: var(--tc-f); }
-  .tc .tc-badge { stroke-width: calc(var(--tc-f) / 0.158); }
+  .tc .tc-fine { opacity: .6; }
+  /* the crosses are the one red thing: the seal between the helms, the two on the surcoats */
+  .tc .tc-badge { stroke: var(--crimson, #C1121F); stroke-width: calc(var(--tc-f) / 0.158); opacity: 1; }
   .tc .tc-g2, .tc .tc-gd { animation-delay: .12s; }
   .tc .tc-g3 { animation-delay: .26s; }
   .tc .tc-g4 { animation-delay: .4s; }
@@ -151,12 +153,12 @@ const gurl = `url(#${gid})`;
 
   /* the contract: the cross draws in as the grip lands (2.35 s, the end of the SMIL arms), then fills from its foot */
   .tc .tc-edge {
-    fill: none; stroke: currentColor; stroke-width: calc(var(--tc-w) / 0.38); stroke-linejoin: round;
-    stroke-dasharray: 1 2; stroke-dashoffset: 0; animation: tc-draw .6s cubic-bezier(.5, 0, .3, 1) 2.35s both;
+    fill: none; stroke: var(--crimson, #C1121F); stroke-width: calc(var(--tc-w) / 0.38); stroke-linejoin: round;
+    stroke-dasharray: 1 2; stroke-dashoffset: 0; animation: tc-draw .6s var(--ease, cubic-bezier(.22, 1, .36, 1)) 2.35s both;
   }
-  .tc .tc-fill { fill: currentColor; stroke: none; animation: tc-show 2.85s steps(1, end) both, tc-rise .6s cubic-bezier(.45, 0, .25, 1) 2.85s both; }
+  .tc .tc-fill { fill: var(--crimson, #C1121F); stroke: none; animation: tc-show 2.85s steps(1, end) both, tc-rise .6s var(--ease, cubic-bezier(.22, 1, .36, 1)) 2.85s both; }
   /* ...and the crosses on their surcoats fill with it */
-  .tc .tc-bfill { fill: currentColor; stroke: none; animation: tc-show 3.05s steps(1, end) both, tc-rise .5s cubic-bezier(.45, 0, .25, 1) 3.05s both; }
+  .tc .tc-bfill { fill: var(--crimson, #C1121F); stroke: none; animation: tc-show 3.05s steps(1, end) both, tc-rise .5s var(--ease, cubic-bezier(.22, 1, .36, 1)) 3.05s both; }
 
   @keyframes tc-draw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
   @keyframes tc-show { from { opacity: 0; } to { opacity: 1; } }

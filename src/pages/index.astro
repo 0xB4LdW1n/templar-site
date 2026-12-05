@@ -1,10 +1,11 @@
 ---
 // The page is hand-written HTML. W/001 is the tour: the rows are its control centre, the scene engine
 // (public/assets/js/wallet.js) plays the active chapter beside them, or under its row on phones and tablets.
-// The hero's knight turns into the logo once, in CSS alone (src/components/TemplarKnight.astro).
+// The hero's knight draws in once, in CSS alone (src/components/TemplarKnight.astro).
 import "@/styles/globals.css";
 import TemplarKnight from "@/components/TemplarKnight.astro";
 import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
+import HardwareReady from "@/components/HardwareReady.astro";
 ---
 <!doctype html>
 <html lang="it">
@@ -27,8 +28,8 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F2F5F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0E0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script is:inline>try{var t=localStorage.getItem('sp-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')</script>
 <link rel="preload" href="/assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -44,17 +45,17 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
 <header class="nav" data-open="false">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Templar Wallet, inizio pagina">
-      <img class="brand-mark" src="/assets/img/templar-cross.svg" alt="" width="26" height="26">
+      <img class="brand-mark" src="/assets/img/templar-cross.svg" alt="" width="24" height="24">
       <span class="word">Templar Wallet</span>
     </a>
     <span class="nav-here" aria-hidden="true"></span>
     <nav class="nav-links" id="menu" aria-label="Sezioni">
-      <a href="#tour" data-n="001">Tour</a>
-      <a href="#confronto" data-n="002">Confronto</a>
-      <a class="only-menu" href="#scarica" data-n="003">Scarica</a>
-      <a href="#codice" data-n="004">Codice</a>
+      <a href="#tour">Tour</a>
+      <a href="#confronto">Confronto</a>
+      <a class="only-menu" href="#scarica">Scarica</a>
+      <a href="#codice">Codice</a>
       <a class="nav-page" href="/wallet/docs/">Docs</a>
-      <a class="only-menu" href="/lend/">Templar Lend &#8594;</a>
+      <a class="only-menu" href="/lend/">Templar Lend</a>
       <div class="menu-tools only-menu">
         <div class="seg seg-nav" aria-label="Lingua"><a href="/" aria-current="page" hreflang="it">IT</a><a href="/en/" hreflang="en" lang="en">EN</a></div>
         <button type="button" class="nav-theme" data-theme-toggle aria-label="Cambia tema"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg></button>
@@ -68,8 +69,8 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
       <button type="button" class="nav-theme" data-theme-toggle aria-label="Cambia tema">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg>
       </button>
-      <a class="nav-x" href="/lend/">Templar Lend<span aria-hidden="true">&#8594;</span></a>
-      <a class="cta cta-sm" href="#scarica"><span>Scarica</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
+      <a class="nav-x" href="/lend/">Templar Lend</a>
+      <a class="cta cta-sm" href="#scarica">Scarica</a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </div>
@@ -93,16 +94,16 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
   <symbol id="g-btc" viewBox="0 0 24 24" fill="currentColor"><path d="M16.83 11.04Q17.61 9.96 17.61 8.64Q17.61 7.02 16.53 5.85Q15.45 4.68 13.89 4.5V3H11.61V4.5H10.11V3H7.89V4.5H7.47Q6.39 4.5 5.64 5.28Q4.89 6.06 4.89 7.14V16.86Q4.89 17.94 5.64 18.72Q6.39 19.5 7.47 19.5H7.89V21H10.11V19.5H11.61V21H13.89V19.5H14.61Q15.81 19.5 16.86 18.9Q17.91 18.3 18.51 17.25Q19.11 16.2 19.11 14.97Q19.11 13.74 18.48 12.69Q17.85 11.64 16.83 11.04ZM7.11 7.14Q7.11 6.96 7.23 6.84Q7.35 6.72 7.47 6.72H13.47Q14.25 6.72 14.82 7.29Q15.39 7.86 15.39 8.64Q15.39 9.42 14.82 9.96Q14.25 10.5 13.47 10.5H7.11ZM14.61 17.22H7.47Q7.35 17.22 7.23 17.13Q7.11 17.04 7.11 16.86V12.72H14.61Q15.51 12.72 16.2 13.41Q16.89 14.1 16.89 15Q16.89 15.9 16.2 16.56Q15.51 17.22 14.61 17.22Z"/></symbol>
   <symbol id="g-usd" viewBox="0 0 24 24" fill="currentColor"><path d="M18 9V8.46Q18 7.38 17.46 6.48Q16.92 5.58 16.02 5.04Q15.12 4.5 14.04 4.5H13.14V3H10.86V4.5H9.96Q8.52 4.5 7.38 5.46Q6.24 6.42 6.03 7.89Q5.82 9.36 6.6 10.62Q7.38 11.88 8.82 12.3L10.86 12.84V17.22H9.96Q9.24 17.22 8.76 16.74Q8.28 16.26 8.28 15.54V15H6V15.54Q6 16.62 6.54 17.52Q7.08 18.42 7.98 18.96Q8.88 19.5 9.96 19.5H10.86V21H13.14V19.5H14.04Q15.48 19.5 16.62 18.54Q17.76 17.58 17.97 16.11Q18.18 14.64 17.4 13.38Q16.62 12.12 15.18 11.7L13.14 11.16V6.72H14.04Q14.76 6.78 15.24 7.26Q15.72 7.74 15.72 8.46V9ZM14.52 13.86Q15.12 14.04 15.48 14.58Q15.84 15.12 15.75 15.78Q15.66 16.44 15.15 16.86Q14.64 17.28 14.04 17.22H13.14V13.5ZM10.86 10.5 9.48 10.14Q8.88 9.96 8.52 9.42Q8.16 8.88 8.25 8.22Q8.34 7.56 8.85 7.17Q9.36 6.78 9.96 6.78H10.86Z"/></symbol>
   <symbol id="i-flag" viewBox="0 0 24 24" fill="currentColor"><path d="M15.67 4.67V4.23Q15.67 2.91 14.71 1.95Q13.76 1 12.44 1H1V23H3.79V13.83H10.17V14.27Q10.17 15.59 11.12 16.55Q12.07 17.5 13.39 17.5H23V4.67ZM3.79 3.71H12.44Q12.66 3.71 12.81 3.86Q12.95 4.01 12.95 4.23V11.05H3.79ZM20.29 14.71H13.39Q13.17 14.79 13.03 14.64Q12.88 14.49 12.88 14.27V13.83H15.67V7.38H20.29Z"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M16.55 15.89 19.04 13.39 1 13.32V10.61H19.04L16.55 8.11L18.45 6.13L22.05 9.73Q23 10.68 23 12Q23 13.32 22.05 14.27L18.45 17.87Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24" fill="currentColor"><path d="M20.29 1.92H3.79Q2.61 1.92 1.81 2.72Q1 3.53 1 4.7V22.08H23V4.7Q23 3.53 22.19 2.72Q21.39 1.92 20.21 1.92ZM20.07 4.7 13.47 11.23Q12.88 11.82 12 11.82Q11.12 11.82 10.53 11.23L3.93 4.7ZM3.79 19.37V8.37L8.55 13.21Q9.21 13.87 10.13 14.24Q11.05 14.6 12 14.6Q12.95 14.6 13.87 14.24Q14.79 13.87 15.45 13.21L20.29 8.37V19.37Z"/></symbol>
   <symbol id="i-team" viewBox="0 0 24 24" fill="currentColor"><path d="M7.89 12.88Q6.13 12.88 4.92 11.71Q3.71 10.53 3.75 8.81Q3.79 7.09 4.96 5.88Q6.13 4.67 7.86 4.67Q9.58 4.67 10.79 5.88Q12 7.09 12 8.81Q12 10.53 10.79 11.71Q9.58 12.88 7.89 12.88ZM7.89 7.38Q7.31 7.38 6.9 7.78Q6.5 8.19 6.5 8.77Q6.5 9.36 6.9 9.76Q7.31 10.17 7.89 10.17Q8.48 10.17 8.85 9.76Q9.21 9.36 9.21 8.77Q9.21 8.19 8.85 7.78Q8.48 7.38 7.89 7.38ZM14.79 19.77Q14.71 18.45 14.05 17.28Q13.39 16.11 12.22 15.45Q11.05 14.79 9.73 14.71H6.06Q4.67 14.79 3.53 15.45Q2.39 16.11 1.7 17.28Q1 18.45 1 19.77V23H3.79V19.77Q3.79 18.82 4.45 18.16Q5.11 17.5 6.06 17.5H9.73Q10.68 17.5 11.34 18.16Q12 18.82 12 19.77V23H14.79ZM17.06 9.21Q15.3 9.29 14.13 8.08Q12.95 6.87 12.95 5.14Q12.95 3.42 14.13 2.21Q15.3 1 17.02 1Q18.75 1 19.96 2.21Q21.17 3.42 21.17 5.14Q21.17 6.87 19.96 8.04Q18.75 9.21 17.06 9.29ZM17.06 3.71Q16.47 3.71 16.07 4.12Q15.67 4.52 15.67 5.11Q15.67 5.69 16.07 6.1Q16.47 6.5 17.06 6.5Q17.65 6.5 18.05 6.1Q18.45 5.69 18.42 5.11Q18.38 4.52 18.01 4.12Q17.65 3.71 17.06 3.71ZM23 16.11Q23 14.79 22.3 13.61Q21.61 12.44 20.47 11.78Q19.33 11.12 17.94 11.12H14.79V13.83H17.94Q18.89 13.83 19.55 14.49Q20.21 15.15 20.21 16.11V19.33H23Z"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M4.74 23V1L17.84 9.38Q18.51 9.83 18.88 10.54Q19.26 11.25 19.26 12.04Q19.26 12.82 18.88 13.5Q18.51 14.17 17.84 14.62ZM7.51 6.16V17.84L16.34 12.22Q16.41 12.15 16.41 12Q16.41 11.85 16.34 11.78Z"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M11.08 23H3.75V1H11.08ZM6.46 20.21H8.3V3.71H6.46ZM20.25 23H12.92V1H20.25ZM15.63 20.21H17.46V3.71H15.63Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
   <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.28Q8.99 1.28 6.46 2.75Q3.93 4.22 2.47 6.75Q1 9.28 1 12.28Q1 14.63 1.95 16.76Q2.91 18.88 4.63 20.42Q6.35 21.96 8.55 22.7Q8.92 22.77 9.1 22.59Q9.29 22.4 9.29 22.18V20.13Q8.19 20.35 7.38 20.2Q6.72 20.06 6.28 19.69Q5.91 19.47 5.69 19.1L5.55 18.81Q5.25 18 4.74 17.56Q4.52 17.27 4.3 17.2Q3.86 16.9 3.9 16.76Q3.93 16.61 4.15 16.54H4.37Q5.11 16.61 5.69 17.12Q5.91 17.42 6.06 17.71Q6.72 18.81 7.82 18.88Q8.55 18.96 9.29 18.59Q9.43 17.64 10.02 17.12Q7.75 16.9 6.57 15.88Q4.96 14.56 4.96 11.7Q4.96 10.01 6.13 8.76Q5.91 8.32 5.91 7.74Q5.84 6.78 6.21 5.83H6.57Q6.94 5.83 7.53 6.05Q8.33 6.34 9.21 6.93Q10.53 6.56 12 6.56Q13.47 6.56 14.79 6.93Q16.03 6.05 17.06 5.83Q17.57 5.76 17.79 5.83Q18.16 6.78 18.09 7.74Q18.09 8.32 17.87 8.76Q19.04 9.94 19.04 11.7Q19.04 14.56 17.43 15.88Q16.25 16.83 13.98 17.12Q14.71 17.78 14.71 19.18V22.18Q14.71 22.4 14.9 22.59Q15.08 22.77 15.52 22.7Q17.65 21.96 19.37 20.42Q21.09 18.88 22.05 16.76Q23 14.63 23 12.28Q23 9.28 21.53 6.75Q20.07 4.22 17.54 2.75Q15.01 1.28 12 1.28ZM5.18 17.05Q5.11 17.12 4.96 17.09Q4.81 17.05 4.85 16.94Q4.89 16.83 5.03 16.9Q5.18 16.98 5.18 17.05ZM5.62 17.56Q5.55 17.64 5.4 17.49Q5.25 17.34 5.36 17.27Q5.47 17.2 5.58 17.34Q5.69 17.49 5.62 17.56ZM6.06 18.15Q5.91 18.3 5.8 18.11Q5.69 17.93 5.8 17.82Q5.91 17.71 6.02 17.89Q6.13 18.08 6.06 18.15ZM6.65 18.81Q6.5 18.96 6.35 18.77Q6.21 18.59 6.32 18.48Q6.43 18.37 6.57 18.52Q6.72 18.66 6.65 18.81ZM7.45 19.18Q7.38 19.32 7.16 19.25Q6.94 19.18 7.01 19.03Q7.09 18.88 7.31 18.96Q7.53 19.03 7.45 19.18ZM8.33 19.25Q8.33 19.4 8.11 19.4Q7.89 19.4 7.89 19.21Q7.89 19.03 8.11 19.03Q8.33 19.03 8.33 19.25ZM9.21 19.1Q9.21 19.25 8.99 19.29Q8.77 19.32 8.74 19.18Q8.7 19.03 8.92 18.96Q9.14 18.88 9.21 19.1Z"/></symbol>
-  <symbol id="i-prev" viewBox="0 0 24 24" fill="currentColor"><path d="M15.89 23 7.16 14.27Q6.21 13.32 6.21 12Q6.21 10.68 7.16 9.73L15.89 1L17.79 2.98L9.07 11.71Q8.92 11.78 8.92 12Q8.92 12.22 9.07 12.29L17.79 21.02Z"/></symbol>
-  <symbol id="i-next" viewBox="0 0 24 24" fill="currentColor"><path d="M8.19 23 16.84 14.27Q17.79 13.32 17.79 12Q17.79 10.68 16.84 9.73L8.11 1L6.21 2.98L14.93 11.71Q15.08 11.78 15.08 12Q15.08 12.22 14.93 12.29L6.21 21.02Z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
 </defs></svg>
-<!-- the wallet's own glyphs, drawn as strokes: the sidebar, the screens, the three words of the hero -->
+<!-- the wallet's own glyphs, drawn as strokes: the sidebar and the screens of the drawn device -->
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><defs>
   <symbol id="w-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/><path d="M10 20v-5h4v5"/></symbol>
   <symbol id="w-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
@@ -119,7 +120,6 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
   <symbol id="w-people" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 19a7 7 0 0 1 14 0v1H2ZM15.5 14a5 5 0 0 1 6.5 4.8V20h-4v-1a8.5 8.5 0 0 0-2.5-5Z"/></symbol>
   <symbol id="w-branch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="4" r="2.5"/><circle cx="6" cy="20" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 6.5v11M18 10.5c0 4-4 5-8 5.5"/></symbol>
   <symbol id="w-tap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V4.5a1.5 1.5 0 0 1 3 0V11M12 10.5a1.5 1.5 0 0 1 3 0V12M15 11.5a1.5 1.5 0 0 1 3 0V13M18 12.5a1.5 1.5 0 0 1 3 0V16a6 6 0 0 1-6 6h-2.5a6 6 0 0 1-5-2.7L4.3 14.5a1.6 1.6 0 0 1 2.6-1.8L9 15"/></symbol>
-  <symbol id="w-signpost" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8"/><path d="M4 6h13l3 3-3 3H4Z"/></symbol>
   <symbol id="w-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M7 12h10"/></symbol>
   <symbol id="w-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></symbol>
   <symbol id="w-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M13 5l7 7-7 7"/></symbol>
@@ -157,12 +157,9 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
   <symbol id="m-linux" viewBox="0 0 24 24" fill="currentColor"><path d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></symbol>
   <symbol id="m-android" viewBox="0 0 24 24" fill="currentColor"><path d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></symbol>
   <symbol id="m-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
-  <symbol id="m-rust" viewBox="0 0 24 24" fill="currentColor"><path d="M23.8346 11.7033l-1.0073-.6236a13.7268 13.7268 0 00-.0283-.2936l.8656-.8069a.3483.3483 0 00-.1154-.578l-1.1066-.414a8.4958 8.4958 0 00-.087-.2856l.6904-.9587a.3462.3462 0 00-.2257-.5446l-1.1663-.1894a9.3574 9.3574 0 00-.1407-.2622l.49-1.0761a.3437.3437 0 00-.0274-.3361.3486.3486 0 00-.3006-.154l-1.1845.0416a6.7444 6.7444 0 00-.1873-.2268l.2723-1.153a.3472.3472 0 00-.417-.4172l-1.1532.2724a14.0183 14.0183 0 00-.2278-.1873l.0415-1.1845a.3442.3442 0 00-.49-.328l-1.076.491c-.0872-.0476-.1742-.0952-.2623-.1407l-.1903-1.1673A.3483.3483 0 0016.256.955l-.9597.6905a8.4867 8.4867 0 00-.2855-.086l-.414-1.1066a.3483.3483 0 00-.5781-.1154l-.8069.8666a9.2936 9.2936 0 00-.2936-.0284L12.2946.1683a.3462.3462 0 00-.5892 0l-.6236 1.0073a13.7383 13.7383 0 00-.2936.0284L9.9803.3374a.3462.3462 0 00-.578.1154l-.4141 1.1065c-.0962.0274-.1903.0567-.2855.086L7.744.955a.3483.3483 0 00-.5447.2258L7.009 2.348a9.3574 9.3574 0 00-.2622.1407l-1.0762-.491a.3462.3462 0 00-.49.328l.0416 1.1845a7.9826 7.9826 0 00-.2278.1873L3.8413 3.425a.3472.3472 0 00-.4171.4171l.2713 1.1531c-.0628.075-.1255.1509-.1863.2268l-1.1845-.0415a.3462.3462 0 00-.328.49l.491 1.0761a9.167 9.167 0 00-.1407.2622l-1.1662.1894a.3483.3483 0 00-.2258.5446l.6904.9587a13.303 13.303 0 00-.087.2855l-1.1065.414a.3483.3483 0 00-.1155.5781l.8656.807a9.2936 9.2936 0 00-.0283.2935l-1.0073.6236a.3442.3442 0 000 .5892l1.0073.6236c.008.0982.0182.1964.0283.2936l-.8656.8079a.3462.3462 0 00.1155.578l1.1065.4141c.0273.0962.0567.1914.087.2855l-.6904.9587a.3452.3452 0 00.2268.5447l1.1662.1893c.0456.088.0922.1751.1408.2622l-.491 1.0762a.3462.3462 0 00.328.49l1.1834-.0415c.0618.0769.1235.1528.1873.2277l-.2713 1.1541a.3462.3462 0 00.4171.4161l1.153-.2713c.075.0638.151.1255.2279.1863l-.0415 1.1845a.3442.3442 0 00.49.327l1.0761-.49c.087.0486.1741.0951.2622.1407l.1903 1.1662a.3483.3483 0 00.5447.2268l.9587-.6904a9.299 9.299 0 00.2855.087l.414 1.1066a.3452.3452 0 00.5781.1154l.8079-.8656c.0972.0111.1954.0203.2936.0294l.6236 1.0073a.3472.3472 0 00.5892 0l.6236-1.0073c.0982-.0091.1964-.0183.2936-.0294l.8069.8656a.3483.3483 0 00.578-.1154l.4141-1.1066a8.4626 8.4626 0 00.2855-.087l.9587.6904a.3452.3452 0 00.5447-.2268l.1903-1.1662c.088-.0456.1751-.0931.2622-.1407l1.0762.49a.3472.3472 0 00.49-.327l-.0415-1.1845a6.7267 6.7267 0 00.2267-.1863l1.1531.2713a.3472.3472 0 00.4171-.416l-.2713-1.1542c.0628-.0749.1255-.1508.1863-.2278l1.1845.0415a.3442.3442 0 00.328-.49l-.49-1.076c.0475-.0872.0951-.1742.1407-.2623l1.1662-.1893a.3483.3483 0 00.2258-.5447l-.6904-.9587.087-.2855 1.1066-.414a.3462.3462 0 00.1154-.5781l-.8656-.8079c.0101-.0972.0202-.1954.0283-.2936l1.0073-.6236a.3442.3442 0 000-.5892zm-6.7413 8.3551a.7138.7138 0 01.2986-1.396.714.714 0 11-.2997 1.396zm-.3422-2.3142a.649.649 0 00-.7715.5l-.3573 1.6685c-1.1035.501-2.3285.7795-3.6193.7795a8.7368 8.7368 0 01-3.6951-.814l-.3574-1.6684a.648.648 0 00-.7714-.499l-1.473.3158a8.7216 8.7216 0 01-.7613-.898h7.1676c.081 0 .1356-.0141.1356-.088v-2.536c0-.074-.0536-.0881-.1356-.0881h-2.0966v-1.6077h2.2677c.2065 0 1.1065.0587 1.394 1.2088.0901.3533.2875 1.5044.4232 1.8729.1346.413.6833 1.2381 1.2685 1.2381h3.5716a.7492.7492 0 00.1296-.0131 8.7874 8.7874 0 01-.8119.9526zM6.8369 20.024a.714.714 0 11-.2997-1.396.714.714 0 01.2997 1.396zM4.1177 8.9972a.7137.7137 0 11-1.304.5791.7137.7137 0 011.304-.579zm-.8352 1.9813l1.5347-.6824a.65.65 0 00.33-.8585l-.3158-.7147h1.2432v5.6025H3.5669a8.7753 8.7753 0 01-.2834-3.348zm6.7343-.5437V8.7836h2.9601c.153 0 1.0792.1772 1.0792.8697 0 .575-.7107.7815-1.2948.7815zm10.7574 1.4862c0 .2187-.008.4363-.0243.651h-.9c-.09 0-.1265.0586-.1265.1477v.413c0 .973-.5487 1.1846-1.0296 1.2382-.4576.0517-.9648-.1913-1.0275-.4717-.2704-1.5186-.7198-1.8436-1.4305-2.4034.8817-.5599 1.799-1.386 1.799-2.4915 0-1.1936-.819-1.9458-1.3769-2.3153-.7825-.5163-1.6491-.6195-1.883-.6195H5.4682a8.7651 8.7651 0 014.907-2.7699l1.0974 1.151a.648.648 0 00.9182.0213l1.227-1.1743a8.7753 8.7753 0 016.0044 4.2762l-.8403 1.8982a.652.652 0 00.33.8585l1.6178.7188c.0283.2875.0425.577.0425.8717zm-9.3006-9.5993a.7128.7128 0 11.984 1.0316.7137.7137 0 01-.984-1.0316zm8.3389 6.71a.7107.7107 0 01.9395-.3625.7137.7137 0 11-.9405.3635z"/></symbol>
   <symbol id="m-bitcoin" viewBox="0 0 24 24" fill="currentColor"><path d="M23.638 14.904c-1.602 6.43-8.113 10.34-14.542 8.736C2.67 22.05-1.244 15.525.362 9.105 1.962 2.67 8.475-1.243 14.9.358c6.43 1.605 10.342 8.115 8.738 14.548v-.002zm-6.35-4.613c.24-1.59-.974-2.45-2.64-3.03l.54-2.153-1.315-.33-.525 2.107c-.345-.087-.705-.167-1.064-.25l.526-2.127-1.32-.33-.54 2.165c-.285-.067-.565-.132-.84-.2l-1.815-.45-.35 1.407s.975.225.955.236c.535.136.63.486.615.766l-1.477 5.92c-.075.166-.24.406-.614.314.015.02-.96-.24-.96-.24l-.66 1.51 1.71.426.93.242-.54 2.19 1.32.327.54-2.17c.36.1.705.19 1.05.273l-.51 2.154 1.32.33.545-2.19c2.24.427 3.93.257 4.64-1.774.57-1.637-.03-2.58-1.217-3.196.854-.193 1.5-.76 1.68-1.93h.01zm-3.01 4.22c-.404 1.64-3.157.75-4.05.53l.72-2.9c.896.23 3.757.67 3.33 2.37zm.41-4.24c-.37 1.49-2.662.735-3.405.55l.654-2.64c.744.18 3.137.524 2.75 2.084v.006z"/></symbol>
-  <symbol id="m-flutter" viewBox="0 0 24 24" fill="currentColor"><path d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z"/></symbol>
-  <symbol id="w-licence" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 21h8M4.5 7h15M2 13.5 4.5 7 7 13.5a2.5 2.5 0 0 1-5 0ZM17 13.5 19.5 7 22 13.5a2.5 2.5 0 0 1-5 0Z"/></symbol>
   <symbol id="w-hw" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><rect x="8.5" y="5.5" width="7" height="6" rx="1"/><circle cx="12" cy="16.5" r="2"/></symbol>
-  <symbol id="w-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
+  <symbol id="w-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
   <symbol id="w-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></symbol>
   <symbol id="w-dots" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="6" r="2"/><circle cx="12" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="12" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
 <!-- 2026-09-27, tour chapters 4-5: the app's Material icons for the multisig import, the Liquid pages and LiquiDEX -->
@@ -179,55 +176,21 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
 
 <main id="main">
 
-<!-- HERO · the name, the three words, the platforms; the knight that turns into the logo -->
+<!-- HERO · what the wallet is and for whom, the two actions, the alpha notice under them; the knight on guard -->
 <section class="sec wh" id="top" aria-labelledby="h-wh">
   <div class="wrap">
     <div class="wh-copy">
-      <p class="label"><strong>Il wallet del protocollo</strong></p>
-      <h1 class="display" id="h-wh">Templar Wallet.</h1>
-      <ul class="pillars" aria-label="Tre cose">
-        <li><svg class="way-ic" aria-hidden="true"><use href="#w-branch"/></svg>Open source</li>
-        <li><svg class="way-ic" aria-hidden="true"><use href="#w-tap"/></svg>Facile</li>
-        <li><svg class="way-ic" aria-hidden="true"><use href="#w-signpost"/></svg>Guidato</li>
-      </ul>
-      <p class="lede">Bitcoin e Liquid in un'app sola. Le chiavi restano tue e firmano anche su Templar Lend.</p>
-      <p class="dl-alpha"><i class="dot" aria-hidden="true"></i>Alpha &middot; rete di prova</p>
+      <h1 class="display" id="h-wh">Il wallet Bitcoin e Liquid che ti guida a ogni passo</h1>
+      <p class="lede">Open source, con una chiave o molte, software o hardware. Le chiavi restano tue e firmano anche i prestiti di Templar Lend.</p>
       <div class="wh-ctas">
-        <a class="cta" href="#scarica"><span>Scarica Templar</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
-        <a class="btn" href="#tour">Guarda il tour &darr;</a>
+        <a class="cta" href="#scarica">Scarica Templar</a>
+        <a class="btn" href="#tour">Guarda il tour</a>
       </div>
-      <p class="wh-os-k">Disponibile per</p>
-      <ul class="wh-os">
-        <li><svg aria-hidden="true"><use href="#m-apple"/></svg>macOS</li>
-        <li><svg aria-hidden="true"><use href="#m-windows"/></svg>Windows</li>
-        <li><svg aria-hidden="true"><use href="#m-linux"/></svg>Linux</li>
-        <li><svg aria-hidden="true"><use href="#m-android"/></svg>Android</li>
-      </ul>
+      <p class="wh-alpha"><i class="dot" aria-hidden="true"></i>Versione alpha: funziona solo sulla rete di prova, con monete senza valore</p>
     </div>
     <div class="wh-stage wh-knight">
       <TemplarKnight label="Templar Wallet" />
     </div>
-  </div>
-</section>
-
-<!-- ALPHA · what the alpha does today and what is still being built; the same classes on the landing (plan S4) -->
-<section class="alpha-band" aria-label="Stato del software">
-  <div class="wrap ab-in">
-    <span class="tag tag-warn"><i class="dot"></i>Alpha</span>
-    <p class="ab-t">Solo rete di prova, con monete senza valore.</p>
-    <details class="ab-more"><summary><i class="plus-i" aria-hidden="true"></i><span>Cosa vuol dire</span></summary>
-      <div class="ab-cols">
-        <div><p class="label">Oggi</p><ul>
-          <li>Bitcoin e Liquid su testnet.</li>
-          <li>Dal computer firma i prestiti di Templar Lend.</li>
-        </ul></div>
-        <div><p class="label">In sviluppo</p><ul>
-          <li>Firma dei prestiti su Android.</li>
-          <li>App per iOS.</li>
-          <li>Mainnet, dopo i controlli.</li>
-        </ul></div>
-      </div>
-    </details>
   </div>
 </section>
 
@@ -238,7 +201,7 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
 <section class="sec tour" data-nav="Tour" id="tour" aria-labelledby="h-t">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="h2 sec-t" id="h-t"><span class="sec-n" aria-hidden="true">001</span>Il wallet all'opera</h2>
+      <h2 class="h2 sec-t" id="h-t">Il wallet all'opera</h2>
     </div>
     <!-- phones (≤767px): the seven chapters as a swipe strip, a screenshot each (card 7: a drawing of the signing screen until a capture exists); the drawn tour below is desktop only -->
     <div class="only-phone mob-tour-wrap">
@@ -246,40 +209,40 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
         <div class="mt-card" data-ch="dash">
           <div class="mt-slot"><div class="mt-shot"><picture><source srcset="/assets/img/wallet/dashboard-dark.webp" type="image/webp"><img src="/assets/img/wallet/dashboard-dark.jpg" alt="La dashboard: patrimonio, grafico e le schede Bitcoin e Liquid" width="1280" height="800" loading="lazy" decoding="async"></picture></div></div>
           <h3 class="mt-t"><span class="mt-n" aria-hidden="true">1</span>Il saldo</h3>
-          <p class="mt-p">Bitcoin e Liquid insieme, nella tua valuta o in sats.</p>
+          <p class="mt-p">Bitcoin e Liquid insieme, nella tua valuta o in sats</p>
         </div>
         <div class="mt-card" data-ch="send">
           <div class="mt-slot"><div class="mt-shot"><picture><source srcset="/assets/img/wallet/send-review.webp" type="image/webp"><img src="/assets/img/wallet/send-review.jpg" alt="La revisione di un invio: monete spese, destinatario, resto e commissione" width="1280" height="800" loading="lazy" decoding="async"></picture></div></div>
           <h3 class="mt-t"><span class="mt-n" aria-hidden="true">2</span>Inviare</h3>
-          <p class="mt-p">Sei passi, e prima della firma il disegno della transazione.</p>
+          <p class="mt-p">Sei passi, e prima della firma il disegno della transazione</p>
         </div>
         <div class="mt-card" data-ch="coins">
           <div class="mt-slot"><div class="mt-shot"><picture><source srcset="/assets/img/wallet/utxos.webp" type="image/webp"><img src="/assets/img/wallet/utxos.jpg" alt="Le monete del wallet, disegnate come banconote" width="1280" height="800" loading="lazy" decoding="async"></picture></div></div>
           <h3 class="mt-t"><span class="mt-n" aria-hidden="true">3</span>Le monete</h3>
-          <p class="mt-p">Etichetta, congela o unisci le singole monete.</p>
+          <p class="mt-p">Etichetta, congela o unisci le singole monete</p>
         </div>
         <div class="mt-card" data-ch="keys">
           <div class="mt-slot"><div class="mt-shot"><picture><source srcset="/assets/img/wallet/multisig-threshold.webp" type="image/webp"><img src="/assets/img/wallet/multisig-threshold.jpg" alt="La soglia del multisig: 2 chiavi su 3" width="1280" height="800" loading="lazy" decoding="async"></picture></div></div>
           <h3 class="mt-t"><span class="mt-n" aria-hidden="true">4</span>Multisig e hardware wallet</h3>
-          <p class="mt-p">Più firme per spendere, anche con un hardware wallet.</p>
+          <p class="mt-p">Più firme per spendere, anche con un hardware wallet</p>
         </div>
         <div class="mt-card" data-ch="liquid">
           <div class="mt-slot"><div class="mt-shot"><picture><source srcset="/assets/img/wallet/liquid.webp" type="image/webp"><img src="/assets/img/wallet/liquid.jpg" alt="La pagina Liquid: operazioni sugli asset e asset posseduti" width="1280" height="800" loading="lazy" decoding="async"></picture></div></div>
           <h3 class="mt-t"><span class="mt-n" aria-hidden="true">5</span>Asset su Liquid</h3>
-          <p class="mt-p">Importi riservati, asset tuoi e scambi su LiquiDEX.</p>
+          <p class="mt-p">Importi riservati, asset tuoi e scambi su LiquiDEX</p>
         </div>
         <div class="mt-card" data-ch="open">
           <div class="mt-slot"><div class="mt-shot"><picture><source srcset="/assets/img/wallet/wallet-info.webp" type="image/webp"><img src="/assets/img/wallet/wallet-info.jpg" alt="Le informazioni del wallet: chiavi e descrittori" width="1280" height="800" loading="lazy" decoding="async"></picture></div></div>
           <h3 class="mt-t"><span class="mt-n" aria-hidden="true">6</span>Com'è fatto</h3>
-          <p class="mt-p">Schermate in Flutter, motore in Rust, frasi di recupero cifrate.</p>
+          <p class="mt-p">Schermate in Flutter, motore in Rust, frasi di recupero cifrate</p>
         </div>
         <div class="mt-card" data-ch="sign">
           <div class="mt-slot"><div class="mt-shot"><picture><source srcset="/assets/img/wallet/sign-compare-drawn.webp" type="image/webp"><img src="/assets/img/wallet/sign-compare-drawn.jpg" alt="Disegno della richiesta di firma: a sinistra cosa dice il sito, a destra cosa legge il wallet" width="1280" height="800" loading="lazy" decoding="async"></picture></div></div>
           <h3 class="mt-t"><span class="mt-n" aria-hidden="true">7</span>Firma per Templar Lend</h3>
-          <p class="mt-p">Il sito prepara il prestito, tu controlli e firmi nel wallet.</p>
+          <p class="mt-p">Il sito prepara il prestito, tu controlli e firmi nel wallet</p>
         </div>
       </div>
-      <p class="mt-note">Il tour animato &egrave; nella versione per computer.</p>
+      <p class="mt-note">Il tour animato &egrave; nella versione per computer</p>
     </div>
     <div class="tour-in reveal only-desktop" id="tour-in" data-tour>
       <div class="tour-chs">
@@ -287,7 +250,7 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
           <button type="button" class="tr-h" id="tr-dash" data-ch="dash" aria-expanded="true" aria-controls="ch-dash"><span class="tr-n">1</span><span class="tr-t">Il saldo</span></button>
           <div class="tr-more"><div>
             <div class="tr-box">
-              <p>Bitcoin e Liquid nella prima schermata.</p>
+              <p>Bitcoin e Liquid nella prima schermata</p>
               <b class="tr-bar" aria-hidden="true"></b>
             </div>
           </div></div>
@@ -295,10 +258,10 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
         <div class="sc chapter is-active" id="ch-dash" data-scene="dash" role="region" aria-labelledby="tr-dash">
             <div class="sc-top">
               <ol class="sc-steps">
-                <li class="sc-step" data-d="5" data-cam="tilt"><h3 class="sc-k">Il patrimonio</h3><p class="sc-p">Il totale in sats o in sette valute, con il grafico nel tempo.</p></li>
-                <li class="sc-step" data-d="4.6" data-cam="flat"><h3 class="sc-k">Una scheda per rete</h3><p class="sc-p">Bitcoin mostra le ultime operazioni, Liquid gli asset che tieni.</p></li>
-                <li class="sc-step" data-d="4.8" data-cam="flat"><h3 class="sc-k">Cifre coperte</h3><p class="sc-p">Un tocco sull'occhio nasconde le cifre, tranne quelle da firmare.</p></li>
-                <li class="sc-step" data-d="4.2" data-cam="flat"><h3 class="sc-k">Chiaro o scuro</h3><p class="sc-p">Il sole in basso a sinistra cambia tema.</p></li>
+                <li class="sc-step" data-d="5" data-cam="tilt"><h3 class="sc-k">Il patrimonio</h3><p class="sc-p">Il totale in sats o in sette valute, con il grafico nel tempo</p></li>
+                <li class="sc-step" data-d="4.6" data-cam="flat"><h3 class="sc-k">Una scheda per rete</h3><p class="sc-p">Bitcoin mostra le ultime operazioni, Liquid gli asset che tieni</p></li>
+                <li class="sc-step" data-d="4.8" data-cam="flat"><h3 class="sc-k">Cifre coperte</h3><p class="sc-p">Un tocco sull'occhio nasconde le cifre, tranne quelle da firmare</p></li>
+                <li class="sc-step" data-d="4.2" data-cam="flat"><h3 class="sc-k">Chiaro o scuro</h3><p class="sc-p">Il sole in basso a sinistra cambia tema</p></li>
               </ol>
             </div>
             <div class="sc-body">
@@ -381,7 +344,7 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
           <div class="tr-more"><div>
             <div class="tr-box">
               <p>Sei passi, una domanda alla volta. Firmi con password o Touch ID.</p>
-              <p class="tr-links"><a href="/wallet/docs/#ricevi-invia">La guida <span aria-hidden="true">&rarr;</span></a></p>
+              <p class="tr-links"><a href="/wallet/docs/#ricevi-invia">La guida</a></p>
               <b class="tr-bar" aria-hidden="true"></b>
             </div>
           </div></div>
@@ -389,12 +352,12 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
         <div class="sc chapter" id="ch-send" data-scene="send" role="region" aria-labelledby="tr-send">
             <div class="sc-top">
               <ol class="sc-steps">
-                <li class="sc-step" data-d="4.6" data-cam="flat"><h3 class="sc-k">Nuova o da co-firmare</h3><p class="sc-p">La co-firma passa la transazione da un firmatario all'altro.</p></li>
-                <li class="sc-step" data-d="4.2" data-cam="flat"><h3 class="sc-k">Quale rete</h3><p class="sc-p">Su Liquid una transazione può pagare in più asset.</p></li>
+                <li class="sc-step" data-d="4.6" data-cam="flat"><h3 class="sc-k">Nuova o da co-firmare</h3><p class="sc-p">La co-firma passa la transazione da un firmatario all'altro</p></li>
+                <li class="sc-step" data-d="4.2" data-cam="flat"><h3 class="sc-k">Quale rete</h3><p class="sc-p">Su Liquid una transazione può pagare in più asset</p></li>
                 <li class="sc-step" data-d="5.2" data-cam="flat"><h3 class="sc-k">Quali monete</h3><p class="sc-p">A mano, per non mescolare provenienze diverse. Su Liquid è automatico.</p></li>
                 <li class="sc-step" data-d="4.4" data-cam="flat"><h3 class="sc-k">Destinatari</h3><p class="sc-p">Incolla o scansiona l'indirizzo. Un'uscita in più paga una seconda persona.</p></li>
                 <li class="sc-step" data-d="4.6" data-cam="flat"><h3 class="sc-k">La commissione</h3><p class="sc-p">Più è alta, prima entra in un blocco. Su Liquid è fissa e bassissima.</p></li>
-                <li class="sc-step" data-d="6.4" data-cam="zoom"><h3 class="sc-k">La revisione</h3><p class="sc-p">Tre frecce: al destinatario, al tuo resto, alla commissione.</p></li>
+                <li class="sc-step" data-d="6.4" data-cam="zoom"><h3 class="sc-k">La revisione</h3><p class="sc-p">Tre frecce: al destinatario, al tuo resto, alla commissione</p></li>
               </ol>
             </div>
             <div class="sc-body">
@@ -523,8 +486,8 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
           <button type="button" class="tr-h" id="tr-coins" data-ch="coins" aria-expanded="true" aria-controls="ch-coins"><span class="tr-n">3</span><span class="tr-t">Le monete</span></button>
           <div class="tr-more"><div>
             <div class="tr-box">
-              <p>Ogni moneta è una banconota, più grande se vale di più.</p>
-              <p class="tr-links"><a href="/wallet/docs/#monete">La guida <span aria-hidden="true">&rarr;</span></a></p>
+              <p>Ogni moneta è una banconota, più grande se vale di più</p>
+              <p class="tr-links"><a href="/wallet/docs/#monete">La guida</a></p>
               <b class="tr-bar" aria-hidden="true"></b>
             </div>
           </div></div>
@@ -532,10 +495,10 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
         <div class="sc chapter" id="ch-coins" data-scene="coins" role="region" aria-labelledby="tr-coins">
             <div class="sc-top">
               <ol class="sc-steps">
-                <li class="sc-step" data-d="4.6" data-cam="tilt"><h3 class="sc-k">Le taglie</h3><p class="sc-p">La polvere vale meno della commissione per spenderla: il wallet la segnala.</p></li>
-                <li class="sc-step" data-d="5.2" data-cam="flat"><h3 class="sc-k">Un'etichetta</h3><p class="sc-p">Il nome resta su questo dispositivo, mai sulla blockchain.</p></li>
-                <li class="sc-step" data-d="5" data-cam="flat"><h3 class="sc-k">Congela</h3><p class="sc-p">Resta nel saldo, ma il wallet non la spende, chiunque lo chieda.</p></li>
-                <li class="sc-step" data-d="5" data-cam="flat"><h3 class="sc-k">Unisci</h3><p class="sc-p">Le monete scelte diventano una, con la stessa revisione di un invio.</p></li>
+                <li class="sc-step" data-d="4.6" data-cam="tilt"><h3 class="sc-k">Le taglie</h3><p class="sc-p">La polvere vale meno della commissione per spenderla: il wallet la segnala</p></li>
+                <li class="sc-step" data-d="5.2" data-cam="flat"><h3 class="sc-k">Un'etichetta</h3><p class="sc-p">Il nome resta su questo dispositivo, mai sulla blockchain</p></li>
+                <li class="sc-step" data-d="5" data-cam="flat"><h3 class="sc-k">Congela</h3><p class="sc-p">Resta nel saldo, ma il wallet non la spende, chiunque lo chieda</p></li>
+                <li class="sc-step" data-d="5" data-cam="flat"><h3 class="sc-k">Unisci</h3><p class="sc-p">Le monete scelte diventano una, con la stessa revisione di un invio</p></li>
               </ol>
             </div>
             <div class="sc-body">
@@ -603,8 +566,8 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
           <button type="button" class="tr-h" id="tr-keys" data-ch="keys" aria-expanded="true" aria-controls="ch-keys"><span class="tr-n">4</span><span class="tr-t">Multisig e hardware wallet</span></button>
           <div class="tr-more"><div>
             <div class="tr-box">
-              <p>Più firme per spendere, con chiavi nell'app o su un hardware wallet.</p>
-              <p class="tr-links"><a href="/wallet/docs/#hardware">La guida <span aria-hidden="true">&rarr;</span></a></p>
+              <p>Più firme per spendere, con chiavi nell'app o su un hardware wallet</p>
+              <p class="tr-links"><a href="/wallet/docs/#hardware">La guida</a></p>
               <b class="tr-bar" aria-hidden="true"></b>
             </div>
           </div></div>
@@ -612,11 +575,11 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
         <div class="sc chapter" id="ch-keys" data-scene="keys" role="region" aria-labelledby="tr-keys">
             <div class="sc-top">
               <ol class="sc-steps">
-                <li class="sc-step" data-d="4.6" data-cam="flat"><h3 class="sc-k">Una chiave o più chiavi</h3><p class="sc-p">Più chiavi per somme grandi o per fondi di più persone.</p></li>
-                <li class="sc-step" data-d="4.6" data-cam="flat"><h3 class="sc-k">La soglia</h3><p class="sc-p">Fino a nove chiavi, e una può nascere qui.</p></li>
+                <li class="sc-step" data-d="4.6" data-cam="flat"><h3 class="sc-k">Una chiave o più chiavi</h3><p class="sc-p">Più chiavi per somme grandi o per fondi di più persone</p></li>
+                <li class="sc-step" data-d="4.6" data-cam="flat"><h3 class="sc-k">La soglia</h3><p class="sc-p">Fino a nove chiavi, e una può nascere qui</p></li>
                 <li class="sc-step" data-d="5.6" data-cam="zoom"><h3 class="sc-k">Cavo o QR</h3><p class="sc-p">Jade e Ledger via cavo, SeedSigner via QR. Su Liquid firmano Jade e chiavi software.</p></li>
-                <li class="sc-step" data-d="4.2" data-cam="back"><h3 class="sc-k">Una chiave persa</h3><p class="sc-p">Con 2 su 3, le altre due firmano ancora.</p></li>
-                <li class="sc-step" data-d="3.8" data-cam="back"><h3 class="sc-k">Una chiave rubata</h3><p class="sc-p">Da sola non basta per spendere.</p></li>
+                <li class="sc-step" data-d="4.2" data-cam="back"><h3 class="sc-k">Una chiave persa</h3><p class="sc-p">Con 2 su 3, le altre due firmano ancora</p></li>
+                <li class="sc-step" data-d="3.8" data-cam="back"><h3 class="sc-k">Una chiave rubata</h3><p class="sc-p">Da sola non basta per spendere</p></li>
               </ol>
             </div>
             <div class="sc-body">
@@ -714,8 +677,8 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
           <button type="button" class="tr-h" id="tr-liquid" data-ch="liquid" aria-expanded="true" aria-controls="ch-liquid"><span class="tr-n">5</span><span class="tr-t">Asset su Liquid</span></button>
           <div class="tr-more"><div>
             <div class="tr-box">
-              <p>La rete accanto a Bitcoin: un blocco al minuto e asset che chiunque può emettere.</p>
-              <p class="tr-links"><a href="/wallet/docs/#liquid">La guida <span aria-hidden="true">&rarr;</span></a></p>
+              <p>La rete accanto a Bitcoin: un blocco al minuto e asset che chiunque può emettere</p>
+              <p class="tr-links"><a href="/wallet/docs/#liquid">La guida</a></p>
               <b class="tr-bar" aria-hidden="true"></b>
             </div>
           </div></div>
@@ -723,11 +686,11 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
         <div class="sc chapter" id="ch-liquid" data-scene="liquid" role="region" aria-labelledby="tr-liquid">
             <div class="sc-top">
               <ol class="sc-steps">
-                <li class="sc-step" data-d="4.8" data-cam="tilt"><h3 class="sc-k">Importi riservati</h3><p class="sc-p">Chi guarda la rete vede le transazioni, non importi né asset.</p></li>
-                <li class="sc-step" data-d="5.4" data-cam="flat"><h3 class="sc-k">Emetti un asset</h3><p class="sc-p">Il dominio lega l'asset a un tuo sito: chiunque verifica chi l'ha emesso.</p></li>
-                <li class="sc-step" data-d="5.8" data-cam="flat"><h3 class="sc-k">Quantità e riemissione</h3><p class="sc-p">In unità base: con 2 decimali, 100.000 diventa 1.000,00 TEST.</p></li>
-                <li class="sc-step" data-d="6" data-cam="flat"><h3 class="sc-k">Riemetti o brucia</h3><p class="sc-p">Chi tiene il token di riemissione aumenta la quantità; bruciare la riduce.</p></li>
-                <li class="sc-step" data-d="5.4" data-cam="flat"><h3 class="sc-k">Scambi su LiquiDEX</h3><p class="sc-p">Una sola transazione: passano tutti e due gli asset, o nessuno.</p></li>
+                <li class="sc-step" data-d="4.8" data-cam="tilt"><h3 class="sc-k">Importi riservati</h3><p class="sc-p">Chi guarda la rete vede le transazioni, non importi né asset</p></li>
+                <li class="sc-step" data-d="5.4" data-cam="flat"><h3 class="sc-k">Emetti un asset</h3><p class="sc-p">Il dominio lega l'asset a un tuo sito: chiunque verifica chi l'ha emesso</p></li>
+                <li class="sc-step" data-d="5.8" data-cam="flat"><h3 class="sc-k">Quantità e riemissione</h3><p class="sc-p">In unità base: con 2 decimali, 100.000 diventa 1.000,00 TEST</p></li>
+                <li class="sc-step" data-d="6" data-cam="flat"><h3 class="sc-k">Riemetti o brucia</h3><p class="sc-p">Chi tiene il token di riemissione aumenta la quantità; bruciare la riduce</p></li>
+                <li class="sc-step" data-d="5.4" data-cam="flat"><h3 class="sc-k">Scambi su LiquiDEX</h3><p class="sc-p">Una sola transazione: passano tutti e due gli asset, o nessuno</p></li>
               </ol>
             </div>
             <div class="sc-body">
@@ -860,8 +823,8 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
           <button type="button" class="tr-h" id="tr-open" data-ch="open" aria-expanded="true" aria-controls="ch-open"><span class="tr-n">6</span><span class="tr-t">Com'è fatto</span></button>
           <div class="tr-more"><div>
             <div class="tr-box">
-              <p>Tre strati, uno dentro l'altro: i raggi X li separano.</p>
-              <p class="tr-links"><a href="#codice">Il codice <span aria-hidden="true">&rarr;</span></a></p>
+              <p>Tre strati, uno dentro l'altro: i raggi X li separano</p>
+              <p class="tr-links"><a href="#codice">Il codice</a></p>
               <b class="tr-bar" aria-hidden="true"></b>
             </div>
           </div></div>
@@ -869,9 +832,9 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
         <div class="sc chapter" id="ch-open" data-scene="open" role="region" aria-labelledby="tr-open">
             <div class="sc-top">
               <ol class="sc-steps">
-                <li class="sc-step" data-d="5" data-cam="flat"><h3 class="sc-k">La scocca</h3><p class="sc-p">Schermate scritte una volta in Flutter, uguali su computer e Android.</p></li>
-                <li class="sc-step" data-d="5.2" data-cam="open"><h3 class="sc-k">Il motore sotto</h3><p class="sc-p">In Rust, sul tuo dispositivo: prepara e firma le transazioni.</p></li>
-                <li class="sc-step" data-d="5.2" data-cam="open"><h3 class="sc-k">La cassaforte</h3><p class="sc-p">Senza la password dell'app, le frasi di recupero sul disco sono illeggibili.</p></li>
+                <li class="sc-step" data-d="5" data-cam="flat"><h3 class="sc-k">La scocca</h3><p class="sc-p">Schermate scritte una volta in Flutter, uguali su computer e Android</p></li>
+                <li class="sc-step" data-d="5.2" data-cam="open"><h3 class="sc-k">Il motore sotto</h3><p class="sc-p">In Rust, sul tuo dispositivo: prepara e firma le transazioni</p></li>
+                <li class="sc-step" data-d="5.2" data-cam="open"><h3 class="sc-k">La cassaforte</h3><p class="sc-p">Senza la password dell'app, le frasi di recupero sul disco sono illeggibili</p></li>
               </ol>
             </div>
             <div class="sc-body">
@@ -967,7 +930,7 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
           <div class="tr-more"><div>
             <div class="tr-box">
               <p>Il sito prepara il prestito. Tu controlli e firmi nel wallet.</p>
-              <p class="tr-links"><a href="/wallet/docs/#protocollo-collega">La guida <span aria-hidden="true">&rarr;</span></a></p>
+              <p class="tr-links"><a href="/wallet/docs/#protocollo-collega">La guida</a></p>
               <b class="tr-bar" aria-hidden="true"></b>
             </div>
           </div></div>
@@ -975,10 +938,10 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
         <div class="sc chapter" id="ch-sign" data-scene="sign" role="region" aria-labelledby="tr-sign">
             <div class="sc-top">
               <ol class="sc-steps">
-                <li class="sc-step" data-d="5.6" data-cam="focus"><h3 class="sc-k">Collega una volta</h3><p class="sc-p">Il sito vede saldo e movimenti e prepara i prestiti, ma non può spendere.</p></li>
-                <li class="sc-step" data-d="4.8" data-cam="turn"><h3 class="sc-k">Il link</h3><p class="sc-p">Il tasto sul sito apre la richiesta nel wallet, senza estensioni del browser.</p></li>
-                <li class="sc-step" data-d="6.4" data-cam="cmp"><h3 class="sc-k">Confronta</h3><p class="sc-p">Controlli tu: importo e collaterale devono combaciare nelle due colonne.</p></li>
-                <li class="sc-step" data-d="6.4" data-cam="focus"><h3 class="sc-k">Firma</h3><p class="sc-p">La firma va al sito, che aggiunge quella dell'altra parte e invia la transazione.</p></li>
+                <li class="sc-step" data-d="5.6" data-cam="focus"><h3 class="sc-k">Collega una volta</h3><p class="sc-p">Il sito vede saldo e movimenti e prepara i prestiti, ma non può spendere</p></li>
+                <li class="sc-step" data-d="4.8" data-cam="turn"><h3 class="sc-k">Il link</h3><p class="sc-p">Il tasto sul sito apre la richiesta nel wallet, senza estensioni del browser</p></li>
+                <li class="sc-step" data-d="6.4" data-cam="cmp"><h3 class="sc-k">Confronta</h3><p class="sc-p">Controlli tu: importo e collaterale devono combaciare nelle due colonne</p></li>
+                <li class="sc-step" data-d="6.4" data-cam="focus"><h3 class="sc-k">Firma</h3><p class="sc-p">La firma va al sito, che aggiunge quella dell'altra parte e invia la transazione</p></li>
               </ol>
             </div>
             <div class="sc-body">
@@ -1094,13 +1057,15 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
   </div>
 </section>
 
+<HardwareReady lang="it" />
+
 <!-- W/002 · CONFRONTO — eight rows (the cofounder's list, 2026-09-27; row 8 = decision C7), four wallets, names only
      (no third-party marks). One of three marks per cell (full / half / empty ring, drawn in CSS) and a 2–6 word note.
      Facts checked 2026-09-27 (research: wallet-cmp.md). On phones wallet.js rebuilds it as a strip of eight cards. -->
 <section class="sec" id="confronto" data-nav="Confronto" aria-labelledby="h-c">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="h2 sec-t" id="h-c"><span class="sec-n" aria-hidden="true">002</span>Accanto agli altri wallet</h2>
+      <h2 class="h2 sec-t" id="h-c">Accanto agli altri wallet</h2>
     </div>
     <div class="cm reveal">
       <p class="cm-key" aria-hidden="true"><span class="is-yes"><span class="cm-m"></span>S&igrave;</span><span class="is-part"><span class="cm-m"></span>In parte</span><span class="is-no"><span class="cm-m"></span>No</span></p>
@@ -1149,7 +1114,7 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
             <td class="is-no" data-w="AQUA"><span class="cm-m" aria-hidden="true"></span><span class="sr-only">No. </span><span class="cm-n">niente multisig n&eacute; hardware</span></td></tr>
         </tbody>
       </table>
-      <p class="cm-note">Verificato il 27 settembre 2026 su siti ufficiali, guide e codice.</p>
+      <p class="cm-note">Verificato il 27 settembre 2026 su siti ufficiali, guide e codice</p>
       <details class="more cm-src"><summary><span class="plus-i" aria-hidden="true"></span>Fonti, e perch&eacute; questi tre</summary>
         <div><p>Blockstream app &egrave; il pi&ugrave; maturo con Liquid, Sparrow il riferimento sul computer, AQUA il pi&ugrave; facile sul telefono.</p>
         <ul class="cm-links">
@@ -1169,7 +1134,7 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
 <section class="sec" id="scarica" data-nav="Scarica" aria-labelledby="h-d">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="h2 sec-t" id="h-d"><span class="sec-n" aria-hidden="true">003</span>Scarica Templar Wallet</h2>
+      <h2 class="h2 sec-t" id="h-d">Scarica Templar Wallet</h2>
     </div>
     <div class="dl reveal" data-os-pick>
       <div class="os-tabs" role="tablist" aria-label="Scegli il sistema">
@@ -1206,8 +1171,8 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
               <div class="is-wide"><dt>Sistema</dt><dd>macOS 10.15 o successivo</dd></div>
             </dl>
             <p class="dl-alpha"><i class="dot" aria-hidden="true"></i>Alpha &middot; rete di prova &middot; non notarizzata</p>
-            <a class="cta" href="https://github.com/0xB4LdW1n/TemplarWallet/releases/latest/download/TemplarWallet-macos.dmg" rel="noopener"><svg class="os-ic" aria-hidden="true"><use href="#m-apple"/></svg><span>Scarica per macOS</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
-            <p class="os-note">Al primo avvio macOS chiede di aprirla comunque. <a href="/wallet/docs/#installa">Come fare &rarr;</a></p>
+            <a class="cta" href="https://github.com/0xB4LdW1n/TemplarWallet/releases/latest/download/TemplarWallet-macos.dmg" rel="noopener"><svg aria-hidden="true"><use href="#m-apple"/></svg>Scarica per macOS</a>
+            <p class="os-note">Al primo avvio macOS chiede di aprirla comunque. <a href="/wallet/docs/#installa">Come fare</a></p>
             <p class="os-alt"><a href="/wallet/docs/#verifica">Verifica il download</a></p>
           </div>
           <div class="os-panel" id="os-windows" role="tabpanel" aria-labelledby="os-tab-windows" data-os="windows">
@@ -1218,8 +1183,8 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
               <div class="is-wide"><dt>Sistema</dt><dd>Windows 10 (1809+) o 11</dd></div>
             </dl>
             <p class="dl-alpha"><i class="dot" aria-hidden="true"></i>Alpha &middot; rete di prova &middot; build non firmata</p>
-            <a class="cta" href="https://github.com/0xB4LdW1n/TemplarWallet/releases/latest/download/TemplarWallet-windows-x64-setup.exe" rel="noopener"><svg class="os-ic" aria-hidden="true"><use href="#m-windows"/></svg><span>Scarica per Windows</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
-            <p class="os-note">Al primo avvio SmartScreen chiede una conferma. <a href="/wallet/docs/#installa">Come fare &rarr;</a></p>
+            <a class="cta" href="https://github.com/0xB4LdW1n/TemplarWallet/releases/latest/download/TemplarWallet-windows-x64-setup.exe" rel="noopener"><svg aria-hidden="true"><use href="#m-windows"/></svg>Scarica per Windows</a>
+            <p class="os-note">Al primo avvio SmartScreen chiede una conferma. <a href="/wallet/docs/#installa">Come fare</a></p>
             <p class="os-alt"><a href="/wallet/docs/#verifica">Verifica il download</a> &middot;<a href="https://github.com/0xB4LdW1n/TemplarWallet/releases/latest/download/TemplarWallet-windows-x64.zip" rel="noopener">.zip portatile</a> (non apre i link del protocollo)</p>
           </div>
           <div class="os-panel" id="os-linux" role="tabpanel" aria-labelledby="os-tab-linux" data-os="linux">
@@ -1230,11 +1195,11 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
               <div class="is-wide"><dt>Sistema</dt><dd>Ubuntu 22.04, Debian 12 o successive</dd></div>
             </dl>
             <p class="dl-alpha"><i class="dot" aria-hidden="true"></i>Alpha &middot; rete di prova &middot; build non firmata</p>
-            <a class="cta" href="https://github.com/0xB4LdW1n/TemplarWallet/releases/latest/download/TemplarWallet-linux-x64.tar.gz" rel="noopener"><svg class="os-ic" aria-hidden="true"><use href="#m-linux"/></svg><span>Scarica per Linux</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
-            <p class="os-note">Si estrae e si avvia. <a href="/wallet/docs/#installa">Come fare &rarr;</a></p>
+            <a class="cta" href="https://github.com/0xB4LdW1n/TemplarWallet/releases/latest/download/TemplarWallet-linux-x64.tar.gz" rel="noopener"><svg aria-hidden="true"><use href="#m-linux"/></svg>Scarica per Linux</a>
+            <p class="os-note">Si estrae e si avvia. <a href="/wallet/docs/#installa">Come fare</a></p>
             <p class="os-alt"><a href="/wallet/docs/#verifica">Verifica il download</a></p>
           </div>
-          <p class="os-all"><a href="https://github.com/0xB4LdW1n/TemplarWallet/releases" rel="noopener">Tutte le versioni &rarr;</a></p>
+          <p class="os-all"><a href="https://github.com/0xB4LdW1n/TemplarWallet/releases" rel="noopener">Tutte le versioni</a></p>
         </div>
       </div>
     </div>
@@ -1248,8 +1213,8 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
       </div>
       <div class="and-copy">
         <p class="label"><svg class="and-ic" aria-hidden="true"><use href="#m-android"/></svg>Android <span class="os-you and-you">il tuo</span></p>
-        <h3 class="h2 and-h">Anche in tasca.</h3>
-        <p class="and-p">Lo stesso wallet, sul telefono.</p>
+        <h3 class="h2 and-h">Anche in tasca</h3>
+        <p class="and-p">Lo stesso wallet, sul telefono</p>
         <dl class="os-kv">
           <div><dt>File</dt><dd>.apk</dd></div>
           <div><dt>Processore</dt><dd>arm64</dd></div>
@@ -1257,15 +1222,14 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
         </dl>
         <p class="dl-alpha"><i class="dot" aria-hidden="true"></i>Alpha &middot; rete di prova &middot; non firma ancora i prestiti</p>
         <div class="and-btns">
-          <a class="btn and-cta" href="https://github.com/0xB4LdW1n/TemplarWallet/releases/latest/download/TemplarWallet-android-arm64.apk" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#m-android"/></svg>Scarica l'APK</a>
-          <span class="btn is-soon" aria-disabled="true"><svg class="ic" aria-hidden="true"><use href="#m-apple"/></svg>iOS <em>in arrivo</em></span>
+          <a class="btn and-cta" href="https://github.com/0xB4LdW1n/TemplarWallet/releases/latest/download/TemplarWallet-android-arm64.apk" rel="noopener"><svg aria-hidden="true"><use href="#m-android"/></svg>Scarica l'APK</a>
+          <span class="btn is-soon" aria-disabled="true"><svg aria-hidden="true"><use href="#m-apple"/></svg>iOS <em>in arrivo</em></span>
         </div>
         <p class="os-alt">Emulatore o dispositivo x86_64? <a href="https://github.com/0xB4LdW1n/TemplarWallet/releases/latest/download/TemplarWallet-android-x86_64.apk" rel="noopener">APK x86_64</a> &middot; <a href="https://github.com/0xB4LdW1n/TemplarWallet/releases" rel="noopener">Tutte le versioni</a></p>
-        <p class="os-note">Fuori da Google Play: Android chiede il permesso di installare. <a href="/wallet/docs/#installa">Come fare &rarr;</a></p>
+        <p class="os-note">Fuori da Google Play: Android chiede il permesso di installare. <a href="/wallet/docs/#installa">Come fare</a></p>
       </div>
     </div>
-    <p class="dl-alpha dl-src-alpha"><i class="dot" aria-hidden="true"></i>Alpha &middot; rete di prova</p>
-    <p class="dl-src">Preferisci compilarlo? <a href="/wallet/docs/#sorgente">Dal sorgente &rarr;</a></p>
+    <p class="dl-src">Preferisci compilarlo? <a href="/wallet/docs/#sorgente">Dal sorgente</a></p>
   </div>
 </section>
 
@@ -1273,31 +1237,27 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
 <section class="sec" id="codice" data-nav="Codice" aria-labelledby="h-g">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="h2 sec-t" id="h-g"><span class="sec-n" aria-hidden="true">004</span>Il codice &egrave; open source</h2>
+      <h2 class="h2 sec-t" id="h-g">Il codice &egrave; open source</h2>
     </div>
     <div class="gh reveal">
-      <div class="gh-mark"><svg aria-hidden="true"><use href="#m-github"/></svg></div>
       <div class="gh-main">
         <p class="gh-repo">github.com/0xB4LdW1n/TemplarWallet</p>
         <h3 class="gh-t">Tutto in un repository</h3>
-        <p class="gh-p">L'app, il motore e il connector del protocollo.</p>
+        <p class="gh-p">L'app, il motore e il connector del protocollo</p>
+        <p class="gh-stack">Rust &middot; Flutter &middot; licenza MIT</p>
         <div class="gh-clone"><code>git clone https://github.com/<wbr>0xB4LdW1n/<wbr>TemplarWallet.git</code><button type="button" class="gh-copy" data-copy="git clone https://github.com/0xB4LdW1n/TemplarWallet.git" data-copied="Copiato">Copia</button></div>
         <div class="gh-ctas">
-          <a class="cta" href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener"><svg class="gh-ic" aria-hidden="true"><use href="#m-github"/></svg><span>Leggi il codice</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
-          <a class="btn" href="https://github.com/0xB4LdW1n/TemplarWallet/stargazers" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#w-star"/></svg>Star su GitHub</a>
+          <a class="btn" href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener"><svg aria-hidden="true"><use href="#m-github"/></svg>Leggi il codice</a>
+          <a class="gh-star" href="https://github.com/0xB4LdW1n/TemplarWallet/stargazers" rel="noopener"><svg aria-hidden="true"><use href="#w-star"/></svg>Star su GitHub</a>
         </div>
       </div>
-      <ul class="gh-stack" aria-label="Stack">
-        <li><svg aria-hidden="true"><use href="#m-rust"/></svg>Rust</li>
-        <li><svg aria-hidden="true"><use href="#m-flutter"/></svg>Flutter</li>
-        <li><svg aria-hidden="true"><use href="#w-licence"/></svg>MIT</li>
-      </ul>
-      <div class="gh-docs">
-        <a class="doc-link" href="/wallet/docs/#installa"><b>Installa e verifica</b><i aria-hidden="true">&rarr;</i></a>
-        <a class="doc-link" href="/wallet/docs/#primo-wallet"><b>Il primo wallet</b><i aria-hidden="true">&rarr;</i></a>
-        <a class="doc-link" href="/wallet/docs/#multisig"><b>Multisig</b><i aria-hidden="true">&rarr;</i></a>
-        <a class="doc-link" href="/wallet/docs/#sorgente"><b>Dal sorgente</b><i aria-hidden="true">&rarr;</i></a>
-      </div>
+      <nav class="gh-docs" aria-label="Documentazione">
+        <p class="label">Documentazione</p>
+        <a class="doc-link" href="/wallet/docs/#installa">Installa e verifica<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="doc-link" href="/wallet/docs/#primo-wallet">Il primo wallet<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="doc-link" href="/wallet/docs/#multisig">Multisig<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="doc-link" href="/wallet/docs/#sorgente">Dal sorgente<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </nav>
     </div>
   </div>
 </section>
@@ -1309,7 +1269,7 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
   <div class="foot-grid">
     <div class="foot-brand foot-anim">
       <a class="brand" href="/">
-        <img class="brand-mark" src="/assets/img/templar-cross.svg" alt="" width="26" height="26">
+        <img class="brand-mark" src="/assets/img/templar-cross.svg" alt="" width="24" height="24">
         <span class="word">Templar Wallet</span>
       </a>
       <p class="disclaimer">Software open source: lo usi sotto la tua responsabilit&agrave;. Le schermate del tour ridisegnano l'app, con le sue scritte in inglese e cifre di esempio.</p>
@@ -1317,11 +1277,11 @@ import PhoneMockupBasic from "@/components/ui/phone-mockups-1";
     </div>
     <div class="foot-cols">
       <div class="foot-col foot-anim"><h3>Wallet</h3><ul><li><a href="#tour">Tour</a></li><li><a href="#confronto">Confronto</a></li><li><a href="#scarica">Scarica</a></li><li><a href="#codice">Codice</a></li><li><a href="/wallet/docs/">Documentazione</a></li></ul></div>
-      <div class="foot-col foot-anim"><h3>Protocollo</h3><ul><li><a href="/lend/">Templar Lend</a></li><li><a href="/lend/preview/#protocollo">Come funziona</a></li><li><a href="#ch-sign" data-go="sign">Il wallet e il protocollo</a></li><li><span class="foot-soon">App testnet <em>in arrivo</em></span></li></ul></div>
+      <div class="foot-col foot-anim"><h3>Protocollo</h3><ul><li><a href="/lend/">Templar Lend</a></li><li><a href="#ch-sign" data-go="sign">Il wallet e il protocollo</a></li><li><span class="foot-soon">App testnet <em>in arrivo</em></span></li></ul></div>
       <div class="foot-col foot-anim"><h3>Contatto</h3><ul><li><a href="mailto:contact.templar@protonmail.com">contact.templar@protonmail.com</a></li><li><a href="/en/" hreflang="en" lang="en">English</a></li></ul></div>
     </div>
   </div>
-  <div class="foot-bottom"><p class="foot-small">Icone: <a href="https://www.flaticon.com/uicons" rel="noopener">UIcons &middot; Flaticon</a> &middot; Marchi: <a href="https://simpleicons.org" rel="noopener">Simple Icons</a> (CC0), di propriet&agrave; dei rispettivi titolari &middot; Font: Archivo, JetBrains Mono, Nunito, IBM Plex Sans (OFL)</p></div>
+  <div class="foot-bottom"><p class="foot-small">Icone: <a href="https://www.flaticon.com/uicons" rel="noopener">UIcons &middot; Flaticon</a>, <a href="https://lucide.dev" rel="noopener">Lucide</a> (ISC) &middot; Marchi: <a href="https://simpleicons.org" rel="noopener">Simple Icons</a> (CC0), di propriet&agrave; dei rispettivi titolari &middot; Font: Archivo, JetBrains Mono, Nunito, IBM Plex Sans (OFL)</p></div>
 </footer>
 
 <script is:inline src="/assets/js/wallet.js"></script>

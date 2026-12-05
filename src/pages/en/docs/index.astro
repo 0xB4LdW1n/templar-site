@@ -18,8 +18,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F2F5F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0E0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <script is:inline>try{var t=localStorage.getItem('sp-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')</script>
 <link rel="preload" href="../../assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -34,21 +34,20 @@
 <header class="nav nav-land" data-open="false">
   <div class="wrap">
     <a class="brand" href="/en/lend/" aria-label="Templar Lend, the protocol page">
-      <img class="brand-mark" src="../../assets/img/templar-cross.svg" alt="" width="26" height="26">
+      <img class="brand-mark" src="../../assets/img/templar-cross.svg" alt="" width="24" height="24">
       <span class="word">Templar Lend</span>
     </a>
     <span class="nav-here" aria-hidden="true"></span>
     <nav class="nav-links" id="menu" aria-label="Sections">
-      <a class="nav-key" href="/en/lend/preview/#protocollo" data-n="001">How it works</a>
-      <a class="nav-lo" href="../#il-protocollo" data-n="002">Protocol</a>
-      <a class="nav-key" href="../#perche" data-n="003">Comparison</a>
-      <a class="nav-key" href="../#costi" data-n="004">Costs</a>
-      <a class="nav-lo" href="../#sicurezza" data-n="005">Security</a>
-      <a class="only-menu" href="../#wallet" data-n="006">Signing</a>
-      <a class="only-menu" href="../#inizia" data-n="007">Start</a>
+      <a class="nav-lo" href="../#il-protocollo">Protocol</a>
+      <a class="nav-key" href="../#perche">Comparison</a>
+      <a class="nav-key" href="../#costi">Costs</a>
+      <a class="nav-lo" href="../#sicurezza">Security</a>
+      <a class="only-menu" href="../#wallet">Signing</a>
+      <a class="only-menu" href="../#inizia">Start</a>
       <a class="nav-key nav-docs" href="./" aria-current="page">Docs</a>
-      <a class="only-menu nav-out" href="./" aria-current="page">Protocol docs &#8594;</a>
-      <a class="only-menu nav-out" href="/en/">Templar Wallet &#8594;</a>
+      <a class="only-menu nav-out" href="./" aria-current="page">Protocol docs</a>
+      <a class="only-menu nav-out" href="/en/">Templar Wallet</a>
       <div class="menu-tools only-menu">
         <div class="seg seg-nav" aria-label="Language"><a href="../../docs/" hreflang="it" lang="it">IT</a><a href="./" aria-current="page" hreflang="en">EN</a></div>
         <button type="button" class="nav-theme" data-theme-toggle aria-label="Switch theme"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg></button>
@@ -62,7 +61,7 @@
       <button type="button" class="nav-theme" data-theme-toggle aria-label="Switch theme">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg>
       </button>
-      <a class="nav-x" href="/en/">Templar Wallet<span aria-hidden="true">&#8594;</span></a>
+      <a class="nav-x" href="/en/">Templar Wallet</a>
       <span class="cta cta-sm is-soon" aria-disabled="true"><span>Open the app</span><em>coming soon</em></span>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
@@ -75,20 +74,19 @@
 <section class="docs-hero" id="top" aria-labelledby="h-docs">
   <div class="docs-wrap docs-hero-in">
     <div class="docs-hero-text">
-      <h1 class="docs-title" id="h-docs">Protocol documentation.</h1>
-      <p class="lede">How Templar Lend works: who lends, who borrows, the contract that holds the collateral and what it costs.</p>
-      <p class="docs-tags"><span class="tag">Alpha</span><span class="tag tag-warn"><i class="dot"></i>Test network only</span></p>
+      <h1 class="docs-title" id="h-docs">Protocol documentation</h1>
+      <p class="lede">How Templar Lend works: who lends, who borrows, the contract that holds the collateral and what it costs</p>
+      <p class="dl-alpha"><i class="dot"></i><span>Alpha &middot; test network only</span></p>
     </div>
     <aside class="gh-panel" aria-labelledby="h-state">
-      <img class="gh-mark" src="../../assets/img/templar-cross.svg" alt="" width="40" height="40">
       <p class="label" id="h-state">Software status</p>
       <p class="gh-note">This page describes the full protocol. Today's alpha does part of it, on the test network only and with coins that have no value.</p>
-      <a class="gh-btn" href="#alpha"><span>What the alpha does</span><span class="gh-arrow" aria-hidden="true">&#8594;</span></a>
+      <a class="btn" href="#alpha">What the alpha does</a>
     </aside>
     <div class="doc-cards docs-quick">
-      <a class="doc-card" href="#in-breve"><b>In short</b><span>The idea in five lines, and the Bob and Alice example.</span></a>
-      <a class="doc-card" href="#confronto"><b>Comparison</b><span>Templar next to the other ways to borrow against bitcoin.</span></a>
-      <a class="doc-card" href="#commissioni"><b>Fees and revenue</b><span>Who pays what, and how Templar earns.</span></a>
+      <a class="doc-card" href="#in-breve"><b>In short</b><span>The idea in five lines, and the Bob and Alice example</span></a>
+      <a class="doc-card" href="#confronto"><b>Comparison</b><span>Templar next to the other ways to borrow against bitcoin</span></a>
+      <a class="doc-card" href="#commissioni"><b>Fees and revenue</b><span>Who pays what, and how Templar earns</span></a>
     </div>
   </div>
 </section>
@@ -100,24 +98,24 @@
     <nav class="toc" aria-label="Documentation chapters">
       <p class="toc-g">The idea</p>
       <ol>
-        <li><a href="#in-breve"><i>01</i><span>In short</span></a></li>
-        <li><a href="#flusso"><i>02</i><span>The flow, step by step</span></a></li>
+        <li><a href="#in-breve"><i>1</i><span>In short</span></a></li>
+        <li><a href="#flusso"><i>2</i><span>The flow, step by step</span></a></li>
       </ol>
       <p class="toc-g">The contract</p>
       <ol>
-        <li><a href="#garanzia"><i>03</i><span>The collateral</span></a></li>
-        <li><a href="#covenant"><i>04</i><span>The covenant</span></a></li>
-        <li><a href="#rate"><i>05</i><span>Installments</span></a></li>
+        <li><a href="#garanzia"><i>3</i><span>The collateral</span></a></li>
+        <li><a href="#covenant"><i>4</i><span>The covenant</span></a></li>
+        <li><a href="#rate"><i>5</i><span>Installments</span></a></li>
       </ol>
       <p class="toc-g">Money and data</p>
       <ol>
-        <li><a href="#commissioni"><i>06</i><span>Fees and revenue</span></a></li>
-        <li><a href="#riservatezza"><i>07</i><span>Privacy</span></a></li>
-        <li><a href="#asset"><i>08</i><span>Assets and tokenization</span></a></li>
+        <li><a href="#commissioni"><i>6</i><span>Fees and revenue</span></a></li>
+        <li><a href="#riservatezza"><i>7</i><span>Privacy</span></a></li>
+        <li><a href="#asset"><i>8</i><span>Assets and tokenization</span></a></li>
       </ol>
       <p class="toc-g">Context</p>
       <ol>
-        <li><a href="#confronto"><i>09</i><span>Comparison</span></a></li>
+        <li><a href="#confronto"><i>9</i><span>Comparison</span></a></li>
         <li><a href="#sicurezza"><i>10</i><span>Security and risks</span></a></li>
         <li><a href="#alpha"><i>11</i><span>Today's alpha</span></a></li>
       </ol>
@@ -127,7 +125,7 @@
         <li><a href="#faq"><i>13</i><span>FAQ</span></a></li>
       </ol>
     </nav>
-    <a class="side-gh" href="/en/wallet/docs/"><span>Wallet docs</span><span class="gh-arrow" aria-hidden="true">&#8594;</span></a>
+    <a class="side-gh" href="/en/wallet/docs/">Wallet docs</a>
   </aside>
 
   <article class="docs-article">
@@ -138,24 +136,24 @@
       <nav class="toc" aria-label="Documentation chapters">
         <p class="toc-g">The idea</p>
         <ol>
-          <li><a href="#in-breve"><i>01</i><span>In short</span></a></li>
-          <li><a href="#flusso"><i>02</i><span>The flow, step by step</span></a></li>
+          <li><a href="#in-breve"><i>1</i><span>In short</span></a></li>
+          <li><a href="#flusso"><i>2</i><span>The flow, step by step</span></a></li>
         </ol>
         <p class="toc-g">The contract</p>
         <ol>
-          <li><a href="#garanzia"><i>03</i><span>The collateral</span></a></li>
-          <li><a href="#covenant"><i>04</i><span>The covenant</span></a></li>
-          <li><a href="#rate"><i>05</i><span>Installments</span></a></li>
+          <li><a href="#garanzia"><i>3</i><span>The collateral</span></a></li>
+          <li><a href="#covenant"><i>4</i><span>The covenant</span></a></li>
+          <li><a href="#rate"><i>5</i><span>Installments</span></a></li>
         </ol>
         <p class="toc-g">Money and data</p>
         <ol>
-          <li><a href="#commissioni"><i>06</i><span>Fees and revenue</span></a></li>
-          <li><a href="#riservatezza"><i>07</i><span>Privacy</span></a></li>
-          <li><a href="#asset"><i>08</i><span>Assets and tokenization</span></a></li>
+          <li><a href="#commissioni"><i>6</i><span>Fees and revenue</span></a></li>
+          <li><a href="#riservatezza"><i>7</i><span>Privacy</span></a></li>
+          <li><a href="#asset"><i>8</i><span>Assets and tokenization</span></a></li>
         </ol>
         <p class="toc-g">Context</p>
         <ol>
-          <li><a href="#confronto"><i>09</i><span>Comparison</span></a></li>
+          <li><a href="#confronto"><i>9</i><span>Comparison</span></a></li>
           <li><a href="#sicurezza"><i>10</i><span>Security and risks</span></a></li>
           <li><a href="#alpha"><i>11</i><span>Today's alpha</span></a></li>
         </ol>
@@ -169,8 +167,8 @@
 
 <!-- 01 · IN BREVE — the idea in five lines, the fixed example, the four rules -->
 <section class="doc" id="in-breve" aria-labelledby="h-in-breve">
-  <p class="doc-label">01 &mdash; <strong>The idea</strong></p>
-  <h2 class="doc-h" id="h-in-breve">In short.</h2>
+  <p class="doc-label">1 &mdash; <strong>The idea</strong></p>
+  <h2 class="doc-h" id="h-in-breve">In short</h2>
   <p class="doc-lede">Templar is a market for loans between people on the Liquid network. The collateral sits in a contract the network enforces, and nobody holds anyone else's funds.</p>
 
   <h3 class="doc-h3" id="in-breve-idea">The idea in five lines</h3>
@@ -211,9 +209,9 @@
 
 <!-- 02 · FLUSSO — roles, orderbook, proposal fields, signing, merge, broadcast; a three-lane diagram -->
 <section class="doc pd-wide" id="flusso" aria-labelledby="h-flusso">
-  <p class="doc-label">02 &mdash; <strong>The idea</strong></p>
-  <h2 class="doc-h" id="h-flusso">The flow, step by step.</h2>
-  <p class="doc-lede">Three roles, one proposal, two signatures and a single transaction that opens the contract.</p>
+  <p class="doc-label">2 &mdash; <strong>The idea</strong></p>
+  <h2 class="doc-h" id="h-flusso">The flow, step by step</h2>
+  <p class="doc-lede">Three roles, one proposal, two signatures and a single transaction that opens the contract</p>
 
   <figure class="pd-flow" aria-labelledby="flow-cap">
     <div class="pf-head" aria-hidden="true">
@@ -308,8 +306,8 @@
 
 <!-- 03 · COLLATERAL -->
 <section class="doc" id="garanzia" aria-labelledby="h-garanzia">
-  <p class="doc-label">03 &mdash; <strong>The contract</strong></p>
-  <h2 class="doc-h" id="h-garanzia">The collateral.</h2>
+  <p class="doc-label">3 &mdash; <strong>The contract</strong></p>
+  <h2 class="doc-h" id="h-garanzia">The collateral</h2>
   <p class="doc-lede">It is what the borrower puts at the lender's disposal. During the loan it sits in nobody's wallet.</p>
   <p>Usually it is L&#8209;BTC, that is bitcoin on the Liquid network, 1:1 with BTC through the peg. It can also be another asset issued on Liquid: the chapter <a href="#asset">Assets and tokenization</a> covers that.</p>
   <p>For the whole term of the loan it sits in the covenant. It never passes through a Templar wallet, nor through the lender's.</p>
@@ -343,9 +341,9 @@
 
 <!-- 04 · COVENANT — plain words first, then the opcodes, the two paths, fees, control assets, limits -->
 <section class="doc" id="covenant" aria-labelledby="h-covenant">
-  <p class="doc-label">04 &mdash; <strong>The contract</strong></p>
-  <h2 class="doc-h" id="h-covenant">The covenant.</h2>
-  <p class="doc-lede">A script on the Liquid network that accepts only the transactions written in the contract.</p>
+  <p class="doc-label">4 &mdash; <strong>The contract</strong></p>
+  <h2 class="doc-h" id="h-covenant">The covenant</h2>
+  <p class="doc-lede">A script on the Liquid network that accepts only the transactions written in the contract</p>
   <p>Think of a safe with the list of its only possible exits written inside: &ldquo;installment paid, a new safe with less debt&rdquo;, &ldquo;all paid, the collateral goes back to Alice&rdquo;, &ldquo;deadline passed, the collateral goes to Bob&rdquo;. The network rejects any other transaction. Liquid's nodes check the rules, not Templar.</p>
 
   <h3 class="doc-h3" id="covenant-come">How it works</h3>
@@ -389,8 +387,8 @@
 
 <!-- 05 · RATE — parameters, formulas, the worked example -->
 <section class="doc pd-wide" id="rate" aria-labelledby="h-rate">
-  <p class="doc-label">05 &mdash; <strong>The contract</strong></p>
-  <h2 class="doc-h" id="h-rate">Installments.</h2>
+  <p class="doc-label">5 &mdash; <strong>The contract</strong></p>
+  <h2 class="doc-h" id="h-rate">Installments</h2>
   <p class="doc-lede">The covenant is programmable, so repayment can be split into parts. Each part lowers the debt.</p>
   <p>Each installment paid is a transaction that closes the covenant and opens a new one with less debt. The borrower pays it alone: the covenant accepts an installment only if it goes to the lender.</p>
 
@@ -455,9 +453,9 @@
 
 <!-- 06 · COMMISSIONI — the four costs, then the business model -->
 <section class="doc" id="commissioni" aria-labelledby="h-commissioni">
-  <p class="doc-label">06 &mdash; <strong>Money and data</strong></p>
-  <h2 class="doc-h" id="h-commissioni">Fees and revenue.</h2>
-  <p class="doc-lede">Every cost is written in the proposal: whoever accepts reads it before signing, and afterwards it doesn't change.</p>
+  <p class="doc-label">6 &mdash; <strong>Money and data</strong></p>
+  <h2 class="doc-h" id="h-commissioni">Fees and revenue</h2>
+  <p class="doc-lede">Every cost is written in the proposal: whoever accepts reads it before signing, and afterwards it doesn't change</p>
   <div class="dtable-wrap"><table class="dtable">
     <thead><tr><th>Item</th><th>Who pays, who receives</th><th>When</th></tr></thead>
     <tbody>
@@ -496,9 +494,9 @@
 
 <!-- 07 · RISERVATEZZA -->
 <section class="doc" id="riservatezza" aria-labelledby="h-riservatezza">
-  <p class="doc-label">07 &mdash; <strong>Money and data</strong></p>
-  <h2 class="doc-h" id="h-riservatezza">Privacy.</h2>
-  <p class="doc-lede">On Liquid, anyone watching the network sees neither the amounts nor which asset is moving.</p>
+  <p class="doc-label">7 &mdash; <strong>Money and data</strong></p>
+  <h2 class="doc-h" id="h-riservatezza">Privacy</h2>
+  <p class="doc-lede">On Liquid, anyone watching the network sees neither the amounts nor which asset is moving</p>
   <p>Liquid uses confidential transactions: amounts and assets stay hidden from anyone without the keys to see them. The contract can still be enforced, because the two sides hide the amounts in a predictable way, with a shared key, and the covenant's hashes still match.</p>
 
   <h3 class="doc-h3" id="riservatezza-chi">Who sees what</h3>
@@ -519,9 +517,9 @@
 
 <!-- 08 · ASSET — any Liquid pair, tokenization, caveats (no issuer names) -->
 <section class="doc" id="asset" aria-labelledby="h-asset">
-  <p class="doc-label">08 &mdash; <strong>Money and data</strong></p>
-  <h2 class="doc-h" id="h-asset">Assets and tokenization.</h2>
-  <p class="doc-lede">The contract works with any pair of assets issued on Liquid: one is lent, another goes in as collateral.</p>
+  <p class="doc-label">8 &mdash; <strong>Money and data</strong></p>
+  <h2 class="doc-h" id="h-asset">Assets and tokenization</h2>
+  <p class="doc-lede">The contract works with any pair of assets issued on Liquid: one is lent, another goes in as collateral</p>
   <p>Today the app uses L&#8209;BTC as collateral and USDt as the loan, both on the test network.</p>
 
   <h3 class="doc-h3" id="asset-tokenizzazione">What tokenizing means</h3>
@@ -548,8 +546,8 @@
 
 <!-- 09 · CONFRONTO — categories only, no names; overview, then every cell's small print -->
 <section class="doc pd-wide" id="confronto" aria-labelledby="h-confronto">
-  <p class="doc-label">09 &mdash; <strong>Context</strong></p>
-  <h2 class="doc-h" id="h-confronto">Four ways to borrow against bitcoin.</h2>
+  <p class="doc-label">9 &mdash; <strong>Context</strong></p>
+  <h2 class="doc-h" id="h-confronto">Four ways to borrow against bitcoin</h2>
   <p class="doc-lede">If you hold bitcoin and want dollars without selling it, today you can leave it in the custody of a bank or a lender, turn it into a token on another blockchain, or lock it in a multisig where the platform also holds a key. In all three cases, if the price drops, the collateral can be sold. With Templar it sits in a covenant on the Liquid network, and the price does not close the loan.</p>
 
   <h3 class="doc-h3" id="confronto-strade">The four ways</h3>
@@ -646,8 +644,8 @@
 <!-- 10 · SICUREZZA — who can move what, what the site sees, the two ways to sign, if the site closes, risks, code -->
 <section class="doc" id="sicurezza" aria-labelledby="h-sicurezza">
   <p class="doc-label">10 &mdash; <strong>Context</strong></p>
-  <h2 class="doc-h" id="h-sicurezza">Who controls what.</h2>
-  <p class="doc-lede">Who can move the collateral, what the site sees, how signing works, what happens if the site shuts down and which risks remain.</p>
+  <h2 class="doc-h" id="h-sicurezza">Who controls what</h2>
+  <p class="doc-lede">Who can move the collateral, what the site sees, how signing works, what happens if the site shuts down and which risks remain</p>
 
   <h3 class="doc-h3" id="sicurezza-bitcoin">Who can move the collateral</h3>
   <p>Only as the contract says: the borrower by paying, the lender after the deadline. The collateral sits in a covenant on the Liquid network, which accepts only the transactions written at opening: the installments and the repayment, which the borrower pays alone, and after the deadline the lender's path. Templar has no path of its own, and Liquid's nodes check the rules.</p>
@@ -704,7 +702,7 @@
 <!-- 11 · ALPHA — design vs alpha (protocollo.md §10), in plain words -->
 <section class="doc" id="alpha" aria-labelledby="h-alpha">
   <p class="doc-label">11 &mdash; <strong>Context</strong></p>
-  <h2 class="doc-h" id="h-alpha">Today's alpha.</h2>
+  <h2 class="doc-h" id="h-alpha">Today's alpha</h2>
   <p class="doc-lede">This documentation describes the full protocol. Here is what the alpha already does, and what is missing.</p>
   <div class="callout is-warn"><p><b>Alpha.</b> Templar runs on the test network only, with coins that have no value. Anyone who uses it does so at their own risk.</p></div>
 
@@ -751,8 +749,8 @@
 <!-- 12 · GLOSSARIO — grouped by theme, same order in both languages -->
 <section class="doc" id="glossario" aria-labelledby="h-glossario">
   <p class="doc-label">12 &mdash; <strong>Help</strong></p>
-  <h2 class="doc-h" id="h-glossario">Glossary.</h2>
-  <p class="doc-lede">The words on this page, briefly explained.</p>
+  <h2 class="doc-h" id="h-glossario">Glossary</h2>
+  <p class="doc-lede">The words on this page, briefly explained</p>
 
   <h3 class="doc-h3" id="glossario-rete">The network and the coins</h3>
   <div class="dtable-wrap"><table class="dtable">
@@ -812,8 +810,8 @@
 <!-- 13 · FAQ — questions from users and from investors; each opens in place -->
 <section class="doc" id="faq" aria-labelledby="h-faq">
   <p class="doc-label">13 &mdash; <strong>Help</strong></p>
-  <h2 class="doc-h" id="h-faq">Frequently asked questions.</h2>
-  <p class="doc-lede">For people who want to use Templar and for people evaluating it.</p>
+  <h2 class="doc-h" id="h-faq">Frequently asked questions</h2>
+  <p class="doc-lede">For people who want to use Templar and for people evaluating it</p>
   <div class="pd-faq">
     <details id="faq-oggi"><summary><span>Can I use it today?</span><i class="pd-plus" aria-hidden="true"></i></summary>
       <div class="pd-a"><p>Not with real money. The alpha runs on the test network only, and the app is coming soon. Templar Wallet, on the other hand, you can already install on your computer and try with test coins, without signing up: <a href="/en/">the wallet page</a>.</p></div>
@@ -866,14 +864,14 @@
   <div class="foot-grid">
     <div class="foot-brand foot-anim">
       <a class="brand" href="/en/lend/">
-        <img class="brand-mark" src="../../assets/img/templar-cross.svg" alt="" width="26" height="26">
+        <img class="brand-mark" src="../../assets/img/templar-cross.svg" alt="" width="24" height="24">
         <span class="word">Templar Lend</span>
       </a>
       <p class="disclaimer">Templar Lend is software in development, for now meant for the test network only; anyone who uses it does so at their own risk. A loan carries real risks: the borrower can lose all the collateral by missing the deadline, or, in today's alpha, if the lender won't sign the repayment before it, and the lender can end up with collateral worth less than the loan. The software has not been audited and may contain bugs. This page describes a protocol in development and is not an offer of financial services or an invitation to invest.</p>
       <p class="foot-copy">&copy; 2026 Templar Lend. All rights reserved.</p>
     </div>
     <div class="foot-cols">
-      <div class="foot-col foot-anim"><h3>Protocol</h3><ul><li><a href="/en/lend/">The protocol site</a></li><li><a href="/en/lend/preview/#protocollo">How it works</a></li><li><a href="./" aria-current="page">Documentation</a></li><li><span class="foot-soon">The app <em>coming soon</em></span></li></ul></div>
+      <div class="foot-col foot-anim"><h3>Protocol</h3><ul><li><a href="/en/lend/">The protocol site</a></li><li><a href="./" aria-current="page">Documentation</a></li><li><span class="foot-soon">The app <em>coming soon</em></span></li></ul></div>
       <div class="foot-col foot-anim"><h3>Wallet</h3><ul><li><a href="/en/">Templar Wallet</a></li><li><a href="/en/wallet/docs/">Wallet documentation</a></li><li><a href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener">Code on GitHub</a></li></ul></div>
       <div class="foot-col foot-anim"><h3>Contact</h3><ul><li><a href="mailto:contact.templar@protonmail.com">contact.templar@protonmail.com</a></li><li><a href="../../docs/" hreflang="it" lang="it">Italiano</a></li></ul></div>
     </div>

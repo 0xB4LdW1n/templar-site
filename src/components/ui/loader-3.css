@@ -1,0 +1,282 @@
+/* The cube that builds itself: after "loader-3" of 21st.dev, from Uiverse.io by Admin12121
+   (MIT, https://uiverse.io/Admin12121/black-sheep-17). From the original: eight pieces with three faces each,
+   turned rotateY(-47deg) rotateX(-15deg) rotateZ(15deg), that build a cube on a lit ground the cube then falls through.
+   Written again around that:
+   - Liquid's teal (--liquid) for the blue, in three plain colours: the front face 16% darker, the top 11%, the
+     side 5%. The original brightens the two lit faces with a filter (1.2 and 1.4): above the teal itself, teal
+     turns neon, and a filtered face is drawn through a bitmap whose soft edges leave hairlines between pieces;
+   - the ground is a plate the cube stands on, drawn as an outline with a faint fill, there from the start;
+   - the pieces come straight down, one at a time, the bottom layer then the top one, and settle (ease-out);
+     the original flies them in from every side at constant speed;
+   - once built, the cube is sealed: one whole cube takes the place of the eight pieces (.whole), the plate
+     lights up and a light rises behind it. It stays, then sinks into the plate, cut along the two front edges
+     of its own base: no masks in the colour of the page, nothing to hide behind;
+   - one ring spreads on the plate as the cube goes under;
+   - every length in units of --u (1px by default: the box is 205.6 x 154, the cube about 134 wide). Set --u on
+     .lq-cube to scale the figure. The pieces start above the box (--rise) and are drawn there;
+   - --duration is one cycle (6s);
+   - the class and the keyframes prefixed lq- (keyframes are global);
+   - the faces drawn by ::before/::after pinned at top/left 0 (the original leaves them at their static
+     position, which follows the text alignment around the cube);
+   - under reduced motion the cube stands built and still.
+   Generated: the numbers come from the 3D transform, do not tune them by hand. */
+.lq-cube {
+  --duration: 6s;
+  --primary: var(--liquid, #46BEAE);
+  --primary-shade: color-mix(in oklab, var(--primary), black 16%);
+  --primary-top: color-mix(in oklab, var(--primary), black 11%);
+  --primary-side: color-mix(in oklab, var(--primary), black 5%);
+  --u: 1px;
+  --rise: calc(-96 * var(--u));
+  --sink: calc(140 * var(--u));
+  position: relative;
+  width: calc(205.6 * var(--u));
+  height: calc(154 * var(--u));
+}
+
+/* the plate */
+.lq-cube .ground {
+  position: absolute;
+  left: calc(30.8 * var(--u));
+  top: calc(43.4 * var(--u));
+  width: calc(144 * var(--u));
+  height: calc(144 * var(--u));
+  transform-style: preserve-3d;
+  transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg);
+}
+
+.lq-cube .ground div {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  border: calc(1.5 * var(--u)) solid color-mix(in oklab, var(--primary) 60%, transparent);
+  background-color: color-mix(in oklab, var(--primary) 10%, transparent);
+  transform-style: preserve-3d;
+  transform: rotateX(90deg);
+  animation: lq-plate var(--duration) linear infinite;
+}
+
+/* the light that rises from the plate: two upright sheets crossing at its centre, a little narrower than the
+   cube, so they stand hidden inside it and show only above its top */
+.lq-cube .ground div::before, .lq-cube .ground div::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 45 * var(--u));
+  top: 50%;
+  width: calc(90 * var(--u));
+  height: calc(200 * var(--u));
+  background: linear-gradient(color-mix(in oklab, var(--primary) 70%, transparent), transparent);
+  opacity: 0;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  animation: lq-light var(--duration) linear infinite;
+}
+
+.lq-cube .ground div::after {
+  transform: rotateX(90deg) rotateY(90deg);
+}
+
+/* the ring */
+.lq-cube .ground::before {
+  content: "";
+  position: absolute;
+  inset: calc(24 * var(--u));
+  border: calc(1.5 * var(--u)) solid var(--primary);
+  opacity: 0;
+  transform: rotateX(90deg);
+  animation: lq-ring var(--duration) linear infinite;
+}
+
+/* the cube: what goes under the plate is cut along the front edges of the base */
+.lq-cube .body {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(calc(-80 * var(--u)) calc(-400 * var(--u)), calc(285.6 * var(--u)) calc(-400 * var(--u)), calc(285.6 * var(--u)) calc(115.4 * var(--u)), calc(170.3 * var(--u)) calc(115.4 * var(--u)), calc(102.9 * var(--u)) calc(140.1 * var(--u)), calc(35.3 * var(--u)) calc(116.2 * var(--u)), calc(-80 * var(--u)) calc(116.2 * var(--u)));
+}
+
+.lq-cube .box {
+  --s: calc(48 * var(--u));
+  position: absolute;
+  transform: translate(0, var(--rise));
+  animation: var(--duration) linear infinite;
+}
+
+.lq-cube .box div {
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  background-color: var(--primary-shade);
+  transform-style: preserve-3d;
+  transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0);
+  animation: var(--duration) linear infinite;
+}
+
+.lq-cube .box div::before, .lq-cube .box div::after {
+  --rx: 90deg;
+  --ry: 0deg;
+  --x: 0;
+  --y: calc(var(--s) / -2);
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: inherit;
+  height: inherit;
+  background-color: var(--primary-top);
+  transform: rotateX(var(--rx)) rotateY(var(--ry)) translate(var(--x), var(--y)) translateZ(calc(var(--s) / 2));
+}
+
+.lq-cube .box div::after {
+  --rx: 0deg;
+  --ry: 90deg;
+  --x: calc(var(--s) / 2);
+  --y: 0;
+  background-color: var(--primary-side);
+}
+
+.lq-cube .box0 { left: calc(61.7 * var(--u)); top: calc(63.1 * var(--u)); animation-name: lq-move0; }
+.lq-cube .box0 div { animation-name: lq-grow0; }
+
+.lq-cube .box1 { left: calc(28.1 * var(--u)); top: calc(75.4 * var(--u)); animation-name: lq-move1; }
+.lq-cube .box1 div { animation-name: lq-grow1; }
+
+.lq-cube .box2 { left: calc(61.4 * var(--u)); top: calc(18.8 * var(--u)); animation-name: lq-move2; }
+.lq-cube .box2 div { animation-name: lq-grow2; }
+
+.lq-cube .box3 { left: calc(95.3 * var(--u)); top: calc(75 * var(--u)); animation-name: lq-move3; }
+.lq-cube .box3 div { animation-name: lq-grow3; }
+
+.lq-cube .box4 { left: calc(61.7 * var(--u)); top: calc(87.3 * var(--u)); animation-name: lq-move4; }
+.lq-cube .box4 div { animation-name: lq-grow4; }
+
+.lq-cube .box5 { left: calc(27.8 * var(--u)); top: calc(31.1 * var(--u)); animation-name: lq-move5; }
+.lq-cube .box5 div { animation-name: lq-grow5; }
+
+.lq-cube .box6 { left: calc(95 * var(--u)); top: calc(30.7 * var(--u)); animation-name: lq-move6; }
+.lq-cube .box6 div { animation-name: lq-grow6; }
+
+.lq-cube .box7 { left: calc(61.4 * var(--u)); top: calc(43 * var(--u)); animation-name: lq-move7; }
+.lq-cube .box7 div { animation-name: lq-grow7; }
+
+/* the sealed cube, over the eight pieces from the moment the last one is in */
+.lq-cube .whole { --s: calc(95.5 * var(--u)); left: calc(21 * var(--u)); top: calc(35.5 * var(--u)); opacity: 0; transform: none; animation-name: lq-seal; }
+.lq-cube .whole div { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg); animation: none; }
+
+@keyframes lq-move0 {
+  0%, 3% { transform: translate(0, var(--rise)); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  13%, 70% { transform: translate(0, 0); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  82%, 100% { transform: translate(0, var(--sink)); }
+}
+
+@keyframes lq-grow0 {
+  0%, 3% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  7%, 100% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1); }
+}
+
+@keyframes lq-move1 {
+  0%, 7.6% { transform: translate(0, var(--rise)); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  17.6%, 70% { transform: translate(0, 0); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  82%, 100% { transform: translate(0, var(--sink)); }
+}
+
+@keyframes lq-grow1 {
+  0%, 7.6% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  11.6%, 100% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1); }
+}
+
+@keyframes lq-move2 {
+  0%, 23.4% { transform: translate(0, var(--rise)); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  33.4%, 70% { transform: translate(0, 0); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  82%, 100% { transform: translate(0, var(--sink)); }
+}
+
+@keyframes lq-grow2 {
+  0%, 23.4% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  27.4%, 100% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1); }
+}
+
+@keyframes lq-move3 {
+  0%, 12.2% { transform: translate(0, var(--rise)); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  22.2%, 70% { transform: translate(0, 0); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  82%, 100% { transform: translate(0, var(--sink)); }
+}
+
+@keyframes lq-grow3 {
+  0%, 12.2% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  16.2%, 100% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1); }
+}
+
+@keyframes lq-move4 {
+  0%, 16.8% { transform: translate(0, var(--rise)); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  26.8%, 70% { transform: translate(0, 0); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  82%, 100% { transform: translate(0, var(--sink)); }
+}
+
+@keyframes lq-grow4 {
+  0%, 16.8% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  20.8%, 100% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1); }
+}
+
+@keyframes lq-move5 {
+  0%, 28% { transform: translate(0, var(--rise)); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  38%, 70% { transform: translate(0, 0); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  82%, 100% { transform: translate(0, var(--sink)); }
+}
+
+@keyframes lq-grow5 {
+  0%, 28% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  32%, 100% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1); }
+}
+
+@keyframes lq-move6 {
+  0%, 32.6% { transform: translate(0, var(--rise)); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  42.6%, 70% { transform: translate(0, 0); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  82%, 100% { transform: translate(0, var(--sink)); }
+}
+
+@keyframes lq-grow6 {
+  0%, 32.6% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  36.6%, 100% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1); }
+}
+
+@keyframes lq-move7 {
+  0%, 37.2% { transform: translate(0, var(--rise)); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  47.2%, 70% { transform: translate(0, 0); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  82%, 100% { transform: translate(0, var(--sink)); }
+}
+
+@keyframes lq-grow7 {
+  0%, 37.2% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(0); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  41.2%, 100% { transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1); }
+}
+
+@keyframes lq-seal {
+  0%, 47.2% { opacity: 0; transform: translate(0, 0); }
+  48.7%, 70% { opacity: 1; transform: translate(0, 0); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  82%, 100% { opacity: 1; transform: translate(0, var(--sink)); }
+}
+
+@keyframes lq-plate {
+  0%, 47.2% { background-color: color-mix(in oklab, var(--primary) 10%, transparent); }
+  53.2%, 82% { background-color: color-mix(in oklab, var(--primary) 30%, transparent); }
+  94%, 100% { background-color: color-mix(in oklab, var(--primary) 10%, transparent); }
+}
+
+@keyframes lq-light {
+  0%, 47.2% { opacity: 0; }
+  53.2%, 74% { opacity: .22; }
+  88%, 100% { opacity: 0; }
+}
+
+@keyframes lq-ring {
+  0%, 73% { opacity: 0; transform: rotateX(90deg) scale(1); animation-timing-function: ease-out; }
+  75% { opacity: .7; transform: rotateX(90deg) scale(1.04); animation-timing-function: ease-out; }
+  94%, 100% { opacity: 0; transform: rotateX(90deg) scale(1.5); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lq-cube .box { animation: none; transform: none; }
+  .lq-cube .box div { animation: none; transform: rotateY(-47deg) rotateX(-15deg) rotateZ(15deg) scale(1); }
+  .lq-cube .whole { opacity: 1; }
+  .lq-cube .ground div, .lq-cube .ground div::before, .lq-cube .ground div::after, .lq-cube .ground::before { animation: none; }
+}

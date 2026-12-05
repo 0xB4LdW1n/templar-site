@@ -5,32 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pagina non trovata — Templar</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F2F5F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0E0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script is:inline>try{var t=localStorage.getItem('sp-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')</script>
 <link rel="preload" href="/assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 <style is:inline>
-  .nf { min-height: 100svh; display: grid; align-content: center; gap: var(--s3); }
-  .nf .code { font: 600 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--primary); }
+  .nf { min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: var(--s2); padding-block: var(--s8); }
+  .nf .brand { margin-bottom: var(--s4); }
   .nf h1 { max-width: 16ch; }
-  .nf .links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s3); margin-top: var(--s2); }
-  .nf .mark { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-stretch: 118%; font-weight: 800; font-size: 17px; color: var(--ink-strong); }
-  .nf .mark img { width: 26px; height: 26px; }
+  /* one way back as a button, the other three as quiet links beside it */
+  .nf .links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-top: var(--s3); }
+  .nf .links a:not(.cta) { font-size: 15px; line-height: 24px; color: var(--muted); text-decoration: underline; text-decoration-color: var(--track); text-underline-offset: 3px; text-decoration-thickness: 1px; transition: color .15s var(--ease); }
+  .nf .links a:not(.cta):hover { color: var(--ink-strong); }
 </style>
 </head>
 <body>
 <main class="wrap nf">
-  <a class="mark" href="/"><img src="/assets/img/templar-cross.svg" alt="" width="26" height="26">Templar Wallet</a>
-  <p class="code">Errore 404</p>
-  <h1 class="display">Questa pagina non c'&egrave;.</h1>
+  <a class="brand" href="/"><img class="brand-mark" src="/assets/img/templar-cross.svg" alt="" width="24" height="24"><span class="word">Templar Wallet</span></a>
+  <p class="label">Errore 404</p>
+  <h1 class="display">Questa pagina non c'&egrave;</h1>
   <p class="lede">Forse l'indirizzo &egrave; cambiato, o l'hai scritto a mano. Da qui si torna dentro.</p>
   <div class="links">
-    <a class="cta" href="/"><span>Templar Wallet</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
-    <a class="btn" href="/lend/">Templar Lend</a>
-    <a class="btn" href="/wallet/docs/">Documentazione</a>
-    <a class="btn" href="/en/" hreflang="en" lang="en">English</a>
+    <a class="cta" href="/">Templar Wallet</a>
+    <a href="/lend/">Templar Lend</a>
+    <a href="/wallet/docs/">Documentazione</a>
+    <a href="/en/" hreflang="en" lang="en">English</a>
   </div>
 </main>
 </body>

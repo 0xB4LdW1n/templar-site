@@ -17,8 +17,8 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F2F5F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0E0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
 <script is:inline>try{var t=localStorage.getItem('sp-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('js')</script>
 <link rel="preload" href="../../assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
@@ -32,7 +32,7 @@
 <header class="nav" data-open="false">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Templar Wallet, la pagina del wallet">
-      <img class="brand-mark" src="../../assets/img/templar-cross.svg" alt="" width="26" height="26">
+      <img class="brand-mark" src="../../assets/img/templar-cross.svg" alt="" width="24" height="24">
       <span class="word">Templar Wallet</span>
     </a>
     <nav class="nav-links" id="menu" aria-label="Sezioni">
@@ -40,7 +40,7 @@
       <a href="../#confronto">Confronto</a>
       <a href="../#scarica">Scarica</a>
       <a href="./" aria-current="page">Docs</a>
-      <a class="only-menu" href="/lend/">Templar Lend &#8594;</a>
+      <a class="only-menu" href="/lend/">Templar Lend</a>
       <div class="menu-tools only-menu">
         <div class="seg seg-nav" aria-label="Lingua"><a href="./" aria-current="page" hreflang="it">IT</a><a href="../../en/wallet/docs/" hreflang="en" lang="en">EN</a></div>
         <button type="button" class="nav-theme" data-theme-toggle aria-label="Cambia tema"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg></button>
@@ -54,8 +54,8 @@
       <button type="button" class="nav-theme" data-theme-toggle aria-label="Cambia tema">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg>
       </button>
-      <a class="nav-x" href="/lend/">Templar Lend<span aria-hidden="true">&#8594;</span></a>
-      <a class="cta cta-sm" href="../#scarica"><span>Scarica</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
+      <a class="nav-x" href="/lend/">Templar Lend</a>
+      <a class="cta cta-sm" href="../#scarica">Scarica</a>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </div>
@@ -77,22 +77,20 @@
 <section class="docs-hero" id="top" aria-labelledby="h-docs">
   <div class="docs-wrap docs-hero-in">
     <div class="docs-hero-text">
-      <p class="label">Templar Wallet &mdash; <strong>Documentazione</strong></p>
-      <h1 class="docs-title" id="h-docs">Documentazione.</h1>
-      <p class="lede">Come installare Templar Wallet e usarlo, un passo alla volta.</p>
-      <p class="docs-tags"><span class="tag">Alpha</span><span class="tag tag-warn"><i class="dot"></i>Solo testnet</span></p>
+      <h1 class="docs-title" id="h-docs">Documentazione</h1>
+      <p class="lede">Come installare Templar Wallet e usarlo, un passo alla volta</p>
+      <p class="dl-alpha"><i class="dot"></i><span>Alpha &middot; solo testnet</span></p>
     </div>
     <aside class="gh-panel" aria-labelledby="h-gh">
-      <svg class="gh-mark" aria-hidden="true"><use href="#m-github"/></svg>
       <p class="label" id="h-gh">Codice sorgente</p>
-      <p class="gh-note">Il codice &egrave; su GitHub, aperto, con licenza MIT.</p>
+      <p class="gh-note">Il codice &egrave; su GitHub, aperto, con licenza MIT</p>
       <!-- TODO(url-repo): indirizzo del repository di Templar Wallet -->
-      <a class="gh-btn" href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener"><svg aria-hidden="true"><use href="#m-github"/></svg><span>Il repository</span><span class="gh-arrow" aria-hidden="true">&#8594;</span></a>
+      <a class="btn" href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener"><svg aria-hidden="true"><use href="#m-github"/></svg>Il repository</a>
     </aside>
     <div class="doc-cards docs-quick">
-      <a class="doc-card" href="#installa"><b>Scarica e installa</b><span>Per macOS, Windows, Linux e Android.</span><i class="doc-card-os" aria-hidden="true"><svg><use href="#m-apple"/></svg><svg><use href="#m-windows"/></svg><svg><use href="#m-linux"/></svg><svg><use href="#m-android"/></svg></i></a>
-      <a class="doc-card" href="#primo-wallet"><b>Il primo wallet</b><span>Creane uno nuovo o ripristinalo dalla frase.</span></a>
-      <a class="doc-card" href="#sorgente"><b>Codice sorgente e build</b><span>Dove sta il codice e come si compila.</span></a>
+      <a class="doc-card" href="#installa"><b>Scarica e installa</b><span>Per macOS, Windows, Linux e Android</span></a>
+      <a class="doc-card" href="#primo-wallet"><b>Il primo wallet</b><span>Creane uno nuovo o ripristinalo dalla frase</span></a>
+      <a class="doc-card" href="#sorgente"><b>Codice sorgente e build</b><span>Dove sta il codice e come si compila</span></a>
     </div>
   </div>
 </section>
@@ -104,21 +102,21 @@
     <nav class="toc" aria-label="Capitoli della documentazione">
       <p class="toc-g">Inizia</p>
       <ol>
-        <li><a href="#installa"><i>01</i><span>Scarica e installa</span></a></li>
-        <li><a href="#verifica"><i>02</i><span>Verifica il download</span></a></li>
-        <li><a href="#android"><i>03</i><span>Su Android</span></a></li>
-        <li><a href="#primo-wallet"><i>04</i><span>Il primo wallet</span></a></li>
+        <li><a href="#installa"><i>1</i><span>Scarica e installa</span></a></li>
+        <li><a href="#verifica"><i>2</i><span>Verifica il download</span></a></li>
+        <li><a href="#android"><i>3</i><span>Su Android</span></a></li>
+        <li><a href="#primo-wallet"><i>4</i><span>Il primo wallet</span></a></li>
       </ol>
       <p class="toc-g">Usa il wallet</p>
       <ol>
-        <li><a href="#ricevi-invia"><i>05</i><span>Ricevere e inviare</span></a></li>
-        <li><a href="#monete"><i>06</i><span>Attivit&agrave;, monete e Wallet Info</span></a></li>
-        <li><a href="#sicurezza"><i>07</i><span>Sicurezza e impostazioni</span></a></li>
+        <li><a href="#ricevi-invia"><i>5</i><span>Ricevere e inviare</span></a></li>
+        <li><a href="#monete"><i>6</i><span>Attivit&agrave;, monete e Wallet Info</span></a></li>
+        <li><a href="#sicurezza"><i>7</i><span>Sicurezza e impostazioni</span></a></li>
       </ol>
       <p class="toc-g">Avanzato</p>
       <ol>
-        <li><a href="#multisig"><i>08</i><span>Multisig e co-firma</span></a></li>
-        <li><a href="#hardware"><i>09</i><span>Hardware wallet</span></a></li>
+        <li><a href="#multisig"><i>8</i><span>Multisig e co-firma</span></a></li>
+        <li><a href="#hardware"><i>9</i><span>Hardware wallet</span></a></li>
         <li><a href="#liquid"><i>10</i><span>Liquid: asset, LiquiDEX e Peg</span></a></li>
         <li><a href="#protocollo"><i>11</i><span>Collegare Templar Lend</span></a></li>
       </ol>
@@ -131,7 +129,7 @@
         <li><a href="#sorgente"><i>13</i><span>Codice sorgente e build</span></a></li>
       </ol>
     </nav>
-    <a class="side-gh" href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener"><svg aria-hidden="true"><use href="#m-github"/></svg><span>Il repository</span><span class="gh-arrow" aria-hidden="true">&#8594;</span></a>
+    <a class="side-gh" href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener"><svg aria-hidden="true"><use href="#m-github"/></svg>Il repository</a>
   </aside>
 
   <article class="docs-article">
@@ -142,21 +140,21 @@
       <nav class="toc" aria-label="Capitoli della documentazione">
         <p class="toc-g">Inizia</p>
         <ol>
-          <li><a href="#installa"><i>01</i><span>Scarica e installa</span></a></li>
-          <li><a href="#verifica"><i>02</i><span>Verifica il download</span></a></li>
-          <li><a href="#android"><i>03</i><span>Su Android</span></a></li>
-          <li><a href="#primo-wallet"><i>04</i><span>Il primo wallet</span></a></li>
+          <li><a href="#installa"><i>1</i><span>Scarica e installa</span></a></li>
+          <li><a href="#verifica"><i>2</i><span>Verifica il download</span></a></li>
+          <li><a href="#android"><i>3</i><span>Su Android</span></a></li>
+          <li><a href="#primo-wallet"><i>4</i><span>Il primo wallet</span></a></li>
         </ol>
         <p class="toc-g">Usa il wallet</p>
         <ol>
-          <li><a href="#ricevi-invia"><i>05</i><span>Ricevere e inviare</span></a></li>
-          <li><a href="#monete"><i>06</i><span>Attivit&agrave;, monete e Wallet Info</span></a></li>
-          <li><a href="#sicurezza"><i>07</i><span>Sicurezza e impostazioni</span></a></li>
+          <li><a href="#ricevi-invia"><i>5</i><span>Ricevere e inviare</span></a></li>
+          <li><a href="#monete"><i>6</i><span>Attivit&agrave;, monete e Wallet Info</span></a></li>
+          <li><a href="#sicurezza"><i>7</i><span>Sicurezza e impostazioni</span></a></li>
         </ol>
         <p class="toc-g">Avanzato</p>
         <ol>
-          <li><a href="#multisig"><i>08</i><span>Multisig e co-firma</span></a></li>
-          <li><a href="#hardware"><i>09</i><span>Hardware wallet</span></a></li>
+          <li><a href="#multisig"><i>8</i><span>Multisig e co-firma</span></a></li>
+          <li><a href="#hardware"><i>9</i><span>Hardware wallet</span></a></li>
           <li><a href="#liquid"><i>10</i><span>Liquid: asset, LiquiDEX e Peg</span></a></li>
           <li><a href="#protocollo"><i>11</i><span>Collegare Templar Lend</span></a></li>
         </ol>
@@ -172,9 +170,9 @@
     </details>
 
 <section class="doc" id="installa" aria-labelledby="h-installa">
-  <p class="doc-label">01 &mdash; <strong>Inizia</strong></p>
-  <h2 class="doc-h" id="h-installa">Scarica e installa.</h2>
-  <p class="doc-lede">Scegli il file del tuo sistema, installalo e supera l'avviso del primo avvio.</p>
+  <p class="doc-label">1 &mdash; <strong>Inizia</strong></p>
+  <h2 class="doc-h" id="h-installa">Scarica e installa</h2>
+  <p class="doc-lede">Scegli il file del tuo sistema, installalo e supera l'avviso del primo avvio</p>
   <div class="doc-cards">
     <a class="doc-card" href="https://github.com/0xB4LdW1n/TemplarWallet/releases/latest/download/TemplarWallet-macos.dmg" rel="noopener"><b>macOS</b><span>.dmg &middot; Apple Silicon e Intel</span></a>
     <a class="doc-card" href="https://github.com/0xB4LdW1n/TemplarWallet/releases/latest/download/TemplarWallet-windows-x64-setup.exe" rel="noopener"><b>Windows</b><span>Installer .exe &middot; 64 bit</span></a>
@@ -262,9 +260,9 @@ update-desktop-database ~/.local/share/applications</code></pre>
 </section>
 
 <section class="doc" id="verifica" aria-labelledby="h-verifica">
-  <p class="doc-label">02 &mdash; <strong>Inizia</strong></p>
-  <h2 class="doc-h" id="h-verifica">Verifica il download.</h2>
-  <p class="doc-lede">Un'impronta SHA-256 ti dice se il file che hai &egrave; quello pubblicato.</p>
+  <p class="doc-label">2 &mdash; <strong>Inizia</strong></p>
+  <h2 class="doc-h" id="h-verifica">Verifica il download</h2>
+  <p class="doc-lede">Un'impronta SHA-256 ti dice se il file che hai &egrave; quello pubblicato</p>
   <p>Le impronte stanno in <a href="https://github.com/0xB4LdW1n/TemplarWallet/releases/latest/download/SHA256SUMS.txt" rel="noopener"><code>SHA256SUMS.txt</code></a>, allegato a ogni rilascio, una riga per ogni file. Il pacchetto dei tester lo contiene. Se accanto al tuo download c'&egrave;, controllalo prima di installare. Se l'impronta non coincide, il file &egrave; corrotto o non &egrave; quello pubblicato.</p>
   <ol class="doc-steps">
     <li><b>Metti i file insieme.</b> Salva <code>SHA256SUMS.txt</code> nella cartella del file scaricato.</li>
@@ -289,9 +287,9 @@ update-desktop-database ~/.local/share/applications</code></pre>
 </section>
 
 <section class="doc" id="android" aria-labelledby="h-android">
-  <p class="doc-label">03 &mdash; <strong>Inizia</strong></p>
-  <h2 class="doc-h" id="h-android">Su Android.</h2>
-  <p class="doc-lede">Come installare Templar Wallet sul telefono e cosa cambia rispetto al computer.</p>
+  <p class="doc-label">3 &mdash; <strong>Inizia</strong></p>
+  <h2 class="doc-h" id="h-android">Su Android</h2>
+  <p class="doc-lede">Come installare Templar Wallet sul telefono e cosa cambia rispetto al computer</p>
   <div class="callout is-warn"><p><b>In lavorazione.</b> L'app per Android è un'alpha. Funziona solo su testnet, come quella per computer.</p></div>
   <p>Serve Android 7.0 o successivo. L'APK si installa a mano, fuori dal Play Store.</p>
   <div class="doc-cards">
@@ -336,9 +334,9 @@ update-desktop-database ~/.local/share/applications</code></pre>
 </section>
 
 <section class="doc" id="primo-wallet" aria-labelledby="h-primo-wallet">
-  <p class="doc-label">04 &mdash; <strong>Inizia</strong></p>
-  <h2 class="doc-h" id="h-primo-wallet">Il primo wallet.</h2>
-  <p class="doc-lede">Crea un wallet, scrivi la frase su carta e ricevi le prime monete di test.</p>
+  <p class="doc-label">4 &mdash; <strong>Inizia</strong></p>
+  <h2 class="doc-h" id="h-primo-wallet">Il primo wallet</h2>
+  <p class="doc-lede">Crea un wallet, scrivi la frase su carta e ricevi le prime monete di test</p>
   <p>L'app è in inglese. Qui trovi pulsanti e schermate scritti come li vedi.</p>
   <figure class="doc-fig"><picture><source srcset="../../assets/img/wallet/welcome.webp" type="image/webp"><img src="../../assets/img/wallet/welcome.jpg" alt="La schermata di benvenuto di Templar Wallet, con i pulsanti Create new wallet e Restore an existing wallet" width="1280" height="800" loading="lazy" decoding="async"></picture><figcaption>La schermata di benvenuto. In fondo il promemoria <i>Testnet only &middot; No mainnet funds</i>.</figcaption></figure>
   <p>Al primo avvio scegli <b>Create new wallet</b> per crearne uno nuovo. Con <b>Restore an existing wallet</b> ne ripristini uno dalla frase di recupero.</p>
@@ -400,9 +398,9 @@ update-desktop-database ~/.local/share/applications</code></pre>
 </section>
 
 <section class="doc" id="ricevi-invia" aria-labelledby="h-ricevi-invia">
-  <p class="doc-label">05 &mdash; <strong>Usa il wallet</strong></p>
-  <h2 class="doc-h" id="h-ricevi-invia">Ricevere e inviare.</h2>
-  <p class="doc-lede">Dove trovi le cose, come dai un indirizzo e come mandi una transazione.</p>
+  <p class="doc-label">5 &mdash; <strong>Usa il wallet</strong></p>
+  <h2 class="doc-h" id="h-ricevi-invia">Ricevere e inviare</h2>
+  <p class="doc-lede">Dove trovi le cose, come dai un indirizzo e come mandi una transazione</p>
 
   <h3 class="doc-h3" id="ricevi-invia-finestra">La finestra</h3>
   <p>Su computer, a sinistra c'&egrave; la barra laterale. In cima trovi il wallet aperto: la doppia freccia torna all'elenco dei wallet.</p>
@@ -452,9 +450,9 @@ update-desktop-database ~/.local/share/applications</code></pre>
 </section>
 
 <section class="doc" id="monete" aria-labelledby="h-monete">
-  <p class="doc-label">06 &mdash; <strong>Usa il wallet</strong></p>
-  <h2 class="doc-h" id="h-monete">Attivit&agrave;, monete e Wallet Info.</h2>
-  <p class="doc-lede">Lo storico, le singole monete e le chiavi pubbliche del wallet.</p>
+  <p class="doc-label">6 &mdash; <strong>Usa il wallet</strong></p>
+  <h2 class="doc-h" id="h-monete">Attivit&agrave;, monete e Wallet Info</h2>
+  <p class="doc-lede">Lo storico, le singole monete e le chiavi pubbliche del wallet</p>
 
   <h3 class="doc-h3" id="monete-attivita">Activity</h3>
   <p><b>Activity</b> mette insieme lo storico Bitcoin e Liquid, diviso per giorno, con conferme, nota e controvalore. Puoi cercare per txid o per nota. I filtri <b>All</b> / <b>Bitcoin</b> / <b>Liquid</b> isolano una catena. L'occhio nasconde gli importi.</p>
@@ -506,9 +504,9 @@ update-desktop-database ~/.local/share/applications</code></pre>
 </section>
 
 <section class="doc" id="sicurezza" aria-labelledby="h-sicurezza">
-  <p class="doc-label">07 &mdash; <strong>Usa il wallet</strong></p>
-  <h2 class="doc-h" id="h-sicurezza">Sicurezza e impostazioni.</h2>
-  <p class="doc-lede">Come si blocca il wallet, cosa c'è in <em>Settings</em> e le abitudini che proteggono la frase.</p>
+  <p class="doc-label">7 &mdash; <strong>Usa il wallet</strong></p>
+  <h2 class="doc-h" id="h-sicurezza">Sicurezza e impostazioni</h2>
+  <p class="doc-lede">Come si blocca il wallet, cosa c'è in <em>Settings</em> e le abitudini che proteggono la frase</p>
 
   <h3 class="doc-h3" id="sicurezza-blocco">Bloccare e sbloccare</h3>
   <p>Quando l'archivio è bloccato compare <em>Unlock wallet storage</em>. Scrivi la password dell'app e premi <b>Unlock</b>. Se hai attivato l'impronta, puoi usare anche <b>Use Touch ID</b> sul Mac o <b>Use fingerprint</b> su Android.</p>
@@ -571,9 +569,9 @@ update-desktop-database ~/.local/share/applications</code></pre>
 </section>
 
 <section class="doc" id="multisig" aria-labelledby="h-multisig">
-  <p class="doc-label">08 &mdash; <strong>Avanzato</strong></p>
-  <h2 class="doc-h" id="h-multisig">Multisig e co-firma.</h2>
-  <p class="doc-lede">Un multisig M-su-N spende solo quando M chiavi diverse hanno firmato.</p>
+  <p class="doc-label">8 &mdash; <strong>Avanzato</strong></p>
+  <h2 class="doc-h" id="h-multisig">Multisig e co-firma</h2>
+  <p class="doc-lede">Un multisig M-su-N spende solo quando M chiavi diverse hanno firmato</p>
   <p>Le chiavi possono stare su dispositivi o persone diverse. Templar prepara la transazione, raccoglie le firme e la trasmette.</p>
 
   <h3 class="doc-h3" id="multisig-crea">Creare il wallet</h3>
@@ -584,7 +582,7 @@ update-desktop-database ~/.local/share/applications</code></pre>
     <li><b>Chiavi.</b> In <em>Import the keys</em> ogni chiave può avere nome, icona e colore. Poi scegli da dove arriva.</li>
     <li><b>Crea.</b> <em>Review &amp; create</em> &rarr; <b>Create Wallet</b>.</li>
   </ol>
-  <figure class="doc-fig"><picture><source srcset="../../assets/img/wallet/multisig-threshold.webp" type="image/webp"><img src="../../assets/img/wallet/multisig-threshold.jpg" alt="Passo Choose your threshold: Signatures required 2, Total keys 3, interruttore I hold one of these keys here spento" width="1280" height="800" loading="lazy" decoding="async"></picture><figcaption>Un 2-su-3 con l'interruttore spento: le tre chiavi verranno importate.</figcaption></figure>
+  <figure class="doc-fig"><picture><source srcset="../../assets/img/wallet/multisig-threshold.webp" type="image/webp"><img src="../../assets/img/wallet/multisig-threshold.jpg" alt="Passo Choose your threshold: Signatures required 2, Total keys 3, interruttore I hold one of these keys here spento" width="1280" height="800" loading="lazy" decoding="async"></picture><figcaption>Un 2-su-3 con l'interruttore spento: le tre chiavi verranno importate</figcaption></figure>
   <div class="dtable-wrap"><table class="dtable">
     <thead><tr><th>Provenienza</th><th>Quando</th></tr></thead>
     <tbody>
@@ -633,9 +631,9 @@ update-desktop-database ~/.local/share/applications</code></pre>
 </section>
 
 <section class="doc" id="hardware" aria-labelledby="h-hardware">
-  <p class="doc-label">09 &mdash; <strong>Avanzato</strong></p>
-  <h2 class="doc-h" id="h-hardware">Hardware wallet.</h2>
-  <p class="doc-lede">La chiave resta sul dispositivo: Templar prepara il pagamento, il dispositivo lo approva.</p>
+  <p class="doc-label">9 &mdash; <strong>Avanzato</strong></p>
+  <h2 class="doc-h" id="h-hardware">Hardware wallet</h2>
+  <p class="doc-lede">La chiave resta sul dispositivo: Templar prepara il pagamento, il dispositivo lo approva</p>
   <p>È facoltativo. Se usi solo wallet software, salta questo capitolo.</p>
 
   <h3 class="doc-h3" id="hardware-dispositivi">Quali dispositivi</h3>
@@ -686,8 +684,8 @@ update-desktop-database ~/.local/share/applications</code></pre>
 
 <section class="doc" id="liquid" aria-labelledby="h-liquid">
   <p class="doc-label">10 &mdash; <strong>Avanzato</strong></p>
-  <h2 class="doc-h" id="h-liquid">Liquid: asset, LiquiDEX e Peg.</h2>
-  <p class="doc-lede">Cosa fa la parte Liquid del wallet, oltre a ricevere e inviare.</p>
+  <h2 class="doc-h" id="h-liquid">Liquid: asset, LiquiDEX e Peg</h2>
+  <p class="doc-lede">Cosa fa la parte Liquid del wallet, oltre a ricevere e inviare</p>
   <p>Liquid è una sidechain di Bitcoin. Ha un blocco ogni minuto, transazioni confidenziali e asset che chiunque può emettere.</p>
   <p>Queste schermate compaiono solo se il wallet ha Liquid. Per aggiungerlo a un wallet software: <b>Wallet Info</b> → <em>Liquid Network</em> → <b>Enable Liquid</b>. Usa la stessa frase di recupero, non c'è altro da annotare. Per un Jade vedi <a href="#hardware-liquid">Hardware wallet</a>.</p>
 
@@ -718,8 +716,8 @@ update-desktop-database ~/.local/share/applications</code></pre>
   <p>Il peg ha bisogno di una parte Bitcoin. In un wallet solo Liquid il Peg non si può usare.</p>
 
   <div class="doc-cards">
-    <a class="doc-card" href="#ricevi-invia"><b>Ricevere e inviare</b><span>Su Liquid l'indirizzo è confidenziale e si può riusare.</span></a>
-    <a class="doc-card" href="#hardware-liquid"><b>Hardware wallet</b><span>Liquid su hardware: solo con un Jade via USB.</span></a>
+    <a class="doc-card" href="#ricevi-invia"><b>Ricevere e inviare</b><span>Su Liquid l'indirizzo è confidenziale e si può riusare</span></a>
+    <a class="doc-card" href="#hardware-liquid"><b>Hardware wallet</b><span>Liquid su hardware: solo con un Jade via USB</span></a>
   </div>
 
   <p class="doc-src"><span>Fonte: <code>docs/INSTALLAZIONE.md</code></span><a class="gh" href="https://github.com/0xB4LdW1n/TemplarWallet/blob/main/docs/INSTALLAZIONE.md" rel="noopener" data-path="docs/INSTALLAZIONE.md"><svg class="ic" aria-hidden="true"><use href="#i-github"/></svg>Leggi su GitHub</a></p>
@@ -727,7 +725,7 @@ update-desktop-database ~/.local/share/applications</code></pre>
 
 <section class="doc" id="protocollo" aria-labelledby="h-protocollo">
   <p class="doc-label">11 &mdash; <strong>Avanzato</strong></p>
-  <h2 class="doc-h" id="h-protocollo">Collegare Templar Lend.</h2>
+  <h2 class="doc-h" id="h-protocollo">Collegare Templar Lend</h2>
   <p class="doc-lede">Templar Wallet firma i passi dei tuoi prestiti su un sito Templar Lend. Le chiavi restano nel wallet.</p>
   <p>Il sito costruisce le transazioni del prestito. Templar te le mostra e firma solo dopo la tua conferma. A trasmetterle in rete è il sito, mai il wallet.</p>
   <p>Nell'app il protocollo si chiama <b>Templar Lend</b>. I link iniziano con <code>templar://</code>.</p>
@@ -829,8 +827,8 @@ xdg-mime default dev.templarwallet.templar_wallet.desktop x-scheme-handler/templ
 
 <section class="doc" id="problemi" aria-labelledby="h-problemi">
   <p class="doc-label">12 &mdash; <strong>Aiuto</strong></p>
-  <h2 class="doc-h" id="h-problemi">Problemi e segnalazioni.</h2>
-  <p class="doc-lede">I problemi più comuni, dove stanno i dati e come mandarci una segnalazione utile.</p>
+  <h2 class="doc-h" id="h-problemi">Problemi e segnalazioni</h2>
+  <p class="doc-lede">I problemi più comuni, dove stanno i dati e come mandarci una segnalazione utile</p>
 
   <h3 class="doc-h3" id="problemi-avvio">Installazione e avvio</h3>
   <div class="dtable-wrap"><table class="dtable">
@@ -927,13 +925,13 @@ Remove-Item -Force "$env:APPDATA\templar_wallet.json"</code></pre>
 
 <section class="doc" id="sorgente" aria-labelledby="h-sorgente">
   <p class="doc-label">13 &mdash; <strong>Sviluppatori</strong></p>
-  <h2 class="doc-h" id="h-sorgente">Codice sorgente e build.</h2>
-  <p class="doc-lede">Cosa c'&egrave; nel repository e come compilare Templar Wallet da te.</p>
+  <h2 class="doc-h" id="h-sorgente">Codice sorgente e build</h2>
+  <p class="doc-lede">Cosa c'&egrave; nel repository e come compilare Templar Wallet da te</p>
 
   <div class="callout is-warn"><p><b>Stato.</b> Il codice &egrave; su GitHub, in un repository pubblico con licenza MIT. Il wallet &egrave; in alpha e lavora solo su testnet.</p><p>Questa pagina segue <code>main</code>, il ramo pubblico del repository.</p></div>
 
   <div class="doc-cards">
-    <a class="doc-card" href="https://github.com/0xB4LdW1n/TemplarWallet/blob/main/README.md" rel="noopener" data-path="README.md"><b>Templar Wallet su GitHub</b><span>Il repository: struttura, build, sviluppo.</span></a>
+    <a class="doc-card" href="https://github.com/0xB4LdW1n/TemplarWallet/blob/main/README.md" rel="noopener" data-path="README.md"><b>Templar Wallet su GitHub</b><span>Il repository: struttura, build, sviluppo</span></a>
   </div>
 
   <h3 class="doc-h3" id="sorgente-contenuto">Cosa c'&egrave; dentro</h3>
@@ -953,8 +951,8 @@ Remove-Item -Force "$env:APPDATA\templar_wallet.json"</code></pre>
   <h3 class="doc-h3" id="sorgente-docs">La documentazione nel repository</h3>
   <p>Parti da <code>docs/README.md</code>: dice dove trovi cosa.</p>
   <div class="doc-cards">
-    <a class="doc-card" href="https://github.com/0xB4LdW1n/TemplarWallet/tree/main/docs/guides" rel="noopener" data-path="docs/guides"><b>guides/</b><span>Prove con hardware wallet, multisig su Liquid, connettore del protocollo.</span></a>
-    <a class="doc-card" href="https://github.com/0xB4LdW1n/TemplarWallet/tree/main/docs/build" rel="noopener" data-path="docs/build"><b>build/</b><span>Linux, Windows, build con uno script, rilasci.</span></a>
+    <a class="doc-card" href="https://github.com/0xB4LdW1n/TemplarWallet/tree/main/docs/guides" rel="noopener" data-path="docs/guides"><b>guides/</b><span>Prove con hardware wallet, multisig su Liquid, connettore del protocollo</span></a>
+    <a class="doc-card" href="https://github.com/0xB4LdW1n/TemplarWallet/tree/main/docs/build" rel="noopener" data-path="docs/build"><b>build/</b><span>Linux, Windows, build con uno script, rilasci</span></a>
   </div>
 
   <h3 class="doc-h3" id="sorgente-prima">Prima di compilare</h3>
@@ -1083,7 +1081,7 @@ cargo run -p templar-lend-server</code></pre>
   <div class="foot-grid">
     <div class="foot-brand foot-anim">
       <a class="brand" href="/">
-        <img class="brand-mark" src="../../assets/img/templar-cross.svg" alt="" width="26" height="26">
+        <img class="brand-mark" src="../../assets/img/templar-cross.svg" alt="" width="24" height="24">
         <span class="word">Templar Wallet</span>
       </a>
       <p class="disclaimer">Templar Wallet &egrave; una alpha e funziona solo sulla rete di prova: le monete di prova non hanno valore. L'uso &egrave; sotto la responsabilit&agrave; di chi lo usa. Il codice &egrave; su GitHub, con licenza MIT.</p>
@@ -1091,7 +1089,7 @@ cargo run -p templar-lend-server</code></pre>
     </div>
     <div class="foot-cols">
       <div class="foot-col foot-anim"><h3>Wallet</h3><ul><li><a href="../#tour">Tour</a></li><li><a href="../#confronto">Confronto</a></li><li><a href="../#scarica">Scarica</a></li><li><a href="../#codice">Codice</a></li><li><a href="./" aria-current="page">Documentazione</a></li></ul></div>
-      <div class="foot-col foot-anim"><h3>Protocollo</h3><ul><li><a href="/lend/">Il sito del protocollo</a></li><li><a href="/lend/preview/#protocollo">Le quattro mosse</a></li><li><a href="#protocollo">Il wallet e il protocollo</a></li><li><span class="foot-soon">App testnet <em>in arrivo</em></span></li></ul></div>
+      <div class="foot-col foot-anim"><h3>Protocollo</h3><ul><li><a href="/lend/">Il sito del protocollo</a></li><li><a href="#protocollo">Il wallet e il protocollo</a></li><li><span class="foot-soon">App testnet <em>in arrivo</em></span></li></ul></div>
       <div class="foot-col foot-anim"><h3>Contatto</h3><ul><li><a href="mailto:contact.templar@protonmail.com">contact.templar@protonmail.com</a></li><li><a href="../../en/wallet/docs/" hreflang="en" lang="en">English</a></li></ul></div>
     </div>
   </div>

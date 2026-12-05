@@ -15,60 +15,55 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F2F5F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0E0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <style>
   @font-face { font-family: "Archivo"; src: url("/assets/fonts/Archivo-var.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-  @font-face { font-family: "JetBrains Mono"; src: url("/assets/fonts/JetBrainsMono-var.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+  /* the site's warm neutrals (public/assets/css/style.css), light and dark; red is the cross */
   :root {
-    --bg: #F2F5F4; --ink: #2A3432; --ink-strong: #0A0E0D; --muted: #5F6A68; --line: #C6CECC; --line-strong: #2A3432;
-    --primary: #C1121F; --warn: #7A5A00;
-    --grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M96 .5H0M.5 0v96' fill='none' stroke='%23D5DBD9' stroke-width='1'/%3E%3C/svg%3E");
+    --bg: #F7F4EE; --ink-strong: #1F1B16; --muted: #5E554A; --faint: #736A5F; --surface: #FDFBF7; --surface-2: #EFE9DF;
+    --line: rgba(31, 27, 22, .08); --line-strong: rgba(31, 27, 22, .14); --warn: #7A5A00;
     --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #0A0E0D; --ink: #F2F5F4; --ink-strong: #FFFFFF; --muted: #9AA6A4; --line: #2A3432; --line-strong: #4A5755; --warn: #FBBF24;
-      --grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath d='M96 .5H0M.5 0v96' fill='none' stroke='%23161D1B' stroke-width='1'/%3E%3C/svg%3E");
+      --bg: #161513; --ink-strong: #EFE9DE; --muted: #AAA398; --faint: #8A847A; --surface: #1C1A18; --surface-2: #262421;
+      --line: rgba(239, 233, 222, .08); --line-strong: rgba(239, 233, 222, .14); --warn: #D9A53A;
       color-scheme: dark;
     }
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100svh; background: var(--bg); background-image: var(--grid); background-attachment: fixed;
-    color: var(--ink); font: 400 17px/1.55 var(--display); -webkit-font-smoothing: antialiased;
-    display: grid; align-content: center; gap: 28px; padding: 64px clamp(16px, 5vw, 64px);
+    margin: 0; min-height: 100svh; background: var(--bg); color: var(--ink-strong);
+    font: 400 16px/1.5 var(--display); -webkit-font-smoothing: antialiased;
+    display: grid; align-content: center; justify-items: start; gap: 16px; padding: 64px clamp(16px, 5vw, 64px);
   }
-  .brand { display: inline-flex; align-items: center; gap: 12px; font-family: var(--display); font-stretch: 118%; font-weight: 800; font-size: 19px; letter-spacing: -.02em; color: var(--ink-strong); }
-  .brand img { width: 30px; height: 30px; }
-  .label { font: 500 12px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  h1 { margin: 0; font-family: var(--display); font-stretch: 125%; font-weight: 800; line-height: .98; letter-spacing: -.03em; font-size: clamp(44px, 9vw, 104px); color: var(--ink-strong); }
-  h1 em { font-style: normal; color: var(--primary); }
-  p { margin: 0; max-width: 46ch; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.5; }
-  p.en { color: var(--muted); }
-  .rule { width: 100%; height: 1px; background: var(--line-strong); margin: 4px 0; }
-  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-  .meta .tag { display: inline-flex; align-items: center; gap: 7px; height: 26px; padding: 0 10px; border: 1px solid var(--warn); border-radius: 4px; color: var(--warn); font-weight: 600; }
-  .meta .tag i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-  a.mail { display: inline-flex; align-items: center; height: 44px; padding: 0 22px; border: 1px solid var(--line-strong); border-radius: 4px; font: 600 13px/1 var(--mono); letter-spacing: .06em; color: var(--ink-strong); text-decoration: none; transition: border-color .15s, color .15s; }
-  a.mail:hover { border-color: var(--primary); color: var(--primary); }
-  footer { font: 500 11px/1.5 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .brand { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 32px; font: 600 17px/1 var(--display); color: var(--ink-strong); }
+  .brand img { width: 24px; height: 24px; }
+  .label { margin: 0; font-size: 13px; line-height: 20px; color: var(--faint); }
+  h1 { margin: 0; max-width: 18ch; font-weight: 500; line-height: 1.05; letter-spacing: -.02em; font-size: clamp(36px, 4.4vw, 56px); text-wrap: balance; }
+  p { margin: 0; max-width: 36rem; font-size: 18px; line-height: 28px; color: var(--muted); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 16px; }
+  .state { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; line-height: 20px; color: var(--faint); }
+  .state i { width: 6px; height: 6px; border-radius: 50%; background: var(--warn); }
+  a.mail { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); font: 500 15px/1 var(--display); color: var(--ink-strong); text-decoration: none; transition: background-color .15s cubic-bezier(.22, 1, .36, 1); }
+  a.mail:hover { background: var(--surface-2); }
+  a.mail:focus-visible { outline: 2px solid var(--ink-strong); outline-offset: 2px; }
+  footer { margin-top: 32px; font-size: 12px; line-height: 20px; color: var(--faint); }
 </style>
 </head>
 <body>
-  <span class="brand"><img src="/assets/img/templar-cross.svg" alt="" width="30" height="30">Templar Lend</span>
+  <span class="brand"><img src="/assets/img/templar-cross.svg" alt="" width="24" height="24">Templar Lend</span>
   <p class="label">Bitcoin &middot; Liquid Network</p>
-  <h1>Arriva <em>presto.</em></h1>
-  <div class="rule"></div>
+  <h1>Arriva presto</h1>
   <p>Prestiti in USDt garantiti dai tuoi bitcoin, con le chiavi che restano tue. Stiamo finendo il sito: torna fra poco.</p>
-  <p class="en" lang="en">USDt loans backed by your bitcoin, with the keys still yours. We are finishing the site: come back soon.</p>
+  <p lang="en">USDt loans backed by your bitcoin, with the keys still yours. We are finishing the site: come back soon.</p>
   <div class="meta">
-    <span class="tag"><i></i>In lavorazione</span>
     <a class="mail" href="mailto:contact.templar@protonmail.com">contact.templar@protonmail.com</a>
+    <span class="state"><i></i>In lavorazione</span>
   </div>
   <footer>&copy; 2026 Templar Lend</footer>
 </body>

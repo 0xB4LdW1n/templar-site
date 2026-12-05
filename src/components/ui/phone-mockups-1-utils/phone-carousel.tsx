@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 // one CSS-drawn phone in the site's tones (no shadow, no glow), the current shot filling its screen, a slide and
 // crossfade between shots (motion, 0.35 s; a crossfade alone with reduced motion), prev/next beside the phone
 // (under it on phones), one dot per shot, the current alt as the caption. Swipe on touch, ArrowLeft/ArrowRight
-// while a control is focused, a slow autoplay only while on screen and until the visitor touches it.
+// while a control is focused. It stays on the first shot until the visitor moves it (autoplay is opt-in).
 
 export interface ImageItem {
   src: string;
@@ -41,6 +41,8 @@ const EN: PhoneCarouselLabels = {
 const SWIPE_PX = 48;
 const SWIPE_V = 400;
 const AUTOPLAY_MS = 6000;
+// the site's one curve (style.css: --ease)
+const EASE = [0.22, 1, 0.36, 1] as const;
 
 const slide = {
   enter: (d: number) => ({ x: `${d * 28}%`, opacity: 0 }),
@@ -56,7 +58,7 @@ function Chevron({ dir }: { dir: "left" | "right" }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
@@ -70,12 +72,12 @@ export function PhoneCarousel({
   images,
   className,
   labels = EN,
-  autoplay = true,
+  autoplay = false,
 }: {
   images: ImageItem[];
   className?: string;
   labels?: PhoneCarouselLabels;
-  /** advance every 6 s while on screen, until hovered, focused or touched */
+  /** opt-in: advance every 6 s while on screen, until hovered, focused or touched */
   autoplay?: boolean;
 }) {
   const n = images.length;
@@ -140,7 +142,7 @@ export function PhoneCarousel({
   };
 
   const current = images[index];
-  // phones (under 640px): 44px controls, the phone about 78% of the screen (at most 300px), the caption at 12px
+  // phones (under 640px): 44px controls, the phone about two thirds of the screen (at most 248px)
   const controlCls =
     "shrink-0 rounded-[var(--r)] text-foreground focus-visible:ring-0 focus-visible:ring-offset-0 max-sm:h-11 max-sm:w-11";
   const controlStyle = { borderColor: "var(--line-strong)" } as const;
@@ -154,7 +156,7 @@ export function PhoneCarousel({
         aria-label={labels.region}
         className={cn(
           // phones: the shot on top, prev · dots · next under it; from 640px: prev · phone · next in one row
-          "grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center justify-items-center gap-x-3 gap-y-3",
+          "grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center justify-items-center gap-x-3 gap-y-4",
           "sm:grid-cols-[auto_minmax(0,260px)_auto] sm:justify-center sm:gap-x-4",
           className,
         )}
@@ -165,11 +167,11 @@ export function PhoneCarousel({
         onBlur={() => setHeld(false)}
       >
         {/* the phone */}
-        <div className="col-span-3 row-start-1 w-full max-w-[min(66vw,250px)] px-[3px] sm:col-span-1 sm:col-start-2 sm:max-w-[260px]">
+        <div className="col-span-3 row-start-1 w-full max-w-[min(66vw,248px)] px-1 sm:col-span-1 sm:col-start-2 sm:max-w-[260px]">
           <div
             className="relative rounded-[40px] border p-2"
             style={{
-              background: "var(--onyx)",
+              background: "var(--char)",
               borderColor: "var(--line-strong)",
             }}
           >
@@ -182,12 +184,12 @@ export function PhoneCarousel({
             {/* the screen: the real shot's ratio (479×988), nothing of it cropped */}
             <div
               className="relative aspect-[479/988] w-full overflow-hidden rounded-[32px]"
-              style={{ background: "var(--onyx-1)" }}
+              style={{ background: "#1c1a18" }}
             >
               <span
                 aria-hidden="true"
-                className="absolute left-1/2 top-2.5 z-10 h-[7px] w-[56px] -translate-x-1/2 rounded-full"
-                style={{ background: "var(--onyx)" }}
+                className="absolute left-1/2 top-2 z-10 h-2 w-14 -translate-x-1/2 rounded-full"
+                style={{ background: "var(--char)" }}
               />
               <motion.div
                 className="absolute inset-0 touch-pan-y"
@@ -215,7 +217,7 @@ export function PhoneCarousel({
                     initial="enter"
                     animate="center"
                     exit="exit"
-                    transition={{ duration: 0.35, ease: [0.2, 0.7, 0.2, 1] }}
+                    transition={{ duration: 0.35, ease: EASE }}
                     className="absolute inset-0 h-full w-full select-none object-cover"
                   />
                 </AnimatePresence>
@@ -270,7 +272,7 @@ export function PhoneCarousel({
         {/* the caption: the current alt, like the old figcaption */}
         <p
           aria-live="polite"
-          className="col-span-3 row-start-3 m-0 max-w-[min(66vw,250px)] text-balance text-center font-mono text-[12px] font-semibold uppercase leading-[1.5] tracking-[.1em] text-muted-foreground sm:col-span-1 sm:col-start-2 sm:max-w-[260px] sm:text-[11px]"
+          className="col-span-3 row-start-3 m-0 max-w-[min(66vw,248px)] text-balance text-center text-[13px] leading-5 text-muted-foreground sm:col-span-1 sm:col-start-2 sm:max-w-[260px]"
         >
           {current.alt}
         </p>

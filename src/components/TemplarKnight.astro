@@ -1,9 +1,8 @@
 ---
-// Templar Wallet hero mark: a Templar knight in crimson line art (strokes only, transparent), which on load
-// draws in, zooms onto the cross on his shield, lets that cross come away and fill, and rests as the
-// Templar logo over a faint ghost of the knight. Zero JavaScript: CSS keyframes, played once (~3.2 s).
-// prefers-reduced-motion shows the resting state straight away. The cross is the exact path of
-// public/assets/img/templar-cross.svg (drawn once in <defs>, used twice).
+// Templar Wallet hero mark: a Templar knight on guard, drawn as line art in the text colour (strokes only,
+// transparent); the cross on his shield is the one red thing. On load the lines draw in once, then the cross
+// fills from its foot. Zero JavaScript: CSS keyframes, played once (~1 s). prefers-reduced-motion shows the
+// resting state straight away. The cross is the exact path of public/assets/img/templar-cross.svg.
 interface Props { label: string; class?: string }
 const { label, class: className } = Astro.props;
 const uid = Math.random().toString(36).slice(2, 8);
@@ -22,105 +21,74 @@ const chref = `#${cid}`;
     </mask>
   </defs>
 
-  <g class="tk-cam">
-    <g class="tk-body">
-      <g mask={murl}>
-        <path class="tk-ln tk-g2" pathLength="1" d="M 182 223 C 160 240 138 300 124 400 C 114 480 106 560 98 628 Q 160 636 228 633"/>
-        <path class="tk-ln tk-g2" pathLength="1" d="M 418 223 C 440 240 462 300 476 400 C 486 480 494 560 502 628 Q 440 636 372 633"/>
-        <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 138 474 C 134 540 128 590 124 628 M 444 470 C 446 530 448 580 448 632 M 468 404 C 474 480 478 560 480 632"/>
-        <path class="tk-ln tk-g2" pathLength="1" d="M 214 258 C 220 240 228 222 236 206 L 262 199 Q 300 222 338 199 L 364 206 C 372 222 380 240 386 258"/>
-        <path class="tk-ln tk-g2" pathLength="1" d="M 214 258 C 212 320 208 368 210 396 C 206 460 200 530 194 592"/>
-        <path class="tk-ln tk-g2" pathLength="1" d="M 386 258 C 388 320 392 368 390 396 C 394 460 400 530 406 592"/>
-        <path class="tk-ln tk-g2" pathLength="1" d="M 194 592 Q 226 602 256 594 Q 300 604 344 594 Q 374 602 406 592"/>
-        <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 210 390 Q 300 398 390 390"/>
-        <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 210 402 Q 300 410 390 402"/>
-        <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 230 412 C 228 480 224 540 220 596"/>
-        <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 300 540 L 300 600"/>
-        <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 372 470 C 374 520 378 560 380 596"/>
-        <path class="tk-ln tk-g3" pathLength="1" d="M 430 238 C 442 270 448 310 448 350 C 448 372 444 386 434 394"/>
-        <path class="tk-ln tk-g2" pathLength="1" d="M 258 597 L 257 617 C 246 619 236 624 232 632 L 291 632 L 290 600"/>
-        <path class="tk-ln tk-g2" pathLength="1" d="M 342 597 L 343 617 C 354 619 364 624 368 632 L 309 632 L 310 600"/>
-        <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 262 606 q 5 4 10 0 M 276 606 q 5 4 10 0 M 268 614 q 5 4 10 0 M 314 606 q 5 4 10 0 M 328 606 q 5 4 10 0 M 322 614 q 5 4 10 0"/>
-      </g>
-
-      <path class="tk-ln tk-g1" pathLength="1" d="M 244 74 Q 245 55 268 53 L 332 53 Q 355 55 356 74 L 358 166 Q 357 178 332 184 L 300 190 L 268 184 Q 243 178 242 166 Z"/>
-      <path class="tk-ln tk-g1 tk-fine" pathLength="1" d="M 245 74 Q 300 84 355 74"/>
-      <path class="tk-ln tk-g1 tk-fine" pathLength="1" d="M 243 99 Q 300 105 357 99"/>
-      <path class="tk-ln tk-g1 tk-fine" pathLength="1" d="M 243 121 Q 300 127 357 121"/>
-      <path class="tk-ln tk-g1" pathLength="1" d="M 254 107 L 291 109 L 291 115 L 255 113 Z"/>
-      <path class="tk-ln tk-g1" pathLength="1" d="M 346 107 L 309 109 L 309 115 L 345 113 Z"/>
-      <path class="tk-ln tk-g1 tk-fine" pathLength="1" d="M 294 80 L 294 101 M 306 80 L 306 101 M 294 123 L 294 188 M 306 123 L 306 188"/>
-      <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 264 142 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 254 152 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 264 152 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 274 152 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 264 162 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 332 142 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 322 152 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 332 152 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 342 152 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 332 162 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0"/>
-
-      <path class="tk-ln tk-g2" pathLength="1" d="M 262 184 C 252 196 238 204 214 208 C 192 212 176 222 170 238"/>
-      <path class="tk-ln tk-g2" pathLength="1" d="M 338 184 C 348 196 362 204 386 208 C 408 212 424 222 430 238"/>
-      <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 184 228 q 5 4 10 0 M 198 222 q 5 4 10 0 M 212 218 q 5 4 10 0 M 192 238 q 5 4 10 0 M 206 232 q 5 4 10 0 M 406 228 q 5 4 10 0 M 392 222 q 5 4 10 0 M 378 218 q 5 4 10 0 M 398 238 q 5 4 10 0 M 384 232 q 5 4 10 0"/>
-
-      <path class="tk-ln tk-g3" pathLength="1" d="M 170 238 C 160 280 152 340 150 388"/>
-      <path class="tk-ln tk-g3" pathLength="1" d="M 213 260 C 204 300 194 350 190 388"/>
-      <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 162 282 q 5 4 10 0 M 178 282 q 5 4 10 0 M 170 294 q 5 4 10 0 M 186 294 q 5 4 10 0 M 160 318 q 5 4 10 0 M 176 318 q 5 4 10 0 M 168 330 q 5 4 10 0 M 157 354 q 5 4 10 0 M 173 354 q 5 4 10 0"/>
-      <path class="tk-ln tk-g3" pathLength="1" d="M 148 388 Q 169 395 192 388"/>
-      <path class="tk-ln tk-g3" pathLength="1" d="M 150 392 C 144 398 144 414 152 420 L 188 420 C 196 414 196 398 190 392"/>
-      <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 152 403 Q 170 407 190 403 M 153 412 Q 170 416 189 412"/>
-      <path class="tk-ln tk-g3" pathLength="1" d="M 159.5 421 A 10 10 0 1 0 178.5 421"/>
-      <path class="tk-ln tk-g3" pathLength="1" d="M 164 434 L 164 457 M 174 434 L 174 457"/>
-      <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 164 438 L 174 434 M 164 446 L 174 442 M 164 454 L 174 450"/>
-      <path class="tk-ln tk-g3" pathLength="1" d="M 130 457 Q 169 453 208 457 L 208 465 Q 169 461 130 465 Z"/>
-      <path class="tk-ln tk-g3" pathLength="1" d="M 160 465 L 161 596 L 169 621 L 177 596 L 178 465"/>
-      <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 169 472 L 169 588"/>
-
-      <path class="tk-ln tk-g4" pathLength="1" d="M 246 266 Q 340 254 434 266 L 434 352 C 434 442 394 510 340 562 C 286 510 246 442 246 352 Z"/>
-      <path class="tk-ln tk-g4 tk-fine" pathLength="1" d="M 257 275 Q 340 264 423 275 L 423 352 C 423 434 388 496 340 545 C 292 496 257 434 257 352 Z"/>
+  <g class="tk-body">
+    <g mask={murl}>
+      <path class="tk-ln tk-g2" pathLength="1" d="M 182 223 C 160 240 138 300 124 400 C 114 480 106 560 98 628 Q 160 636 228 633"/>
+      <path class="tk-ln tk-g2" pathLength="1" d="M 418 223 C 440 240 462 300 476 400 C 486 480 494 560 502 628 Q 440 636 372 633"/>
+      <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 138 474 C 134 540 128 590 124 628 M 444 470 C 446 530 448 580 448 632 M 468 404 C 474 480 478 560 480 632"/>
+      <path class="tk-ln tk-g2" pathLength="1" d="M 214 258 C 220 240 228 222 236 206 L 262 199 Q 300 222 338 199 L 364 206 C 372 222 380 240 386 258"/>
+      <path class="tk-ln tk-g2" pathLength="1" d="M 214 258 C 212 320 208 368 210 396 C 206 460 200 530 194 592"/>
+      <path class="tk-ln tk-g2" pathLength="1" d="M 386 258 C 388 320 392 368 390 396 C 394 460 400 530 406 592"/>
+      <path class="tk-ln tk-g2" pathLength="1" d="M 194 592 Q 226 602 256 594 Q 300 604 344 594 Q 374 602 406 592"/>
+      <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 210 390 Q 300 398 390 390"/>
+      <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 210 402 Q 300 410 390 402"/>
+      <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 230 412 C 228 480 224 540 220 596"/>
+      <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 300 540 L 300 600"/>
+      <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 372 470 C 374 520 378 560 380 596"/>
+      <path class="tk-ln tk-g3" pathLength="1" d="M 430 238 C 442 270 448 310 448 350 C 448 372 444 386 434 394"/>
+      <path class="tk-ln tk-g2" pathLength="1" d="M 258 597 L 257 617 C 246 619 236 624 232 632 L 291 632 L 290 600"/>
+      <path class="tk-ln tk-g2" pathLength="1" d="M 342 597 L 343 617 C 354 619 364 624 368 632 L 309 632 L 310 600"/>
+      <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 262 606 q 5 4 10 0 M 276 606 q 5 4 10 0 M 268 614 q 5 4 10 0 M 314 606 q 5 4 10 0 M 328 606 q 5 4 10 0 M 322 614 q 5 4 10 0"/>
     </g>
-    <g class="tk-crs">
-      <use class="tk-ln tk-g6" href={chref} transform="translate(340 372) scale(.5258) translate(-195.5 -167)"/>
-    </g>
-  </g>
 
-  <g class="tk-logo">
-    <use class="tk-edge" href={chref} transform="translate(300 320) scale(1.2133) translate(-195.5 -167)"/>
-    <use class="tk-fill" href={chref} transform="translate(300 320) scale(1.2133) translate(-195.5 -167)"/>
+    <path class="tk-ln tk-g1" pathLength="1" d="M 244 74 Q 245 55 268 53 L 332 53 Q 355 55 356 74 L 358 166 Q 357 178 332 184 L 300 190 L 268 184 Q 243 178 242 166 Z"/>
+    <path class="tk-ln tk-g1 tk-fine" pathLength="1" d="M 245 74 Q 300 84 355 74"/>
+    <path class="tk-ln tk-g1 tk-fine" pathLength="1" d="M 243 99 Q 300 105 357 99"/>
+    <path class="tk-ln tk-g1 tk-fine" pathLength="1" d="M 243 121 Q 300 127 357 121"/>
+    <path class="tk-ln tk-g1" pathLength="1" d="M 254 107 L 291 109 L 291 115 L 255 113 Z"/>
+    <path class="tk-ln tk-g1" pathLength="1" d="M 346 107 L 309 109 L 309 115 L 345 113 Z"/>
+    <path class="tk-ln tk-g1 tk-fine" pathLength="1" d="M 294 80 L 294 101 M 306 80 L 306 101 M 294 123 L 294 188 M 306 123 L 306 188"/>
+    <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 264 142 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 254 152 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 264 152 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 274 152 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 264 162 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 332 142 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 322 152 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 332 152 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 342 152 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0 M 332 162 a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0"/>
+
+    <path class="tk-ln tk-g2" pathLength="1" d="M 262 184 C 252 196 238 204 214 208 C 192 212 176 222 170 238"/>
+    <path class="tk-ln tk-g2" pathLength="1" d="M 338 184 C 348 196 362 204 386 208 C 408 212 424 222 430 238"/>
+    <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 184 228 q 5 4 10 0 M 198 222 q 5 4 10 0 M 212 218 q 5 4 10 0 M 192 238 q 5 4 10 0 M 206 232 q 5 4 10 0 M 406 228 q 5 4 10 0 M 392 222 q 5 4 10 0 M 378 218 q 5 4 10 0 M 398 238 q 5 4 10 0 M 384 232 q 5 4 10 0"/>
+
+    <path class="tk-ln tk-g3" pathLength="1" d="M 170 238 C 160 280 152 340 150 388"/>
+    <path class="tk-ln tk-g3" pathLength="1" d="M 213 260 C 204 300 194 350 190 388"/>
+    <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 162 282 q 5 4 10 0 M 178 282 q 5 4 10 0 M 170 294 q 5 4 10 0 M 186 294 q 5 4 10 0 M 160 318 q 5 4 10 0 M 176 318 q 5 4 10 0 M 168 330 q 5 4 10 0 M 157 354 q 5 4 10 0 M 173 354 q 5 4 10 0"/>
+    <path class="tk-ln tk-g3" pathLength="1" d="M 148 388 Q 169 395 192 388"/>
+    <path class="tk-ln tk-g3" pathLength="1" d="M 150 392 C 144 398 144 414 152 420 L 188 420 C 196 414 196 398 190 392"/>
+    <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 152 403 Q 170 407 190 403 M 153 412 Q 170 416 189 412"/>
+    <path class="tk-ln tk-g3" pathLength="1" d="M 159.5 421 A 10 10 0 1 0 178.5 421"/>
+    <path class="tk-ln tk-g3" pathLength="1" d="M 164 434 L 164 457 M 174 434 L 174 457"/>
+    <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 164 438 L 174 434 M 164 446 L 174 442 M 164 454 L 174 450"/>
+    <path class="tk-ln tk-g3" pathLength="1" d="M 130 457 Q 169 453 208 457 L 208 465 Q 169 461 130 465 Z"/>
+    <path class="tk-ln tk-g3" pathLength="1" d="M 160 465 L 161 596 L 169 621 L 177 596 L 178 465"/>
+    <path class="tk-ln tk-g5 tk-fine" pathLength="1" d="M 169 472 L 169 588"/>
+
+    <path class="tk-ln tk-g4" pathLength="1" d="M 246 266 Q 340 254 434 266 L 434 352 C 434 442 394 510 340 562 C 286 510 246 442 246 352 Z"/>
+    <path class="tk-ln tk-g4 tk-fine" pathLength="1" d="M 257 275 Q 340 264 423 275 L 423 352 C 423 434 388 496 340 545 C 292 496 257 434 257 352 Z"/>
   </g>
+  <use class="tk-seal" href={chref} transform="translate(340 372) scale(.5258) translate(-195.5 -167)"/>
 </svg>
 
 <style>
-  .tk { --tk-ghost: .12; display: block; width: 100%; height: auto; overflow: hidden; color: var(--crimson, #C1121F); }
-  /* the resting ghost needs a little more ink on the dark page */
-  @media (prefers-color-scheme: dark) { :global(:root:not([data-theme="light"])) .tk { --tk-ghost: .2; } }
-  :global(:root[data-theme="dark"]) .tk { --tk-ghost: .2; }
+  .tk { display: block; width: 100%; height: auto; overflow: hidden; color: var(--ink-strong, #1F1B16); }
   .tk .tk-ln {
-    fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+    fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
     stroke-dasharray: 1 2; stroke-dashoffset: 0;
-    animation: tk-draw .75s cubic-bezier(.5, 0, .3, 1) both;
+    animation: tk-draw .6s var(--ease, cubic-bezier(.22, 1, .36, 1)) both;
   }
-  .tk .tk-fine { stroke-width: 1.7; }
-  .tk .tk-g2 { animation-delay: .12s; }
-  .tk .tk-g3 { animation-delay: .26s; }
-  .tk .tk-g4 { animation-delay: .4s; }
-  .tk .tk-g5 { animation-delay: .5s; }
-  .tk .tk-g6 { animation-delay: .55s; stroke-width: 4.945; }
-
-  /* camera: hold, push in onto the shield cross (centred in frame), pull back out */
-  .tk-cam { transform-box: view-box; transform-origin: 340px 372px; animation: tk-cam 2.6s linear both; }
-  .tk-body { opacity: var(--tk-ghost); animation: tk-body 2.6s linear both; }
-  .tk-crs { opacity: 0; animation: tk-swap-out 2s steps(1, end) both; }
-  /* the detached cross: takes over at 2.0 s, lifts forward, then fills into the logo */
-  .tk-logo { transform-box: view-box; transform-origin: 300px 320px; animation: tk-swap-in 2s steps(1, end) both, tk-lift .6s cubic-bezier(.2, .7, .2, 1) 2s both; }
-  .tk-edge { fill: none; stroke: currentColor; stroke-width: .6; stroke-linejoin: round; animation: tk-edge 1.2s linear 2s both; }
-  /* the fill rises from the foot of the cross to its head (a clip wipe); where clip-path on SVG is missing it simply appears at 2.6 s */
-  .tk-fill { fill: currentColor; stroke: none; animation: tk-swap-in 2.6s steps(1, end) both, tk-rise .62s cubic-bezier(.45, 0, .25, 1) 2.6s both; }
+  .tk .tk-fine { stroke-width: 1.5; opacity: .6; }
+  .tk .tk-g2 { animation-delay: .05s; }
+  .tk .tk-g3 { animation-delay: .1s; }
+  .tk .tk-g4 { animation-delay: .15s; }
+  .tk .tk-g5 { animation-delay: .2s; }
+  /* the seal: it fills from the foot of the cross to its head (a clip wipe); where clip-path on SVG is missing it simply appears */
+  .tk-seal { fill: var(--crimson, #C1121F); stroke: none; animation: tk-rise .4s var(--ease, cubic-bezier(.22, 1, .36, 1)) .6s both; }
 
   @keyframes tk-draw { from { stroke-dashoffset: 1.02; } to { stroke-dashoffset: 0; } }
-  @keyframes tk-cam {
-    0%, 50% { transform: translate(0, 0) scale(1); animation-timing-function: cubic-bezier(.6, 0, .25, 1); }
-    76.92% { transform: translate(-40px, -52px) scale(2.1); animation-timing-function: cubic-bezier(.45, 0, .2, 1); }
-    100% { transform: translate(0, 0) scale(1); }
-  }
-  @keyframes tk-body { 0%, 50% { opacity: 1; } 76.92% { opacity: .3; } 100% { opacity: var(--tk-ghost); } }
-  @keyframes tk-swap-out { from { opacity: 1; } to { opacity: 0; } }
-  @keyframes tk-swap-in { from { opacity: 0; } to { opacity: 1; } }
-  @keyframes tk-lift { from { transform: scale(.91); } 70% { transform: scale(1.03); } to { transform: scale(1); } }
-  @keyframes tk-edge { 0% { stroke-width: 4.945; } 50% { stroke-width: 2.14; } 100% { stroke-width: .6; } }
   @keyframes tk-rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
 
   @media (prefers-reduced-motion: reduce) {

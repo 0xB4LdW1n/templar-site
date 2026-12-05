@@ -1,84 +1,143 @@
 ---
-// Temporary public page while Templar Lend remains in development. The complete
-// landing is preserved at /lend/preview/; Templar Wallet is now the site home.
+// Public page while Templar Lend is in development, one screen in two halves that share their lines.
+// Left, Templar: «Coming soon», the title, the way back to the wallet, and under them the two knights.
+// Right, Liquid: the sentence about trust, and under it the cube in Liquid's teal (src/components/ui/loader-3)
+// that builds itself and sinks towards the three assets.
+// The full landing stays private at /lend/preview/ (noindex, linked from no public page).
+import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
+import LiquidCube from "@/components/ui/loader-3";
 ---
 <!doctype html>
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Templar Lend · In arrivo</title>
-<meta name="description" content="Templar Lend è in sviluppo. Nel frattempo scopri Templar Wallet, il wallet open source per Bitcoin e Liquid.">
+<title>Templar Lend · Coming soon</title>
+<meta name="description" content="Templar Lend: prestiti su rete Liquid P2P garantiti. Coming soon.">
 <link rel="canonical" href="https://templar.red/lend/">
 <link rel="alternate" hreflang="it" href="https://templar.red/lend/">
 <link rel="alternate" hreflang="en" href="https://templar.red/en/lend/">
 <link rel="alternate" hreflang="x-default" href="https://templar.red/lend/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Templar">
-<meta property="og:title" content="Templar Lend · In arrivo">
-<meta property="og:description" content="Prestiti collateralizzati su Liquid. Beta in preparazione.">
+<meta property="og:title" content="Templar Lend · Coming soon">
+<meta property="og:description" content="Prestiti su rete Liquid P2P garantiti. Coming soon.">
 <meta property="og:url" content="https://templar.red/lend/">
 <meta property="og:image" content="https://templar.red/assets/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F2F5F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0E0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/JetBrainsMono-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/style.css">
 <script is:inline>try{var t=localStorage.getItem('sp-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style is:inline>
-  .soon-nav{height:var(--nav-h);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 94%,transparent)}
-  .soon-nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
-  .soon-tools{display:flex;align-items:center;gap:var(--s2);font:600 12px/1 var(--mono);text-transform:uppercase;letter-spacing:.08em}
-  .soon-tools a{padding:10px 12px;border:1px solid var(--line);border-radius:var(--r)}
-  .soon-main{min-height:calc(100svh - var(--nav-h));display:grid;place-items:center;padding:var(--s8) var(--gutter)}
-  .soon-card{width:min(880px,100%);border:1px solid var(--line-strong);background:var(--bg);position:relative;padding:clamp(32px,7vw,88px)}
-  .soon-card::before{content:"";position:absolute;inset:8px;border:1px solid var(--line);pointer-events:none}
-  .soon-kicker{font:700 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--crimson-ink);margin-bottom:var(--s3)}
-  .soon-title{max-width:720px;font-size:clamp(48px,9vw,104px);line-height:.88;letter-spacing:-.055em;color:var(--ink-strong)}
-  .soon-title span{color:var(--primary)}
-  .soon-copy{max-width:620px;margin-top:var(--s4);font-size:clamp(18px,2.5vw,24px);line-height:1.35;color:var(--muted)}
-  .soon-actions{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
-  .soon-actions .btn{min-height:48px;display:inline-flex;align-items:center}
-  .soon-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s1);margin-top:var(--s6);padding-top:var(--s3);border-top:1px solid var(--line)}
-  .soon-meta div{padding:var(--s2);background:var(--surface)}
-  .soon-meta b{display:block;font:700 12px/1.2 var(--mono);text-transform:uppercase;letter-spacing:.08em}
-  .soon-meta span{display:block;margin-top:8px;color:var(--muted);font-size:14px}
-  .soon-note{margin-top:var(--s3);color:var(--muted);font:500 12px/1.5 var(--mono)}
-  @media(max-width:680px){.soon-main{padding-block:var(--s4)}.soon-card{padding:48px 24px 32px}.soon-meta{grid-template-columns:1fr}.soon-tools a:first-child{display:none}}
+  .soon-nav { height: var(--nav-h); border-bottom: 1px solid var(--line); }
+  .soon-nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s2); }
+
+  /* TWO HALVES ON THE SAME LINES · two columns, two rows: the words on the first row, the figures on the second,
+     so the title starts level with the sentence and the knights stand level with the assets.
+     --words-h is the height the left words take (state, a two-line title, the button): it is what the figures
+     cannot have, so the page stays one screen. */
+  .lend { --pad: clamp(24px, 4svh, 48px); --row-gap: clamp(24px, 4.5svh, 48px); --gap: clamp(48px, 7.5vw, 96px); --words-h: 242px;
+    min-height: calc(100svh - var(--nav-h)); display: grid; align-items: center; padding-block: var(--pad); overflow-x: clip; }
+  .lend-in { container-type: inline-size; position: relative; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; gap: var(--row-gap) var(--gap); }
+  /* the line between the two halves, fading out at both ends */
+  .lend-in::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: linear-gradient(transparent, var(--line-strong) 20%, var(--line-strong) 80%, transparent); }
+  .half { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+  .half-words { align-self: start; }
+  /* the figures: as tall as the knights are when their ground line is exactly one column wide (the drawing is
+     900 x 520 and its ground runs from x 110 to x 790), or as tall as the window leaves */
+  .half-fig { --col: calc((100cqw - var(--gap)) / 2);
+    --fig-h: max(240px, min(calc(var(--col) * 520 / 680), calc(100svh - var(--nav-h) - 2 * var(--pad) - var(--row-gap) - var(--words-h))));
+    align-self: end; }
+
+  /* left */
+  .soon-state { display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 28px; color: var(--muted); }
+  .soon-state .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+  .half-words .display { margin-top: var(--s2); }
+  .soon-back { margin-top: var(--s4); }
+  /* the drawing's empty margins hang out of the column on both sides */
+  .knights-in { width: calc(var(--fig-h) * 900 / 520); margin-inline: calc((var(--col) - var(--fig-h) * 900 / 520) / 2); }
+
+  /* right: the sentence starts level with the title (one line of state and its gap above) */
+  .lq-say { margin-top: calc(28px + var(--s2)); font-size: clamp(20px, 2vw, 26px); line-height: 1.32; letter-spacing: -.005em; color: var(--muted); text-wrap: balance; }
+  .lq-say span { display: block; }
+  .lq-say span:first-child { color: var(--ink-strong); }
+  /* the cube over the assets, on one axis: everything here is a share of the figure's height */
+  .lq-fig { --liquid: #2CCCBF; height: var(--fig-h); display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; }
+  .lq-fig .lq-cube { --u: calc(var(--fig-h) / 300); align-self: end; }
+  .lq-assets { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: calc(var(--fig-h) * .07) 0 0; padding: 0; list-style: none; }
+  .lq-assets li { display: grid; justify-items: center; gap: 12px; font-size: 16px; line-height: 24px; font-weight: 500; text-align: center; color: var(--ink-strong); }
+  .lq-assets img { display: block; width: calc(var(--fig-h) * .23); height: auto; aspect-ratio: 1; animation: lq-float 5s ease-in-out infinite, lq-catch 6s linear infinite; }
+  /* they float out of step; when the cube goes under (6s, the cube's cycle) the middle one takes it, then the other two */
+  .lq-assets li:nth-child(1) img { animation-delay: -1.7s, .14s; }
+  .lq-assets li:nth-child(3) img { animation-delay: -3.4s, .14s; }
+  @keyframes lq-float { 50% { translate: 0 -6px; } }
+  @keyframes lq-catch { 0%, 80% { scale: 1; animation-timing-function: ease-out; } 85% { scale: 1.07; animation-timing-function: ease-in-out; } 93%, 100% { scale: 1; } }
+  @media (prefers-reduced-motion: reduce) { .lq-assets img { animation: none; } }
+
+  /* a short laptop window: a smaller title and tighter spaces */
+  @media (min-width: 760px) and (max-height: 780px) {
+    .lend { --words-h: 204px; }
+    .lend .display { font-size: clamp(36px, 3.5vw, 44px); margin-top: 12px; }
+    .soon-back { margin-top: var(--s3); }
+    .lq-say { margin-top: 40px; font-size: clamp(19px, 1.8vw, 22px); }
+  }
+  /* phones: Templar, then Liquid under a line */
+  @media (max-width: 759px) {
+    .lend { min-height: 0; padding-block: var(--s6); }
+    .lend-in { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 0; }
+    .lend-in::after { display: none; }
+    .half { display: block; }
+    .half-fig { --col: 100cqw; --fig-h: min(calc(var(--col) * 520 / 680), 400px); margin-top: var(--s4); }
+    .half-liquid { margin-top: var(--s6); padding-top: var(--s6); border-top: 1px solid var(--line); }
+    .lq-say { margin-top: 0; font-size: 22px; }
+    .lq-fig { --fig-h: clamp(300px, 88cqw, 380px); margin-top: var(--s6); }
+    .lq-assets { max-width: 440px; }
+    /* narrow phones: the three coins and their names still fit side by side */
+    .lq-assets li { font-size: clamp(14px, 4.2cqw, 16px); white-space: nowrap; }
+    .lq-assets img { width: min(calc(var(--fig-h) * .23), 24cqw); }
+  }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
 <header class="soon-nav">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Templar Wallet, pagina principale">
-      <img class="brand-mark" src="/assets/img/templar-cross.svg" alt="" width="26" height="26">
-      <span class="word">Templar</span>
+    <a class="brand" href="/lend/" aria-label="Templar Lend, inizio pagina">
+      <img class="brand-mark" src="/assets/img/templar-cross.svg" alt="" width="24" height="24">
+      <span class="word">Templar Lend</span>
     </a>
-    <nav class="soon-tools" aria-label="Navigazione">
-      <a href="/wallet/docs/">Docs Wallet</a>
-      <a href="/en/lend/" hreflang="en" lang="en">EN</a>
-    </nav>
+    <div class="seg seg-nav" aria-label="Lingua"><a href="/lend/" aria-current="page" hreflang="it">IT</a><a href="/en/lend/" hreflang="en" lang="en">EN</a></div>
   </div>
 </header>
-<main class="soon-main" id="main">
-  <article class="soon-card">
-    <p class="soon-kicker">Templar Lend / Liquid lending</p>
-    <h1 class="soon-title">Prestiti.<br><span>In arrivo.</span></h1>
-    <p class="soon-copy">Stiamo preparando la beta di Templar Lend: prestiti tra persone, collaterale in bitcoin e covenant sulla rete Liquid.</p>
-    <div class="soon-actions">
-      <a class="cta" href="/"><span>Scopri Templar Wallet</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
-      <a class="btn" href="/lend/preview/">Anteprima del protocollo</a>
+<main class="lend" id="main">
+  <div class="wrap lend-in">
+    <div class="half half-templar">
+      <div class="half-words">
+        <p class="soon-state"><i class="dot" aria-hidden="true"></i>Coming soon</p>
+        <h1 class="display">Prestiti su rete Liquid P2P garantiti</h1>
+        <a class="cta cta-hero soon-back" href="/">Torna a Templar Wallet</a>
+      </div>
+      <div class="half-fig knights">
+        <div class="knights-in"><TemplarCrusaders label="Il cavaliere che presta consegna la spada a quello che prende in prestito; tra loro la croce di Templar sigilla il contratto" /></div>
+      </div>
     </div>
-    <div class="soon-meta" aria-label="Stato del progetto">
-      <div><b>Wallet</b><span>Disponibile ora</span></div>
-      <div><b>Lend</b><span>Beta in preparazione</span></div>
-      <div><b>Rete</b><span>Liquid, test prima del lancio</span></div>
+    <div class="half half-liquid">
+      <div class="half-words">
+        <p class="lq-say"><span>I prestiti sono una cosa troppo importante per fidarsi.</span> <span>Verifica matematicamente le tue operazioni.</span></p>
+      </div>
+      <div class="half-fig lq-fig">
+        <LiquidCube />
+        <ul class="lq-assets" aria-label="Asset sulla rete Liquid">
+          <li><img src="/assets/img/liquid/usdt.png" alt="" width="96" height="96">USDt</li>
+          <li><img src="/assets/img/liquid/liquid-assets.svg" alt="" width="96" height="96">Liquid assets</li>
+          <li><img src="/assets/img/liquid/lbtc.png" alt="" width="96" height="96">L-BTC</li>
+        </ul>
+      </div>
     </div>
-    <p class="soon-note">L’anteprima descrive il protocollo in sviluppo. Non usare fondi reali.</p>
-  </article>
+  </div>
 </main>
 </body>
 </html>

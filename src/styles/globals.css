@@ -48,8 +48,8 @@
   --font-sans: var(--display);
   --font-mono: var(--mono);
 
-  /* the site has one radius (4px); shadcn's scale is built around it */
-  --radius: 4px;
+  /* a control's radius on the site (style.css: --r, 8px); shadcn's scale is built around it */
+  --radius: 8px;
   --radius-sm: calc(var(--radius) - 2px);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 2px);

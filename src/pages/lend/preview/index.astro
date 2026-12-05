@@ -26,8 +26,8 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
 <meta property="og:locale" content="it_IT">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F2F5F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0A0E0D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F7F4EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161513" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <script is:inline>try{var t=localStorage.getItem('sp-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}document.documentElement.classList.add('nav-off','js')</script>
 <noscript><style is:inline>.nav-off .nav{opacity:1;transform:none;pointer-events:auto}</style></noscript>
@@ -41,21 +41,21 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
 <header class="nav nav-land" data-open="false">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Templar Lend, inizio pagina">
-      <img class="brand-mark" src="/assets/img/templar-cross.svg" alt="" width="26" height="26">
+      <img class="brand-mark" src="/assets/img/templar-cross.svg" alt="" width="24" height="24">
       <span class="word">Templar Lend</span>
     </a>
     <span class="nav-here" aria-hidden="true"></span>
     <nav class="nav-links" id="menu" aria-label="Sezioni">
-      <a class="nav-key" href="#protocollo" data-n="001">Come funziona</a>
-      <a class="nav-lo" href="#il-protocollo" data-n="002">Protocollo</a>
-      <a class="nav-key" href="#perche" data-n="003">Confronto</a>
-      <a class="nav-key" href="#costi" data-n="004">Costi</a>
-      <a class="nav-lo" href="#sicurezza" data-n="005">Sicurezza</a>
-      <a class="only-menu" href="#wallet" data-n="006">Firma</a>
-      <a class="only-menu" href="#inizia" data-n="007">Inizia</a>
+      <a class="nav-key" href="#protocollo">Come funziona</a>
+      <a class="nav-lo" href="#il-protocollo">Protocollo</a>
+      <a class="nav-key" href="#perche">Confronto</a>
+      <a class="nav-key" href="#costi">Costi</a>
+      <a class="nav-lo" href="#sicurezza">Sicurezza</a>
+      <a class="only-menu" href="#wallet">Firma</a>
+      <a class="only-menu" href="#inizia">Inizia</a>
       <a class="nav-key nav-docs" href="/docs/">Docs</a>
-      <a class="only-menu nav-out" href="/docs/">Docs del protocollo &#8594;</a>
-      <a class="only-menu nav-out" href="/">Templar Wallet &#8594;</a>
+      <a class="only-menu nav-out" href="/docs/">Docs del protocollo</a>
+      <a class="only-menu nav-out" href="/">Templar Wallet</a>
       <div class="menu-tools only-menu">
         <div class="seg seg-nav" aria-label="Lingua"><a href="/lend/preview/" aria-current="page" data-lang-set="it" hreflang="it">IT</a><a href="/en/lend/preview/" data-lang-set="en" hreflang="en" lang="en">EN</a></div>
         <button type="button" class="nav-theme" data-theme-toggle aria-label="Cambia tema"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg></button>
@@ -69,7 +69,7 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
       <button type="button" class="nav-theme" data-theme-toggle aria-label="Cambia tema">
         <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15Z" fill="currentColor"/></svg>
       </button>
-      <a class="nav-x" href="/">Templar Wallet<span aria-hidden="true">&#8594;</span></a>
+      <a class="nav-x" href="/">Templar Wallet</a>
       <span class="cta cta-sm is-soon" aria-disabled="true"><span>Apri l'app</span><em>in arrivo</em></span>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
@@ -289,7 +289,7 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
   <div class="wrap ab-in ab-flat">
     <span class="tag tag-warn"><i class="dot"></i>Alpha</span>
     <p class="ab-t">Solo rete di prova, con monete senza valore. Oggi il collaterale sta in un contratto a 2&nbsp;firme su&nbsp;2 con scadenza; il covenant descritto qui &egrave; ancora in sviluppo.</p>
-    <p class="doc-line ab-doc"><a href="/docs/#alpha">Cosa fa gi&agrave; l'alpha</a> <span aria-hidden="true">&#8594;</span></p>
+    <p class="doc-line ab-doc"><a href="/docs/#alpha">Cosa fa gi&agrave; l'alpha</a></p>
   </div>
 </section>
 
@@ -317,7 +317,6 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
   <div class="moves-pin">
     <div class="wrap moves-top">
       <div class="dg-head">
-        <span class="sec-n dg-n" aria-hidden="true">001</span>
         <p class="dg-state" id="dg-tone" data-tone="idle"><i class="dg-dot"></i><b id="dg-state">Proposta</b></p>
         <p class="forks only-desktop" id="forks">
           <button type="button" class="fk fk-a" data-go="repay"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>1 &middot; paga le rate</button>
@@ -419,7 +418,7 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
         <button type="button" class="mob-next"><span>Avanti</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></button>
       </div>
     </div>
-    <div class="wrap dg-docs"><p class="doc-line"><a href="/docs/#flusso">Docs &middot; Il flusso passo per passo</a> <span aria-hidden="true">&#8594;</span></p></div>
+    <div class="wrap dg-docs"><p class="doc-line"><a href="/docs/#flusso">Docs &middot; Il flusso passo per passo</a></p></div>
   </div>
 </section>
 
@@ -432,7 +431,7 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
 <section class="sec" id="il-protocollo" data-nav="Protocollo" aria-labelledby="h-pr">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="h2 sec-t" id="h-pr"><span class="sec-n" aria-hidden="true">002</span>Dove pu&ograve; andare il collaterale</h2>
+      <h2 class="h2 sec-t" id="h-pr">Dove pu&ograve; andare il collaterale</h2>
       <p class="lede">Il collaterale sta in un covenant: uno script su Liquid che accetta solo le transazioni scritte nel contratto. Le regole le verificano i nodi della rete. Il collaterale vale dal&nbsp;150% del prestito in su, quanto vuoi.</p>
     </div>
     <div class="ex reveal" id="ex">
@@ -477,7 +476,7 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
       </ul>
       <p class="ex-now"><i class="dot" aria-hidden="true"></i>Oggi l'app usa L&#8209;BTC e USDt di prova</p>
     </div>
-    <p class="doc-line">Docs &middot; <a href="/docs/#garanzia">Collaterale</a> &middot; <a href="/docs/#covenant">Covenant</a> &middot; <a href="/docs/#rate">Rate</a> &middot; <a href="/docs/#asset">Asset</a> <span aria-hidden="true">&#8594;</span></p>
+    <p class="doc-line">Docs &middot; <a href="/docs/#garanzia">Collaterale</a> &middot; <a href="/docs/#covenant">Covenant</a> &middot; <a href="/docs/#rate">Rate</a> &middot; <a href="/docs/#asset">Asset</a></p>
   </div>
 </section>
 
@@ -489,7 +488,7 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
 <section class="sec" id="perche" data-nav="Confronto" aria-labelledby="h-why">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="h2 sec-t" id="h-why"><span class="sec-n" aria-hidden="true">003</span>Quattro tipi di prestito con collaterale in bitcoin</h2>
+      <h2 class="h2 sec-t" id="h-why">Quattro tipi di prestito con collaterale in bitcoin</h2>
     </div>
     <div class="schema reveal" role="table" aria-label="Templar e altri tre tipi di prestito con collaterale in bitcoin, a confronto">
       <div class="sch-heads" role="row">
@@ -538,7 +537,7 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
     <div class="sch-foot reveal">
       <p class="sch-note">Con Templar resta la fiducia nella federazione di Liquid, che tiene i BTC, nell'emittente di USDt e nel codice del covenant.</p>
       <p class="dl-alpha sch-alpha"><i class="dot" aria-hidden="true"></i>La colonna Templar descrive il protocollo completo; l'alpha usa un contratto a 2&nbsp;firme su&nbsp;2.</p>
-      <p class="doc-line">Docs &middot; <a href="/docs/#confronto">Il confronto, casella per casella</a> &middot; <a href="/docs/#riservatezza">Riservatezza</a> <span aria-hidden="true">&#8594;</span></p>
+      <p class="doc-line">Docs &middot; <a href="/docs/#confronto">Il confronto, casella per casella</a> &middot; <a href="/docs/#riservatezza">Riservatezza</a></p>
     </div>
   </div>
 </section>
@@ -548,7 +547,7 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
 <section class="sec sec-fees" id="costi" data-nav="Costi" aria-labelledby="h-fees">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="h2 sec-t" id="h-fees"><span class="sec-n" aria-hidden="true">004</span>Tutti i costi, prima di firmare</h2>
+      <h2 class="h2 sec-t" id="h-fees">Tutti i costi, prima di firmare</h2>
       <p class="lede">Li scrive la proposta: chi accetta li legge prima di firmare, e dopo non cambiano.</p>
     </div>
     <div class="fees reveal snap" data-snap-label="Commissione">
@@ -598,7 +597,7 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
     </div>
     <div class="fees-foot reveal">
       <p class="fees-note">In pi&ugrave; la rete Liquid chiede pochi centesimi in L&#8209;BTC a ogni transazione.</p>
-      <p class="doc-line">Docs &middot; <a href="/docs/#commissioni">Commissioni</a> <span aria-hidden="true">&#8594;</span></p>
+      <p class="doc-line">Docs &middot; <a href="/docs/#commissioni">Commissioni</a></p>
     </div>
   </div>
 </section>
@@ -609,7 +608,7 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
 <section class="sec" id="sicurezza" data-nav="Sicurezza" aria-labelledby="h-sec">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 class="h2 sec-t" id="h-sec"><span class="sec-n" aria-hidden="true">005</span>Chi controlla, chi rischia</h2>
+      <h2 class="h2 sec-t" id="h-sec">Chi controlla, chi rischia</h2>
     </div>
     <div class="risk reveal">
       <ul class="risk-row snap" data-snap-label="Rischio">
@@ -625,7 +624,7 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
     </div>
     <div class="risk-foot reveal">
       <p class="dl-alpha risk-alpha"><i class="dot" aria-hidden="true"></i>Alpha: oggi per rimborsare serve anche la firma di chi presta, e le transazioni le prepara ancora il sito.</p>
-      <p class="doc-line">Docs &middot; <a href="/docs/#sicurezza">Sicurezza</a> &middot; <a href="/docs/#riservatezza">Riservatezza</a> <span aria-hidden="true">&#8594;</span></p>
+      <p class="doc-line">Docs &middot; <a href="/docs/#sicurezza">Sicurezza</a> &middot; <a href="/docs/#riservatezza">Riservatezza</a></p>
     </div>
   </div>
 </section>
@@ -638,7 +637,7 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
   <div class="tw-show">
     <ContainerScroll client:load>
       <div slot="title-component" class="tw-show-head">
-        <h2 class="h2 sec-t" id="h-wallet"><span class="sec-n" aria-hidden="true">006</span>Firmi con il tuo wallet</h2>
+        <h2 class="h2 sec-t" id="h-wallet">Firmi con il tuo wallet</h2>
         <p class="lede">Templar prepara la transazione. Templar Wallet ti mostra cosa entra e cosa esce, e tu firmi solo la tua parte.</p>
       </div>
       <picture class="tw-scr tw-scr-dark"><source srcset="/assets/img/wallet/dashboard-dark.webp" type="image/webp"><img src="/assets/img/wallet/dashboard-dark.jpg" alt="Templar Wallet: il saldo, il grafico degli ultimi 30 giorni e le due reti" width="1280" height="800" loading="lazy" decoding="async" draggable="false"></picture>
@@ -678,12 +677,12 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
     </div>
 
     <div class="wl-ctas reveal">
-      <a class="btn btn-ghost" href="/">Scopri Templar Wallet <span aria-hidden="true">&#8594;</span></a>
-      <a class="btn btn-ghost" href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener">Codice su GitHub <span aria-hidden="true">&#8594;</span></a>
+      <a class="btn btn-ghost" href="/">Scopri Templar Wallet</a>
+      <a class="btn btn-ghost" href="https://github.com/0xB4LdW1n/TemplarWallet" rel="noopener">Codice su GitHub</a>
       <p class="dl-alpha"><i class="dot" aria-hidden="true"></i>Alpha &middot; rete di prova</p>
       <p class="wl-note">Open source (MIT) &middot; su Android la firma arriva pi&ugrave; avanti</p>
     </div>
-    <p class="doc-line">Docs &middot; <a href="/docs/#flusso">Il flusso</a> &middot; <a href="/docs/#sicurezza">Sicurezza</a> <span aria-hidden="true">&#8594;</span></p>
+    <p class="doc-line">Docs &middot; <a href="/docs/#flusso">Il flusso</a> &middot; <a href="/docs/#sicurezza">Sicurezza</a></p>
   </div>
 </section>
 
@@ -694,13 +693,13 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
   <div class="wrap cta-final">
     <TemplarCrusaders class="cta-knights" label="Il cavaliere che presta consegna la spada a quello che prende in prestito; tra loro la croce di Templar sigilla il contratto" />
     <div class="cta-body reveal">
-      <h2 class="display cta-h sec-t" id="h-cta"><span class="sec-n" aria-hidden="true">007</span>Inizia dal wallet</h2>
+      <h2 class="display cta-h sec-t" id="h-cta">Inizia dal wallet</h2>
       <p class="lede">Il mercato aprir&agrave; con l'app. Templar Wallet puoi gi&agrave; installarlo e provarlo con monete di prova, senza registrarti.</p>
       <div class="cta-acts">
-        <a class="cta cta-hero cta-xl" href="/"><span>Vai a Templar Wallet</span><span class="cta-arrow" aria-hidden="true">&#8594;</span></a>
+        <a class="cta cta-hero cta-xl" href="/">Vai a Templar Wallet</a>
         <span class="cta cta-sm is-soon" aria-disabled="true"><span>Apri l'app</span><em>in arrivo</em></span>
       </div>
-      <p class="doc-line cta-docs"><a href="/docs/">Oppure leggi i docs del protocollo</a> <span aria-hidden="true">&#8594;</span></p>
+      <p class="doc-line cta-docs"><a href="/docs/">Oppure leggi i docs del protocollo</a></p>
       <p class="dl-alpha cta-alpha"><i class="dot" aria-hidden="true"></i>Alpha &middot; rete di prova &middot; monete senza valore</p>
       <p class="cta-inv">Investitori e partner: <a href="mailto:contact.templar@protonmail.com">contact.templar@protonmail.com</a></p>
     </div>
@@ -714,7 +713,7 @@ import TemplarCrusaders from "@/components/TemplarCrusaders.astro";
   <div class="foot-grid">
     <div class="foot-brand foot-anim">
       <a class="brand" href="#top">
-      <img class="brand-mark" src="/assets/img/templar-cross.svg" alt="" width="26" height="26">
+      <img class="brand-mark" src="/assets/img/templar-cross.svg" alt="" width="24" height="24">
         <span class="word">Templar Lend</span>
       </a>
       <p class="disclaimer">Templar Lend è un software in sviluppo, solo per la rete di prova, e non è stato verificato da terzi: chi lo usa lo fa a proprio rischio. Chi chiede può perdere il collaterale se non rimborsa in tempo (nell'alpha, anche se chi presta non firma il rimborso prima della scadenza). Chi presta può ritrovarsi un collaterale che vale meno del prestito. Questa pagina non è un'offerta di servizi finanziari né un invito a investire.</p>
